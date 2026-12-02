@@ -16,7 +16,7 @@
 <meta property="og:description" content="118 element və canlı reaksiya laboratoriyası: iki maddəni seç, nə baş verdiyini gör.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Onest:wght@400;500;600;700&family=Nunito:wght@500;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Onest:wght@400..900&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#0B5A3A; --green-deep:#073D28; --green-mid:#127A4F;
@@ -24,9 +24,9 @@
   --ink:#10161A; --ink-2:#1A2328; --ink-3:#2A363C;
   --paper:#FFFFFF; --mist:#F2F4F3; --line:#DCE3DF;
   --muted:#5D6B66; --muted-dark:#93A39C;
-  --display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --brand:"Nunito",system-ui,sans-serif;
+  --display:"DM Sans","Onest","Arial Black",system-ui,sans-serif;
+  --body:"DM Sans","Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --brand:"DM Sans","Onest",system-ui,sans-serif;
   --gut-l:max(18px, env(safe-area-inset-left, 0px));
   --gut-r:max(18px, env(safe-area-inset-right, 0px));
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -70,12 +70,12 @@ sub,sup{font-size:.68em;line-height:0}
 .hin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(18px,3vw,56px);align-items:end;padding-top:110px;padding-bottom:clamp(28px,5vh,64px)}
 .htx{display:flex;flex-direction:column;gap:clamp(14px,2.2vh,26px);min-width:0}
 .ov{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);font-weight:600}
-.hero h1{font-weight:800;font-size:clamp(52px,9.4vw,168px);line-height:.9;letter-spacing:-.05em}
+.hero h1{font-weight:900;font-size:clamp(65px,10.34vw,184.8px);line-height:.9;letter-spacing:-.04em}
 .hero h1 span{display:block}
 .lime{color:var(--lime)}
 .lead{font-size:clamp(16px,1.35vw,20px);max-width:54ch;color:#D5DEDA}
 .hstats{display:flex;gap:clamp(22px,4vw,64px);flex-wrap:wrap}
-.hstats div b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.03em;line-height:1.05}
+.hstats div b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(30px,2.86vw,44px);letter-spacing:-.03em;line-height:1.05}
 .hstats div span{font-size:13.5px;color:var(--muted-dark)}
 .hsc{position:relative;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden;min-width:0}
 .hsc canvas{display:block;width:100%;height:clamp(320px,56vh,560px)}
@@ -92,7 +92,7 @@ sub,sup{font-size:.68em;line-height:0}
 
 /* cədvəl */
 .pt{background:var(--mist);color:var(--ink);padding-block:clamp(56px,9vh,120px)}
-h2{font-weight:800;font-size:clamp(34px,5.6vw,92px)}
+h2{font-weight:900;font-size:clamp(42.5px,6.16vw,101.2px)}
 h2 em{font-style:normal;color:var(--green)}
 .lab h2 em,.end h2 em{color:var(--lime)}
 .sub{font-size:clamp(16px,1.3vw,20px);color:var(--muted);max-width:60ch;margin-top:16px}
@@ -111,7 +111,7 @@ h2 em{font-style:normal;color:var(--green)}
 .el:hover,.el:focus-visible{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 22px rgba(16,22,26,.22);z-index:2;outline:none}
 .el.sel{box-shadow:0 0 0 3px var(--ink)}
 .el u{position:absolute;left:calc(var(--cell) * .1);top:calc(var(--cell) * .07);font-size:calc(var(--cell) * .17);font-weight:600;text-decoration:none;opacity:.7}
-.el b{font-family:var(--display);font-weight:800;font-size:calc(var(--cell) * .34);letter-spacing:-.03em;line-height:1;margin-top:calc(var(--cell) * .1)}
+.el b{font-family:var(--display);font-weight:900;font-size:calc(var(--cell) * .34);letter-spacing:-.03em;line-height:1;margin-top:calc(var(--cell) * .1)}
 .el i{font-style:normal;font-size:calc(var(--cell) * .135);font-weight:500;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.82}
 .el.ast{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);pointer-events:none;font-size:calc(var(--cell) * .2);font-weight:600;color:var(--muted)}
 .ptg.f .el:not(.hit){opacity:.2}
@@ -128,9 +128,9 @@ h2 em{font-style:normal;color:var(--green)}
 .ehd{display:flex;gap:18px;align-items:center}
 .etile{flex:0 0 auto;width:112px;height:112px;border-radius:24px;background:var(--c);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
 .etile u{position:absolute;left:12px;top:9px;text-decoration:none;font-weight:700;font-size:15px}
-.etile b{font-family:var(--display);font-weight:800;font-size:46px;letter-spacing:-.04em;line-height:1;margin-top:8px}
+.etile b{font-family:var(--display);font-weight:900;font-size:46px;letter-spacing:-.04em;line-height:1;margin-top:8px}
 .etile i{font-style:normal;font-size:12.5px;font-weight:600;opacity:.8}
-.ehd h3{font-weight:800;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.04em}
+.ehd h3{font-weight:900;font-size:clamp(32.5px,3.74vw,39.6px);letter-spacing:-.04em}
 .ehd p{color:var(--muted-dark);font-size:14.5px;margin-top:8px}
 .ecat{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--c);color:var(--ink)}
 .atom{position:relative;margin-top:20px;border-radius:24px;background:radial-gradient(70% 70% at 50% 50%,rgba(18,122,79,.4),rgba(255,255,255,.03));overflow:hidden}
@@ -161,7 +161,7 @@ h2 em{font-style:normal;color:var(--green)}
 .slot b{font-weight:700;font-size:clamp(17px,1.5vw,21px);line-height:1.1;overflow-wrap:anywhere}
 .slot.cur{box-shadow:inset 0 0 0 1.5px var(--lime)}
 .slot.full{background:var(--green)}.slot.full i{color:#CFE9DC}
-.plus{align-self:center;font-family:var(--display);font-weight:800;font-size:20px;color:var(--lime)}
+.plus{align-self:center;font-family:var(--display);font-weight:900;font-size:20px;color:var(--lime)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
 .tabs button{font-size:13.5px;font-weight:600;padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.07);color:#D9E2DE;transition:background .25s}
 .tabs button:hover{background:rgba(255,255,255,.14)}
@@ -221,7 +221,7 @@ h2 em{font-style:normal;color:var(--green)}
 .otabs button.on{background:var(--lime);color:var(--ink)}
 .oinfo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,52px);align-items:center;margin-top:18px;background:rgba(255,255,255,.07);border-radius:28px;padding:clamp(18px,2.4vw,34px)}
 .ogf span{display:block;font-size:13px;color:#A9CDBB;margin-bottom:8px}
-.ogf b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(23px,3.2vw,50px);letter-spacing:-.03em;line-height:1.15;color:var(--lime)}
+.ogf b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(28.75px,3.52vw,55px);letter-spacing:-.03em;line-height:1.15;color:var(--lime)}
 .ogf sub{font-size:.6em}
 .oinfo p{font-size:clamp(15.5px,1.25vw,19px);color:#E3EFE8;max-width:72ch}
 .ocards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:12px}
@@ -233,7 +233,7 @@ h2 em{font-style:normal;color:var(--green)}
 .m2 text{fill:currentColor}.m2 .aO{fill:#C7352B}.m2 .aN{fill:#2757C9}.m2 .aCl,.m2 .aBr{fill:#1E7F4F}.m2 .aNa{fill:#7B3FB5}
 .oc b{font-weight:700;font-size:17px;line-height:1.2}
 .oc i{font-style:normal;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
-.mhd h3{font-weight:800;font-size:clamp(23px,3vw,32px);letter-spacing:-.04em;line-height:1.08;padding-right:52px;overflow-wrap:anywhere}
+.mhd h3{font-weight:900;font-size:clamp(28.75px,3.3vw,35.2px);letter-spacing:-.04em;line-height:1.08;padding-right:52px;overflow-wrap:anywhere}
 .mhd p{color:var(--muted-dark);font-size:14.5px;margin-top:8px}
 .mhd .mcat{background:var(--lime)}
 .m3 canvas{height:300px;touch-action:none;cursor:grab}
@@ -263,8 +263,8 @@ h2 em{font-style:normal;color:var(--green)}
 .gc{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:20px;min-height:168px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:#fff;color:var(--ink);transition:transform .35s var(--ease),box-shadow .35s}
 .gc:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(16,22,26,.14)}
 .gc .f{font-weight:700;font-size:17px;line-height:1.25}
-.gc .t{font-family:var(--display);font-weight:800;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.03em;line-height:1.12}
-.gc .bg{position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-weight:900;font-size:92px;line-height:1;letter-spacing:-.06em;opacity:.09;z-index:-1;white-space:nowrap;pointer-events:none}
+.gc .t{font-family:var(--display);font-weight:900;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.03em;line-height:1.12}
+.gc .bg{position:absolute;right:-6px;bottom:-22px;font-family:var(--display);font-weight:900;font-size:92px;line-height:1;letter-spacing:-.045em;opacity:.09;z-index:-1;white-space:nowrap;pointer-events:none}
 .gc.v1{background:var(--green);color:#fff}.gc.v2{background:var(--lime)}.gc.v3{background:var(--ink);color:#fff}
 .gc.v1 .bg,.gc.v3 .bg{opacity:.13}
 .gc[hidden]{display:none}
@@ -439,6 +439,6 @@ h2 em{font-style:normal;color:var(--green)}
 <script src="js/org.js?v=k2"></script>
 <script src="js/lab.js?v=k2"></script>
 <script src="js/mol.js?v=k2"></script>
-<script src="js/app.js?v=k2"></script>
+<script src="js/app.js?v=k3"></script>
 </body>
 </html>

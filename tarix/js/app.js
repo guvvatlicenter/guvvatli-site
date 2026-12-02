@@ -56,7 +56,7 @@ function drawTape(y) {
   g.textAlign = 'right'; g.textBaseline = 'middle';
   S.forEach((s, i) => { const t = c + (s.a - y) * K; if (t < -20 || t > TH + 20) return; const on = i === cur;
     g.fillStyle = on ? '#C6F26B' : 'rgba(255,255,255,.75)'; g.fillRect(TW - (small ? 15 : 24), t - 1, small ? 11 : 18, 2);
-    g.font = (on ? '800 ' : '600 ') + (small ? 10 : 12.5) + 'px Onest, system-ui, sans-serif'; g.fillStyle = on ? '#C6F26B' : s.y < 0 ? 'rgba(232,205,140,.82)' : 'rgba(255,255,255,.78)';
+    g.font = (on ? '800 ' : '600 ') + (small ? 10 : 12.5) + 'px "DM Sans", Onest, system-ui, sans-serif'; g.fillStyle = on ? '#C6F26B' : s.y < 0 ? 'rgba(232,205,140,.82)' : 'rgba(255,255,255,.78)';
     g.fillText(s.b, TW - (small ? 18 : 30), t); });
 }
 

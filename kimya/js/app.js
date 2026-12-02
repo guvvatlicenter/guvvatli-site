@@ -69,7 +69,7 @@ function atom(e) {
   const n = e.sh.length, cx = W / 2, cy = H / 2 - 8, R = Math.min(W * .46, H * .44), r0 = Math.max(16, R * .17), t0 = performance.now();
   const draw = ms => { const t = (ms - t0) / 1000; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
     const ng = g.createRadialGradient(cx - r0 * .3, cy - r0 * .3, 1, cx, cy, r0); ng.addColorStop(0, '#f1ffc9'); ng.addColorStop(1, '#9ad13c'); g.fillStyle = ng; g.beginPath(); g.arc(cx, cy, r0, 0, 6.2832); g.fill();
-    g.fillStyle = '#10161A'; g.font = '700 ' + Math.round(r0 * .62) + 'px Onest, system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + e.z, cx, cy + 1);
+    g.fillStyle = '#10161A'; g.font = '700 ' + Math.round(r0 * .62) + 'px "DM Sans", Onest, system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('+' + e.z, cx, cy + 1);
     e.sh.forEach((k, i) => { const rr = r0 + (R - r0) * (i + 1) / n; g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, rr * 1.28, rr * .9, 0, 0, 6.2832); g.stroke();
       const sp = (i % 2 ? -1 : 1) * (.9 / (i + 1) + .12), er = Math.max(2.2, Math.min(4.6, 6.2832 * rr / k / 3));
       for (let j = 0; j < k; j++) { const a = j / k * 6.2832 + t * sp + i; g.fillStyle = '#C6F26B'; g.beginPath(); g.arc(cx + Math.cos(a) * rr * 1.28, cy + Math.sin(a) * rr * .9, er, 0, 6.2832); g.fill(); } });

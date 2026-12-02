@@ -259,10 +259,10 @@ function drawTape(dep) {
     const len = ten ? (small ? 15 : 22) : five ? (small ? 10 : 14) : (small ? 5 : 8);
     tx.fillStyle = ten ? 'rgba(255,255,255,.95)' : five ? 'rgba(255,255,255,.6)' : 'rgba(255,255,255,.3)';
     tx.fillRect(TW - 12 - len, y - (ten ? 1 : .5), len, ten ? 2 : 1);
-    if ((ten && m !== 0) || (m === MAXD && !ten)) { tx.font = `600 ${small ? 10 : 12}px Onest, system-ui, sans-serif`; tx.fillStyle = 'rgba(255,255,255,.86)'; tx.fillText(String(m), TW - 16 - len, y); }
+    if ((ten && m !== 0) || (m === MAXD && !ten)) { tx.font = `600 ${small ? 10 : 12}px "DM Sans", Onest, system-ui, sans-serif`; tx.fillStyle = 'rgba(255,255,255,.86)'; tx.fillText(String(m), TW - 16 - len, y); }
   }
-  if (d0 < 0) { const y = mid - dep * PPM; tx.fillStyle = '#C6F26B'; tx.fillRect(8, y - 1.5, TW - 16, 3); tx.font = `700 ${small ? 9 : 11}px Onest, system-ui, sans-serif`; tx.textAlign = 'center'; tx.fillStyle = '#C6F26B'; tx.fillText('SƏTH', TW / 2, y - 12); tx.textAlign = 'right'; }
-  if (d1 > MAXD) { const y = mid + (MAXD - dep) * PPM; tx.fillStyle = '#C6F26B'; tx.fillRect(8, y - 1.5, TW - 16, 3); tx.font = `700 ${small ? 9 : 11}px Onest, system-ui, sans-serif`; tx.textAlign = 'center'; tx.fillStyle = '#C6F26B'; tx.fillText('DİB', TW / 2, y + 13); tx.textAlign = 'right'; }
+  if (d0 < 0) { const y = mid - dep * PPM; tx.fillStyle = '#C6F26B'; tx.fillRect(8, y - 1.5, TW - 16, 3); tx.font = `700 ${small ? 9 : 11}px "DM Sans", Onest, system-ui, sans-serif`; tx.textAlign = 'center'; tx.fillStyle = '#C6F26B'; tx.fillText('SƏTH', TW / 2, y - 12); tx.textAlign = 'right'; }
+  if (d1 > MAXD) { const y = mid + (MAXD - dep) * PPM; tx.fillStyle = '#C6F26B'; tx.fillRect(8, y - 1.5, TW - 16, 3); tx.font = `700 ${small ? 9 : 11}px "DM Sans", Onest, system-ui, sans-serif`; tx.textAlign = 'center'; tx.fillStyle = '#C6F26B'; tx.fillText('DİB', TW / 2, y + 13); tx.textAlign = 'right'; }
   for (const s of XZ.stops) {                              // kəşf nişanları
     if (s.d < d0 - 1 || s.d > d1 + 1 || !s.log) continue;
     const y = mid + (s.d - dep) * PPM, x = small ? 9 : 13, on = seen.has(s.id);
