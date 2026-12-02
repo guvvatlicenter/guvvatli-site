@@ -818,6 +818,19 @@ filter:drop-shadow(0 1px 0 rgba(255,240,190,.5)) drop-shadow(0 3px 0 rgba(50,34,
 .panel .k .ov{opacity:1;font-size:15px;font-weight:700}
 /* type tuning for DM Sans */
 .mnav>a{font-weight:900;letter-spacing:-.02em}
+/* scholarship: one large Çənlibel card */
+.sch .types{grid-template-columns:1fr}
+.ty.chen{justify-content:flex-start;gap:10px;padding:clamp(22px,2.4vw,36px);min-height:clamp(300px,78vw,460px);background-position:15% 40%;border-radius:26px}
+.ty.chen b{margin-top:auto;font-size:clamp(30px,8vw,44px);line-height:1.02}
+.ty.chen p{font-size:clamp(15px,1.2vw,18px);opacity:.92}
+@media (min-width:861px){
+.sch .pinbox{display:grid;grid-template-columns:1.3fr 1fr;grid-template-areas:"amt card" "h2 card";column-gap:clamp(20px,3vw,44px);row-gap:clamp(18px,3vw,36px);align-content:center}
+.sch .amt{grid-area:amt;align-self:end;font-size:clamp(120px,min(18.5vw,30vh),280px)}
+.sch h2{grid-area:h2;align-self:start}
+.sch .types{grid-area:card;align-self:center;margin-top:0}
+.ty.chen{min-height:clamp(340px,60vh,600px)}
+.ty.chen b{font-size:clamp(30px,3.2vw,52px)}
+}
 </style>
 
 <div class="grain" aria-hidden="true"></div>
@@ -960,8 +973,6 @@ filter:drop-shadow(0 1px 0 rgba(255,240,190,.5)) drop-shadow(0 3px 0 rgba(50,34,
     <h2 class="rv">İlin ən yaxşı şagirdinə 2500 AZN təqaüd.</h2>
     <div class="types">
       <div class="ty chen"><span class="ov" style="color:var(--lime)">Əsas təqaüd</span><b>Çənlibel təqaüdü</b><p>Bütün il ərzində göstərilən nəticələr əsasında seçilir.</p></div>
-      <div class="ty soon"><span class="ov">Yeni təqaüd</span><b>Tezliklə</b><p>Yeni təqaüd növü yaxında elan olunacaq.</p></div>
-      <div class="ty soon"><span class="ov">Yeni təqaüd</span><b>Tezliklə</b><p>Şərtlər və müraciət tarixi burada olacaq.</p></div>
     </div>
   </div>
 </section>
