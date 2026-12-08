@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://jcinfzxgwkvxamevlwea.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#10161A">
+<title>Guvvatli Center CRM</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B5A3A; --green-deep:#073D28; --green-mid:#127A4F;
+  --lime:#C6F26B; --lime-soft:#E4F9B6;
+  --ink:#10161A; --ink-2:#1A2328; --ink-3:#2A363C;
+  --paper:#FFFFFF; --mist:#F2F4F3; --zebra:#EEF3F0; --soft:#E6EFEA;
+  --muted:#5D6B66; --red:#B8322A; --red-soft:#FBE9E7;
+  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+  --gut:max(16px, env(safe-area-inset-left, 0px));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.03em;line-height:1.05}
+:focus-visible{outline:3px solid var(--green-mid);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== PIN screen ===== */
+#lock{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px var(--gut);color:#fff;
+  background:radial-gradient(120% 75% at 50% 28%,#12684A 0%,#0B4631 42%,#062A1D 78%,#041D14 100%)}
+.lockbox{width:min(100%,520px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.lockbox .lock-logo{display:flex;align-items:center;gap:14px;font-weight:700;font-size:26px;letter-spacing:-.01em}
+.lockbox .lock-logo svg{width:46px;height:46px;flex:none}
+.lockbox h1{font-size:clamp(38px,9vw,62px);margin-top:26px}
+.lockbox .sub{font-family:var(--serif);font-style:italic;font-size:21px;opacity:.9;margin-top:-6px}
+.pin{display:flex;gap:clamp(6px,1.6vw,10px);margin-top:22px}
+.pin input{width:clamp(34px,9.4vw,52px);height:clamp(48px,12.5vw,66px);border-radius:16px;border:0;background:rgba(255,255,255,.1);color:#fff;text-align:center;font-size:28px;font-weight:800;caret-color:var(--lime);transition:background .2s,transform .2s}
+.pin input:focus{outline:0;background:rgba(255,255,255,.2);box-shadow:0 0 0 3px var(--lime)}
+.pin input.on{background:var(--lime);color:var(--ink)}
+.pin.bad{animation:shake .4s}
+.pin.busy input{opacity:.55}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#lockmsg{min-height:44px;font-size:15.5px;font-weight:500;max-width:36ch}
+#lockmsg.err{color:#FFD2CC}
+.lockhint{font-size:13.5px;opacity:.6;margin-top:8px}
+
+/* ===== shell ===== */
+.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:1360px;margin-inline:auto;padding:12px var(--gut);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.01em;margin-right:8px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand em{font-style:normal;background:var(--lime);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.1em;border-radius:100px;padding:5px 10px 4px;line-height:1}
+.tabs{display:flex;gap:4px;background:var(--ink-2);border-radius:100px;padding:4px}
+.tabs button{padding:9px 18px;border-radius:100px;font-weight:700;font-size:14.5px;color:#C9D3CE}
+.tabs button[aria-selected="true"]{background:var(--lime);color:var(--ink)}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:100px;padding:11px 20px;font-weight:800;font-size:14.5px;line-height:1;white-space:nowrap;transition:transform .15s var(--ease),background .15s}
+.btn:active{transform:scale(.97)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.btn.soft{background:var(--soft);color:var(--green-deep)}
+.btn.ghost{background:var(--ink-2);color:#fff}
+.btn.red{background:var(--red-soft);color:var(--red)}
+.btn[disabled]{opacity:.5;cursor:default}
+main{max-width:1360px;margin-inline:auto;padding:30px var(--gut) 90px}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hd h1{font-size:clamp(34px,4.4vw,54px)}
+.hd .when{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--green)}
+h2{font-size:24px;margin:38px 0 14px}
+
+/* ===== dashboard ===== */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{background:var(--paper);border-radius:22px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kpi b{font-size:clamp(28px,2.8vw,40px);font-weight:900;letter-spacing:-.035em;line-height:1;color:var(--green-deep);white-space:nowrap}
+.kpi b small{font-size:.48em;font-weight:800;letter-spacing:0;margin-left:.25em}
+.kpi span{font-size:14px;color:var(--muted);font-weight:500}
+.kpi.main{background:var(--lime)}
+.kpi.main b{color:var(--ink)}
+.kpi.main span{color:var(--ink-3)}
+.kpi.dark{background:var(--green-deep)}
+.kpi.dark b{color:var(--lime)}
+.kpi.dark span{color:#CFE3D8}
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.card{background:var(--paper);border-radius:22px;padding:8px;overflow:hidden}
+.card.pad{padding:22px}
+.card h3{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:11px 14px;text-align:left;white-space:nowrap}
+thead th{background:var(--green-deep);color:#fff;font-weight:600;font-size:13.5px}
+thead th:first-child{border-radius:14px 0 0 14px}
+thead th:last-child{border-radius:0 14px 14px 0}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody td:first-child{border-radius:12px 0 0 12px}
+tbody td:last-child{border-radius:0 12px 12px 0}
+td.c,th.c{text-align:center}
+td.r,th.r{text-align:right}
+.mv .in{color:var(--green);font-weight:700}
+.mv .out{color:var(--red);font-weight:700}
+.mv tfoot td{background:var(--soft);font-weight:800}
+.mv tfoot td:first-child{border-radius:12px 0 0 12px}
+.mv tfoot td:last-child{border-radius:0 12px 12px 0}
+.note{font-size:13px;color:var(--muted);margin:12px 8px 6px}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:104px 1fr 150px;align-items:center;gap:12px;font-size:14px}
+.bar .t{font-weight:600}
+.bar .track{height:22px;border-radius:8px;background:var(--mist);overflow:hidden}
+.bar .fill{height:100%;border-radius:8px;background:var(--green);min-width:4px}
+.bar .v{text-align:right;color:var(--muted)}
+.bar .v b{color:var(--ink);font-weight:800}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.split .cell{background:var(--mist);border-radius:16px;padding:14px 16px}
+.split .cell b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.split .cell span{font-size:13.5px;color:var(--muted)}
+.split .cell i{font-style:normal;font-weight:700;color:var(--green);font-size:14px}
+
+/* ===== list ===== */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.search{flex:1 1 280px;min-width:220px;background:var(--paper);border-radius:100px;padding:12px 20px;border:0;font-size:15px;font-weight:500}
+.search::placeholder{color:#8A9792}
+.seg{display:flex;gap:4px;background:var(--paper);border-radius:100px;padding:4px}
+.seg button{padding:9px 16px;border-radius:100px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button b{font-weight:800;margin-left:5px;opacity:.75}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+select.f{appearance:none;-webkit-appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2310161A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center;border:0;border-radius:100px;padding:11px 38px 11px 18px;font-weight:700;font-size:14px}
+select.f.set{background-color:var(--lime-soft)}
+.clear{font-weight:700;font-size:14px;color:var(--green);padding:8px 6px;text-decoration:underline;text-underline-offset:3px}
+.list th{cursor:pointer;user-select:none;position:sticky;top:0}
+.list th[aria-sort="ascending"]::after{content:"  ↑"}
+.list th[aria-sort="descending"]::after{content:"  ↓"}
+.list tbody tr{cursor:pointer}
+.list tbody tr:hover td{background:var(--lime-soft)}
+.list td.nm{font-weight:700}
+.list td.pay{font-weight:800}
+.list td.n{color:var(--muted);width:1%}
+.scroll{overflow-x:auto}
+.sum{display:flex;gap:10px 26px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--green-deep);color:#fff;border-radius:18px;padding:14px 20px;margin-top:12px;font-weight:600}
+.sum b{font-weight:900;color:var(--lime);font-size:18px;margin-left:6px}
+.empty{padding:46px 20px;text-align:center;color:var(--muted);font-weight:500}
+.pill{display:inline-block;border-radius:100px;padding:5px 11px 4px;font-size:12.5px;font-weight:800;line-height:1.1}
+.pill.ok{background:var(--lime-soft);color:var(--green-deep)}
+.pill.off{background:var(--red-soft);color:var(--red)}
+.cards{display:none;flex-direction:column;gap:8px}
+.sc{background:var(--paper);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;text-align:left;width:100%}
+.sc .n1{font-weight:800;font-size:16.5px;letter-spacing:-.01em}
+.sc .p1{font-weight:900;font-size:17px;white-space:nowrap}
+.sc .p1 small{font-weight:700;font-size:12px;color:var(--muted);margin-left:3px}
+.sc .m1{grid-column:1/-1;color:var(--muted);font-size:13.5px}
+.sc .tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{background:var(--mist);border-radius:100px;padding:4px 10px 3px;font-size:12.5px;font-weight:700}
+
+/* ===== drawer and modal ===== */
+.veil{position:fixed;inset:0;background:rgba(6,20,14,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(100%,500px);background:var(--paper);z-index:50;transform:translateX(104%);transition:transform .32s var(--ease);display:flex;flex-direction:column;border-radius:26px 0 0 26px}
+.drawer.on{transform:none;box-shadow:-30px 0 80px rgba(6,20,14,.25)}
+.dh{padding:26px 26px 6px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.dh h3{font-size:30px}
+.dh .x{flex:none;background:var(--mist);border-radius:100px;padding:10px 16px;font-weight:700;font-size:14px}
+.db{padding:14px 26px 26px;overflow:auto;flex:1}
+.df{padding:16px 26px calc(18px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;flex-wrap:wrap;background:var(--mist);border-radius:0 0 0 26px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.fact{background:var(--mist);border-radius:16px;padding:12px 14px;min-width:0}
+.fact.w{grid-column:1/-1}
+.fact>span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.fact b{display:block;font-size:16px;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.fact.big b{font-size:26px;font-weight:900;letter-spacing:-.03em}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld.w{grid-column:1/-1}
+.fld label,.fld .lb{font-size:13px;font-weight:700;color:var(--muted)}
+.fld input,.fld select,.fld textarea{background:var(--mist);border:0;border-radius:14px;padding:12px 14px;font-size:15.5px;font-weight:600;width:100%}
+.fld textarea{min-height:92px;resize:vertical;font-weight:500}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;box-shadow:0 0 0 3px var(--green-mid)}
+.opt{display:flex;gap:4px;background:var(--mist);border-radius:14px;padding:4px}
+.opt button{flex:1;padding:9px 8px;border-radius:11px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.opt button[aria-pressed="true"]{background:var(--green-deep);color:#fff}
+.ferr{grid-column:1/-1;background:var(--red-soft);color:var(--red);border-radius:14px;padding:11px 14px;font-weight:700;font-size:14px}
+.ask{background:var(--mist);border-radius:18px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.ask p{margin:0;font-weight:700}
+.ask .row{display:flex;gap:8px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px var(--gut);pointer-events:none;opacity:0;transition:opacity .2s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal .box{background:var(--paper);border-radius:26px;padding:26px;width:min(100%,430px);display:flex;flex-direction:column;gap:14px}
+.modal h3{font-size:26px}
+.modal p{margin:0;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:100px;padding:12px 14px 12px 22px;font-weight:700;z-index:80;opacity:0;pointer-events:none;transition:all .3s var(--ease);display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:var(--lime);color:var(--ink);border-radius:100px;padding:7px 14px;font-weight:800;font-size:13.5px;white-space:nowrap}
+#toast.plain{padding-right:22px}
+
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}}
+@media (max-width:760px){
+  body{font-size:15px}
+  .top .in{gap:10px}
+  .brand span{display:none}
+  .top .sp{display:none}
+  .tabs{order:3;width:100%}
+  .tabs button{flex:1}
+  .top .acts{margin-left:auto;display:flex;gap:6px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi.main{grid-column:1/-1}
+  .bars{gap:12px}
+  .bar{grid-template-columns:1fr auto;gap:5px 8px;font-size:14px}
+  .bar .track{grid-column:1/-1;order:3;height:16px}
+  .scroll.list{display:none}
+  .cards{display:flex}
+  .drawer{width:100%;border-radius:0}
+  .df{border-radius:0}
+  .form,.facts{grid-template-columns:1fr 1fr}
+  .mv{table-layout:fixed}
+  .mv th,.mv td{padding:9px 4px;font-size:13px;white-space:normal}
+  .mv thead th{font-size:11.5px;line-height:1.25}
+  .mv th:first-child,.mv td:first-child{width:31%;padding-left:10px}
+  main{padding-top:22px}
+  .top .btn{padding:10px 15px;font-size:13.5px}
+  #bNew{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;padding:16px 22px;font-size:15px;box-shadow:0 10px 30px rgba(6,20,14,.35)}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:761px){.top .acts{display:flex;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 1217 1237"><path fill="currentColor" fill-rule="evenodd" d="M649.0 1216.0 C722.1 1212.3 797.5 1195.8 862.5 1169.3 C903.8 1152.5 944.0 1129.7 979.5 1103.0 C1028.8 1065.8 1073.5 1015.7 1106.2 961.0 C1140.2 904.2 1159.3 852.5 1167.7 794.5 C1169.9 779.4 1170.2 727.3 1168.2 711.0 C1158.0 627.6 1123.1 556.9 1063.8 499.4 C1039.0 475.3 1012.3 456.5 980.0 440.1 C939.4 419.5 901.3 408.4 852.0 402.8 C834.8 400.9 787.7 401.2 772.0 403.4 C690.2 414.6 624.7 458.9 593.0 524.5 C568.7 574.8 570.9 623.1 598.9 652.4 C613.9 668.0 633.6 677.0 652.8 677.0 C677.2 677.0 694.5 666.1 721.2 634.0 C746.2 603.7 772.0 587.3 804.5 580.9 C815.7 578.7 841.1 579.1 855.0 581.8 C868.2 584.2 886.4 590.1 896.0 595.0 C940.3 617.4 970.3 661.9 978.5 717.5 C980.4 730.4 980.7 760.6 979.0 775.0 C973.9 819.7 955.8 862.8 927.4 898.5 C915.8 913.0 890.5 938.2 875.5 950.2 C806.3 1005.2 726.5 1036.0 645.0 1038.8 C590.6 1040.8 545.1 1034.2 495.0 1017.2 C400.0 984.8 316.1 915.5 263.8 826.0 C257.3 814.9 244.3 789.1 239.3 777.5 C204.1 695.8 193.9 609.1 209.6 526.0 C231.7 408.4 300.4 310.9 401.5 253.5 C443.9 229.4 492.9 211.7 542.7 202.5 C572.2 197.0 588.1 195.6 621.5 195.6 C652.8 195.5 662.6 196.2 688.6 200.0 C727.7 205.8 767.5 218.0 805.7 236.0 C822.3 243.9 833.8 250.5 852.0 262.5 C883.1 283.1 904.7 302.2 936.2 337.0 C951.6 354.1 963.6 361.8 987.5 370.1 C1037.2 387.2 1070.3 405.2 1108.3 435.8 C1123.4 447.9 1150.6 474.9 1158.4 485.5 C1171.1 502.6 1175.1 505.4 1187.1 504.8 C1191.3 504.7 1195.2 504.1 1195.7 503.7 C1197.3 502.0 1196.6 458.2 1194.7 446.0 C1188.2 404.2 1172.6 361.8 1145.2 311.7 C1123.6 272.1 1080.9 218.0 1040.2 178.9 C944.7 87.0 831.5 35.9 693.0 22.3 C664.0 19.5 588.3 19.7 555.0 22.8 C466.7 31.0 396.0 51.0 323.4 88.5 C270.6 115.7 229.1 145.9 186.4 188.5 C162.5 212.3 150.5 225.8 134.4 247.2 C68.4 334.9 31.7 434.1 21.9 551.5 C20.4 569.4 20.4 623.1 21.9 642.0 C28.0 719.4 45.4 791.7 74.1 860.1 C81.9 878.4 100.6 915.4 110.6 932.0 C137.9 977.6 163.9 1010.9 200.5 1047.6 C236.2 1083.4 268.7 1108.8 312.5 1135.3 C339.5 1151.6 385.7 1173.0 418.8 1184.5 C464.3 1200.3 520.6 1211.7 569.0 1214.9 C578.1 1215.6 587.3 1216.2 589.5 1216.4 C599.2 1217.1 631.1 1216.9 649.0 1216.0Z M681.5 938.0 C715.6 933.4 743.1 925.3 772.5 911.1 C821.5 887.4 859.1 853.1 878.0 815.2 C888.5 794.1 892.3 778.0 892.3 755.5 C892.3 734.0 888.3 716.4 878.6 695.5 C874.9 687.5 874.9 687.5 866.2 682.3 C842.7 668.4 831.8 664.6 817.5 665.2 C809.6 665.5 807.4 666.0 801.0 669.1 C788.2 675.3 777.6 683.9 750.0 710.6 C735.7 724.4 726.3 731.8 713.5 739.4 C703.2 745.6 686.4 752.9 676.3 755.5 C630.5 767.6 579.4 754.7 545.0 722.3 C520.7 699.4 503.9 668.3 496.9 632.9 C495.0 623.7 494.6 618.2 494.6 604.5 C494.6 586.7 495.2 582.0 500.0 562.9 C505.3 542.0 513.7 520.6 523.7 502.5 C555.8 445.0 607.3 404.4 685.5 375.1 C708.9 366.4 725.1 362.1 782.5 349.4 C801.1 345.3 816.6 341.7 816.8 341.5 C817.1 341.3 811.9 335.7 805.4 329.2 C778.2 302.0 738.9 283.6 688.0 274.2 C674.4 271.7 671.7 271.6 643.5 271.6 C610.2 271.6 600.9 272.6 568.1 279.6 C471.0 300.4 388.8 364.2 344.4 453.0 C307.0 527.9 299.3 610.4 322.1 691.3 C343.4 766.8 391.0 833.9 454.6 878.6 C504.1 913.3 557.0 932.9 618.0 939.0 C628.8 940.1 670.9 939.4 681.5 938.0Z"/></symbol></svg>
+
+<!-- PIN screen -->
+<section id="lock">
+  <div class="lockbox">
+    <div class="lock-logo"><svg style="color:var(--lime)"><use href="#mark"/></svg><span>Guvvatli Center</span></div>
+    <h1>CRM bazası</h1>
+    <div class="sub">Şagirdlər, valideynlər və ödənişlər</div>
+    <div class="pin" id="pin" role="group" aria-label="8 rəqəmli PIN kod"></div>
+    <div id="lockmsg" aria-live="polite">Daxil olmaq üçün 8 rəqəmli PIN kodu yazın.</div>
+  </div>
+</section>
+
+<!-- app -->
+<div id="app" hidden>
+  <header class="top"><div class="in">
+    <div class="brand"><svg style="color:var(--lime)"><use href="#mark"/></svg><span>Guvvatli Center</span><em>CRM</em></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-view="icmal" aria-selected="true">İcmal</button>
+      <button role="tab" data-view="sagirdler" aria-selected="false">Şagirdlər</button>
+    </div>
+    <div class="sp"></div>
+    <div class="acts">
+      <button class="btn lime" id="bNew">Yeni şagird</button>
+      <button class="btn ghost" id="bPin">PIN</button>
+      <button class="btn ghost" id="bLock">Kilidlə</button>
+    </div>
+  </div></header>
+
+  <main>
+    <section id="v-icmal">
+      <div class="hd"><h1>Şagird bazası</h1><div class="when" id="when"></div></div>
+      <div class="kpis" id="kpis"></div>
+      <h2>Aylıq hərəkət</h2>
+      <div class="cols">
+        <div class="card"><div class="scroll"><table class="mv" id="mv"></table></div><p class="note" id="mvnote"></p></div>
+        <div class="card pad"><h3>Sektor və format</h3><div class="split" id="split"></div></div>
+      </div>
+      <h2>Siniflər üzrə aktiv şagirdlər</h2>
+      <div class="card pad"><div class="bars" id="bars"></div></div>
+    </section>
+
+    <section id="v-sagirdler" hidden>
+      <div class="hd"><h1>Şagirdlər</h1><button class="btn soft" id="bXls">Excel-ə çıxar</button></div>
+      <div class="tools">
+        <input class="search" id="q" type="search" placeholder="Ad, soyad, valideyn və ya telefon üzrə axtar" autocomplete="off" aria-label="Axtarış">
+        <div class="seg" id="seg"></div>
+      </div>
+      <div class="tools">
+        <select class="f" id="fSinif" aria-label="Sinif"></select>
+        <select class="f" id="fSektor" aria-label="Sektor"></select>
+        <select class="f" id="fFormat" aria-label="Format"></select>
+        <select class="f" id="fCins" aria-label="Cinsi"></select>
+        <button class="clear" id="bClear" hidden>Filtrləri təmizlə</button>
+      </div>
+      <div class="card scroll list"><table id="tbl"></table></div>
+      <div class="cards" id="cards"></div>
+      <div class="empty" id="empty" hidden>Bu şərtlərə uyğun şagird tapılmadı.</div>
+      <div class="sum" id="sum"></div>
+    </section>
+  </main>
+</div>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="modal" id="modal" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const API = 'https://jcinfzxgwkvxamevlwea.supabase.co/functions/v1/cmr';
+const IDLE_MIN = 20;            // lock again after this many minutes without any action
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const AY = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
+const cap = s => s.charAt(0).toLocaleUpperCase('az') + s.slice(1);
+const dstr = iso => { if (!iso) return ''; const [y, m, d] = iso.split('-').map(Number); return d + ' ' + AY[m - 1] + ' ' + y; };
+const SUF = { 1: 'ci', 2: 'ci', 3: 'cü', 4: 'cü', 5: 'ci', 6: 'cı', 7: 'ci', 8: 'ci', 9: 'cu', 10: 'cu', 11: 'ci' };
+const sinifT = n => n + '‑' + SUF[n] + ' sinif';
+const low = s => String(s ?? '').toLocaleLowerCase('az');
+const fold = s => low(s).replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g');
+const SEKTOR = ['Azərbaycan', 'Rus', 'İngilis'], FORMAT = ['Qrup', 'Fərdi'], CINS = ['Qız', 'Oğlan'], QOHUM = ['Ana', 'Ata', 'Digər'];
+
+const S = { students: [], baseline: null, today: '', view: 'icmal', f: { q: '', status: 'aktiv', sinif: '', sektor: '', format: '', cins: '' }, sort: { key: 'soyad', dir: 1 } };
+let token = null, idleTimer = null;
+try { token = sessionStorage.getItem('cmr_t'); } catch (e) {}
+
+async function api(action, payload) {
+  let r;
+  try {
+    r = await fetch(API, { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, token ? { 'x-cmr-token': token } : {}), body: JSON.stringify(Object.assign({ action }, payload || {})) });
+  } catch (e) { throw { code: 'net' }; }
+  let d = null; try { d = await r.json(); } catch (e) {}
+  if (!r.ok || !d || !d.ok) {
+    const err = d || { code: 'server' };
+    if (err.code === 'auth' && action !== 'login') showLock('Sessiya bitib. PIN kodu yenidən yazın.');
+    throw err;
+  }
+  return d;
+}
+const errText = e => e && e.error ? e.error : e && e.code === 'net' ? 'İnternet bağlantısı yoxdur. Yenidən yoxlayın.' : e && e.code === 'locked' ? 'Çox yanlış cəhd oldu. Bir az sonra yenidən yoxlayın.' : 'Əməliyyat alınmadı. Yenidən yoxlayın.';
+
+/* ---------- PIN screen ---------- */
+const pinBox = $('#pin'), lockMsg = $('#lockmsg');
+for (let i = 0; i < 8; i++) {
+  const inp = document.createElement('input');
+  inp.type = 'password'; inp.inputMode = 'numeric'; inp.maxLength = 1; inp.autocomplete = 'off'; inp.setAttribute('aria-label', (i + 1) + '-ci rəqəm');
+  pinBox.appendChild(inp);
+}
+const pins = [...pinBox.children];
+let pinBusy = false, lockUntil = 0, lockTick = null;
+function pinClear(focus) { pins.forEach(p => { p.value = ''; p.classList.remove('on'); }); if (focus) pins[0].focus(); }
+function pinMsg(t, err) { lockMsg.textContent = t; lockMsg.classList.toggle('err', !!err); }
+function pinDisabled(v) { pins.forEach(p => p.disabled = v); }
+function startLockCountdown(sec) {
+  lockUntil = Date.now() + sec * 1000; pinDisabled(true); pinClear(false); clearInterval(lockTick);
+  const tick = () => {
+    const left = Math.ceil((lockUntil - Date.now()) / 1000);
+    if (left <= 0) { clearInterval(lockTick); pinDisabled(false); pinMsg('İndi yenidən yoxlaya bilərsiniz.'); pins[0].focus(); return; }
+    const m = Math.floor(left / 60), s = left % 60;
+    pinMsg('Çox yanlış cəhd oldu. ' + (m ? m + ' dəqiqə ' : '') + s + ' saniyə sonra yenidən yoxlayın.', true);
+  };
+  tick(); lockTick = setInterval(tick, 1000);
+}
+async function pinSubmit() {
+  if (pinBusy) return; const pin = pins.map(p => p.value).join(''); if (!/^\d{8}$/.test(pin)) return;
+  pinBusy = true; pinBox.classList.add('busy'); pinMsg('Yoxlanılır...');
+  try {
+    const d = await api('login', { pin });
+    token = d.token; try { sessionStorage.setItem('cmr_t', token); } catch (e) {}
+    pinClear(false); await enter();
+  } catch (e) {
+    pinBox.classList.remove('bad'); void pinBox.offsetWidth; pinBox.classList.add('bad');
+    if (e.code === 'locked') startLockCountdown(e.wait || 900);
+    else if (e.code === 'wrong') { pinClear(true); pinMsg('PIN düzgün deyil. ' + (e.left > 0 ? e.left + ' cəhd qalıb.' : ''), true); }
+    else { pinClear(true); pinMsg(errText(e), true); }
+  } finally { pinBusy = false; pinBox.classList.remove('busy'); }
+}
+pins.forEach((p, i) => {
+  p.addEventListener('input', () => {
+    const v = p.value.replace(/\D/g, ''); p.value = v.slice(-1); p.classList.toggle('on', !!p.value);
+    if (p.value && i < 7) pins[i + 1].focus();
+    if (pins.every(x => x.value)) pinSubmit();
+  });
+  p.addEventListener('keydown', e => {
+    if (e.key === 'Backspace' && !p.value && i > 0) { pins[i - 1].value = ''; pins[i - 1].classList.remove('on'); pins[i - 1].focus(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' && i > 0) pins[i - 1].focus();
+    if (e.key === 'ArrowRight' && i < 7) pins[i + 1].focus();
+  });
+  p.addEventListener('paste', e => {
+    const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 8); if (!t) return; e.preventDefault();
+    t.split('').forEach((ch, k) => { if (pins[k]) { pins[k].value = ch; pins[k].classList.add('on'); } });
+    (pins[Math.min(t.length, 7)]).focus(); if (t.length === 8) pinSubmit();
+  });
+});
+function showLock(msg) {
+  token = null; try { sessionStorage.removeItem('cmr_t'); } catch (e) {}
+  S.students = []; clearTimeout(idleTimer); closeDrawer(); closeModal();
+  $('#app').hidden = true; $('#lock').hidden = false; pinClear(false);
+  if (Date.now() >= lockUntil) { pinDisabled(false); pinMsg(msg || 'Daxil olmaq üçün 8 rəqəmli PIN kodu yazın.'); setTimeout(() => pins[0].focus(), 50); }
+}
+function idleReset() { clearTimeout(idleTimer); if (token) idleTimer = setTimeout(() => { api('logout').catch(() => {}); showLock('Uzun müddət əməliyyat olmadığı üçün baza kilidləndi.'); }, IDLE_MIN * 60000); }
+['pointerdown', 'keydown', 'scroll'].forEach(ev => window.addEventListener(ev, idleReset, { passive: true }));
+
+/* ---------- load ---------- */
+async function enter() {
+  const d = await api('data');
+  S.students = d.students; S.baseline = d.baseline; S.today = d.today;
+  $('#lock').hidden = true; $('#app').hidden = false; idleReset(); renderAll();
+}
+function renderAll() { renderIcmal(); renderFilters(); renderList(); }
+function setView(v) {
+  S.view = v; $('#v-icmal').hidden = v !== 'icmal'; $('#v-sagirdler').hidden = v !== 'sagirdler';
+  $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v)); window.scrollTo(0, 0);
+}
+$$('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+/* ---------- dashboard ---------- */
+const acadStart = () => { const [y, m] = S.today.split('-').map(Number); return (m >= 9 ? y : y - 1) + '-09-01'; };
+function movement() {
+  const b = S.baseline || {}, joins = b.joins || {};
+  const cur = S.today.slice(0, 7); let [y, m] = acadStart().split('-').map(Number); const rows = [];
+  for (let i = 0; i < 12; i++) { const k = y + '-' + String(m).padStart(2, '0'); rows.push({ k, join: joins[k] || 0, left: 0 }); if (k === cur) break; if (++m > 12) { m = 1; y++; } }
+  const at = {}; rows.forEach(r => at[r.k] = r);
+  for (const s of S.students) {
+    if (s.joined_at && at[s.joined_at.slice(0, 7)]) at[s.joined_at.slice(0, 7)].join++;
+    if (s.status === 'ayrilib' && s.left_at && at[s.left_at.slice(0, 7)]) at[s.left_at.slice(0, 7)].left++;
+  }
+  let end = S.students.filter(s => s.status === 'aktiv').length;
+  for (let i = rows.length - 1; i >= 0; i--) { rows[i].end = end; rows[i].start = end - rows[i].join + rows[i].left; end = rows[i].start; }
+  return rows;
+}
+function renderIcmal() {
+  const act = S.students.filter(s => s.status === 'aktiv'), from = acadStart();
+  const gone = S.students.filter(s => s.status === 'ayrilib' && s.left_at && s.left_at >= from);
+  const total = act.reduce((a, s) => a + s.odenis, 0), girls = act.filter(s => s.cins === 'Qız').length;
+  const avg = act.length ? (total / act.length).toFixed(1).replace('.', ',') : '0';
+  $('#when').textContent = 'Vəziyyət: ' + dstr(S.today);
+  $('#kpis').innerHTML =
+    `<div class="kpi main"><b class="num">${act.length}</b><span>Aktiv şagirdlər</span></div>` +
+    `<div class="kpi"><b class="num">${gone.length}</b><span>Ayrılanlar, ${dstr(from).replace(/ \d{4}$/, '')}dan bəri</span></div>` +
+    `<div class="kpi"><b class="num">${girls} / ${act.length - girls}</b><span>Aktiv qız / oğlan</span></div>` +
+    `<div class="kpi dark"><b class="num">${fmt(total)}<small>AZN</small></b><span>Aylıq ödəniş, aktivlər</span></div>` +
+    `<div class="kpi"><b class="num">${avg}<small>AZN</small></b><span>Orta aylıq ödəniş</span></div>`;
+  const rows = movement(), day = Number(S.today.slice(8)), cur = S.today.slice(0, 7);
+  let tj = 0, tl = 0;
+  $('#mv').innerHTML = '<thead><tr><th>Ay</th><th class="c">Ay əvvəlinə aktiv</th><th class="c">Gələnlər</th><th class="c">Gedənlər</th><th class="c">Ay sonuna aktiv</th></tr></thead><tbody>' +
+    rows.map(r => { tj += r.join; tl += r.left; const nm = cap(AY[Number(r.k.slice(5)) - 1]) + (r.k === cur && day > 1 ? ' (1 ilə ' + day + ')' : '');
+      return `<tr><td>${nm}</td><td class="c num">${r.start}</td><td class="c num in">${r.join}</td><td class="c num out">${r.left}</td><td class="c num"><b>${r.end}</b></td></tr>`; }).join('') +
+    `</tbody><tfoot><tr><td>Cəmi</td><td></td><td class="c num">${tj}</td><td class="c num">${tl}</td><td></td></tr></tfoot>`;
+  $('#mvnote').textContent = cap(AY[Number(cur.slice(5)) - 1]) + ' ayı bu günə qədər olan hərəkəti göstərir.';
+  const grp = (key, list) => list.map(v => { const g = act.filter(s => s[key] === v); return { v, n: g.length, sum: g.reduce((a, s) => a + s.odenis, 0) }; }).filter(g => g.n);
+  $('#split').innerHTML = grp('sektor', SEKTOR).concat(grp('format', FORMAT)).map(g =>
+    `<div class="cell"><span>${esc(g.v)}${SEKTOR.includes(g.v) ? ' sektoru' : ''}</span><b class="num">${g.n}</b><i class="num">${fmt(g.sum)} AZN</i></div>`).join('');
+  const bs = []; for (let n = 1; n <= 11; n++) { const g = act.filter(s => s.sinif === n); bs.push({ n, c: g.length, sum: g.reduce((a, s) => a + s.odenis, 0) }); }
+  const mx = Math.max(1, ...bs.map(b => b.c));
+  $('#bars').innerHTML = bs.map(b => `<div class="bar"><span class="t">${sinifT(b.n)}</span><div class="track">${b.c ? `<div class="fill" style="width:${Math.max(3, b.c / mx * 100)}%"></div>` : ''}</div><span class="v num"><b>${b.c}</b> şagird, ${fmt(b.sum)} AZN</span></div>`).join('');
+}
+
+/* ---------- list ---------- */
+const COLS = [['ad', 'Ad'], ['soyad', 'Soyad'], ['cins', 'Cinsi'], ['valideyn', 'Valideynin adı, soyadı'], ['qohumluq', 'Valideyn', 'c'], ['sinif', 'Sinif', 'c'], ['sektor', 'Sektor', 'c'], ['format', 'Format', 'c'], ['odenis', 'Ödəniş (AZN)', 'c']];
+function renderFilters() {
+  const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+  $('#fSinif').innerHTML = opt('', 'Bütün siniflər') + Array.from({ length: 11 }, (_, i) => opt(i + 1, sinifT(i + 1))).join('');
+  $('#fSektor').innerHTML = opt('', 'Bütün sektorlar') + SEKTOR.map(v => opt(v, v)).join('');
+  $('#fFormat').innerHTML = opt('', 'Qrup və fərdi') + FORMAT.map(v => opt(v, v)).join('');
+  $('#fCins').innerHTML = opt('', 'Qız və oğlan') + CINS.map(v => opt(v, v)).join('');
+  $('#fSinif').value = S.f.sinif; $('#fSektor').value = S.f.sektor; $('#fFormat').value = S.f.format; $('#fCins').value = S.f.cins; $('#q').value = S.f.q;
+}
+function filtered() {
+  const f = S.f, q = fold(f.q.trim()), ql = low(f.q.trim());
+  let rows = S.students.filter(s =>
+    (f.status === 'all' || s.status === f.status) && (!f.sinif || s.sinif === Number(f.sinif)) && (!f.sektor || s.sektor === f.sektor) && (!f.format || s.format === f.format) && (!f.cins || s.cins === f.cins) &&
+    (!q || [s.ad + ' ' + s.soyad, s.soyad + ' ' + s.ad, s.valideyn, s.telefon].some(t => t && (fold(t).includes(q) || low(t).includes(ql) || (/\d/.test(q) && String(t).replace(/\D/g, '').includes(q.replace(/\D/g, '') || '~'))))));
+  const { key, dir } = S.sort;
+  const cmp = (a, b) => { const x = a[key], y = b[key]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'az'); };
+  rows.sort((a, b) => cmp(a, b) * dir || a.soyad.localeCompare(b.soyad, 'az') || a.ad.localeCompare(b.ad, 'az') || a.id - b.id);
+  return rows;
+}
+function renderList() {
+  const all = S.students, na = all.filter(s => s.status === 'aktiv').length;
+  $('#seg').innerHTML = [['aktiv', 'Aktiv', na], ['ayrilib', 'Ayrılanlar', all.length - na], ['all', 'Hamısı', all.length]].map(([v, t, n]) => `<button data-st="${v}" aria-pressed="${S.f.status === v}">${t}<b class="num">${n}</b></button>`).join('');
+  $$('select.f').forEach(s => s.classList.toggle('set', !!s.value));
+  $('#bClear').hidden = !(S.f.q || S.f.sinif || S.f.sektor || S.f.format || S.f.cins);
+  const rows = filtered(), showLeft = S.f.status !== 'aktiv';
+  const cols = showLeft ? COLS.concat([['left_at', 'Ayrılma tarixi', 'c']]) : COLS;
+  const cell = (s, k) => k === 'left_at' ? (s.left_at ? dstr(s.left_at) : s.status === 'aktiv' ? '<span class="pill ok">Aktiv</span>' : '') : esc(s[k] ?? '');
+  $('#tbl').innerHTML = '<thead><tr><th>№</th>' + cols.map(([k, t, c]) => `<th data-k="${k}" class="${c || ''}"${S.sort.key === k ? ` aria-sort="${S.sort.dir > 0 ? 'ascending' : 'descending'}"` : ''}>${t}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map((s, i) => `<tr data-id="${s.id}"><td class="n num">${i + 1}</td>` + cols.map(([k, , c]) => `<td class="${c || ''}${k === 'ad' || k === 'soyad' ? ' nm' : ''}${k === 'odenis' ? ' pay num' : ''}">${cell(s, k)}</td>`).join('') + '</tr>').join('') + '</tbody>';
+  $('#cards').innerHTML = rows.map(s => `<button class="sc" data-id="${s.id}"><span class="n1">${esc(s.ad)} ${esc(s.soyad)}</span><span class="p1 num">${fmt(s.odenis)}<small>AZN</small></span>` +
+    `<span class="m1">${s.valideyn ? esc(s.valideyn) + (s.qohumluq ? ', ' + low(s.qohumluq) : '') : 'Valideyn yazılmayıb'}</span>` +
+    `<span class="tags"><span class="tag">${sinifT(s.sinif)}</span><span class="tag">${esc(s.sektor)}</span><span class="tag">${esc(s.format)}</span>${s.status === 'ayrilib' ? `<span class="pill off">Ayrılıb${s.left_at ? ', ' + dstr(s.left_at) : ''}</span>` : ''}</span></button>`).join('');
+  $('#empty').hidden = rows.length > 0;
+  const pay = rows.filter(s => s.status === 'aktiv').reduce((a, s) => a + s.odenis, 0);
+  $('#sum').innerHTML = `<span>Siyahıda<b class="num">${rows.length}</b> şagird</span>` + (S.f.status !== 'ayrilib' ? `<span>Aktivlərin aylıq ödənişi<b class="num">${fmt(pay)} AZN</b></span>` : '');
+}
+$('#q').addEventListener('input', e => { S.f.q = e.target.value; renderList(); });
+$('#seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.f.status = b.dataset.st; renderList(); });
+[['fSinif', 'sinif'], ['fSektor', 'sektor'], ['fFormat', 'format'], ['fCins', 'cins']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S.f[k] = e.target.value; renderList(); }));
+$('#bClear').addEventListener('click', () => { Object.assign(S.f, { q: '', sinif: '', sektor: '', format: '', cins: '' }); renderFilters(); renderList(); });
+$('#tbl').addEventListener('click', e => {
+  const th = e.target.closest('th[data-k]'); if (th) { const k = th.dataset.k; S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : 1 }; renderList(); return; }
+  const tr = e.target.closest('tr[data-id]'); if (tr) openCard(Number(tr.dataset.id));
+});
+$('#cards').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openCard(Number(b.dataset.id)); });
+
+/* ---------- Excel ---------- */
+let xlsxLoading = null;
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  return xlsxLoading || (xlsxLoading = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = res; s.onerror = () => { xlsxLoading = null; rej(); }; document.head.appendChild(s); }));
+}
+$('#bXls').addEventListener('click', async () => {
+  const b = $('#bXls'); b.disabled = true;
+  try {
+    await loadXlsx();
+    const rows = filtered();
+    const aoa = [['№', 'Ad', 'Soyad', 'Cinsi', 'Valideynin adı, soyadı', 'Valideyn', 'Telefon', 'Sinif', 'Sektor', 'Format', 'Ödəniş (AZN)', 'Vəziyyət', 'Qoşulma tarixi', 'Ayrılma tarixi', 'Ayrılma səbəbi', 'Qeyd']]
+      .concat(rows.map((s, i) => [i + 1, s.ad, s.soyad, s.cins, s.valideyn || '', s.qohumluq || '', s.telefon || '', s.sinif, s.sektor, s.format, s.odenis, s.status === 'aktiv' ? 'Aktiv' : 'Ayrılıb', s.joined_at || '', s.left_at || '', s.left_reason || '', s.qeyd || '']));
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [5, 14, 18, 8, 26, 9, 18, 6, 12, 8, 12, 10, 13, 13, 24, 30].map(w => ({ wch: w }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Şagirdlər');
+    XLSX.writeFile(wb, 'Guvvatli_Center_sagirdler_' + S.today + '.xlsx');
+  } catch (e) { toast('Excel faylı hazırlanmadı. Yenidən yoxlayın.'); }
+  b.disabled = false;
+});
+
+/* ---------- drawer: student card and form ---------- */
+const drawer = $('#drawer'), veil = $('#veil'), modal = $('#modal');
+function openDrawer(html) { drawer.innerHTML = html; drawer.classList.add('on'); drawer.setAttribute('aria-hidden', 'false'); veil.classList.add('on'); }
+function closeDrawer() { drawer.classList.remove('on'); drawer.setAttribute('aria-hidden', 'true'); if (!modal.classList.contains('on')) veil.classList.remove('on'); }
+function closeModal() { modal.classList.remove('on'); modal.setAttribute('aria-hidden', 'true'); modal.innerHTML = ''; if (!drawer.classList.contains('on')) veil.classList.remove('on'); }
+veil.addEventListener('click', () => { closeModal(); closeDrawer(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (modal.classList.contains('on')) closeModal(); else closeDrawer(); } });
+const byId = id => S.students.find(s => s.id === id);
+const fact = (t, v, cls) => `<div class="fact ${cls || ''}"><span>${t}</span><b>${v}</b></div>`;
+
+function openCard(id) {
+  const s = byId(id); if (!s) return; const on = s.status === 'aktiv';
+  openDrawer(
+    `<div class="dh"><div><span class="pill ${on ? 'ok' : 'off'}">${on ? 'Aktiv şagird' : 'Ayrılıb'}</span><h3 style="margin-top:10px">${esc(s.ad)} ${esc(s.soyad)}</h3></div><button class="x" data-a="close">Bağla</button></div>` +
+    `<div class="db"><div class="facts">` +
+    fact('Aylıq ödəniş', `<span class="num">${fmt(s.odenis)} AZN</span>`, 'big') + fact('Sinif', sinifT(s.sinif), 'big') +
+    fact('Sektor', esc(s.sektor)) + fact('Format', esc(s.format)) + fact('Cinsi', esc(s.cins)) + fact('Qoşulma tarixi', s.joined_at ? dstr(s.joined_at) : 'Yazılmayıb') +
+    fact('Valideyn', s.valideyn ? esc(s.valideyn) + (s.qohumluq ? ' (' + low(s.qohumluq) + ')' : '') : 'Yazılmayıb', 'w') +
+    fact('Telefon', s.telefon ? esc(s.telefon) : 'Yazılmayıb', 'w') +
+    (on ? '' : fact('Ayrılma tarixi', s.left_at ? dstr(s.left_at) : 'Yazılmayıb') + fact('Ayrılma səbəbi', s.left_reason ? esc(s.left_reason) : 'Yazılmayıb')) +
+    (s.qeyd ? fact('Qeyd', esc(s.qeyd), 'w') : '') +
+    `</div><div id="ask"></div></div>` +
+    `<div class="df"><button class="btn green" data-a="edit">Düzəliş et</button>` +
+    (on ? `<button class="btn dark" data-a="leave">Ayrıldı kimi qeyd et</button>` : `<button class="btn dark" data-a="back">Aktivə qaytar</button>`) +
+    `<button class="btn red" data-a="del">Sil</button></div>`);
+  drawer.dataset.id = id;
+}
+async function saveStudent(obj, okMsg) {
+  const d = await api('save', { student: obj }); const i = S.students.findIndex(s => s.id === d.student.id);
+  if (i >= 0) S.students[i] = d.student; else S.students.push(d.student);
+  renderIcmal(); renderList(); toast(okMsg); return d.student;
+}
+drawer.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, id = Number(drawer.dataset.id), s = byId(id), ask = $('#ask');
+  if (a === 'close') return closeDrawer();
+  if (a === 'edit') return openForm(s);
+  if (a === 'askno') { ask.innerHTML = ''; return; }
+  if (a === 'leave') { ask.innerHTML = `<div class="ask"><p>${esc(s.ad)} ${esc(s.soyad)} nə vaxt ayrılıb?</p><div class="fld"><label for="lvD">Ayrılma tarixi</label><input type="date" id="lvD" value="${S.today}" max="${S.today}"></div><div class="fld"><label for="lvR">Səbəbi (istəyə görə)</label><input id="lvR" maxlength="300" placeholder="Məsələn: başqa şəhərə köçüb"></div><div class="row"><button class="btn dark" data-a="leaveok">Ayrıldı kimi qeyd et</button><button class="btn soft" data-a="askno">Ləğv et</button></div></div>`; ask.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
+  if (a === 'del') { ask.innerHTML = `<div class="ask"><p>${esc(s.ad)} ${esc(s.soyad)} bazadan silinsin?</p><div class="row"><button class="btn red" data-a="delok">Bəli, sil</button><button class="btn soft" data-a="askno">Yox, qalsın</button></div></div>`; ask.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
+  b.disabled = true;
+  try {
+    if (a === 'leaveok') { await saveStudent(Object.assign({}, s, { status: 'ayrilib', left_at: $('#lvD').value || S.today, left_reason: $('#lvR').value }), 'Ayrılanlar siyahısına keçirildi.'); openCard(id); }
+    if (a === 'back') { await saveStudent(Object.assign({}, s, { status: 'aktiv' }), 'Şagird aktivlərə qaytarıldı.'); openCard(id); }
+    if (a === 'delok') {
+      await api('remove', { id }); S.students = S.students.filter(x => x.id !== id); renderIcmal(); renderList(); closeDrawer();
+      toast('Şagird silindi.', 'Geri qaytar', async () => { try { const d = await api('restore', { id }); S.students.push(d.student); renderIcmal(); renderList(); toast('Şagird geri qaytarıldı.'); } catch (er) { toast(errText(er)); } });
+    }
+    if (a === 'formok') await submitForm(b);
+  } catch (er) { b.disabled = false; if (a === 'formok') showFormErr(errText(er)); else toast(errText(er)); }
+});
+drawer.addEventListener('click', e => { const o = e.target.closest('.opt button'); if (!o) return; [...o.parentElement.children].forEach(x => x.setAttribute('aria-pressed', x === o)); });
+
+const optBtns = (name, list, val) => `<div class="opt" data-name="${name}">` + list.map(v => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === val}">${esc(v)}</button>`).join('') + '</div>';
+function openForm(s) {
+  const n = !s; s = s || { ad: '', soyad: '', cins: '', valideyn: '', qohumluq: 'Ana', telefon: '', sinif: '', sektor: 'Azərbaycan', format: 'Qrup', odenis: '', joined_at: S.today, qeyd: '' };
+  const v = k => esc(s[k] ?? '');
+  openDrawer(
+    `<div class="dh"><h3>${n ? 'Yeni şagird' : 'Düzəliş'}</h3><button class="x" data-a="close">Bağla</button></div>` +
+    `<div class="db"><div class="form" id="form">` +
+    `<div class="fld"><label for="fAd">Ad</label><input id="fAd" maxlength="60" value="${v('ad')}" autocomplete="off"></div>` +
+    `<div class="fld"><label for="fSoyad">Soyad</label><input id="fSoyad" maxlength="60" value="${v('soyad')}" autocomplete="off"></div>` +
+    `<div class="fld"><span class="lb">Cinsi</span>${optBtns('cins', CINS, s.cins)}</div>` +
+    `<div class="fld"><label for="fSin">Sinif</label><select id="fSin"><option value="">Seçin</option>${Array.from({ length: 11 }, (_, i) => `<option value="${i + 1}"${s.sinif === i + 1 ? ' selected' : ''}>${sinifT(i + 1)}</option>`).join('')}</select></div>` +
+    `<div class="fld w"><span class="lb">Sektor</span>${optBtns('sektor', SEKTOR, s.sektor)}</div>` +
+    `<div class="fld"><span class="lb">Format</span>${optBtns('format', FORMAT, s.format)}</div>` +
+    `<div class="fld"><label for="fPay">Aylıq ödəniş (AZN)</label><input id="fPay" inputmode="numeric" maxlength="6" value="${v('odenis')}" autocomplete="off"></div>` +
+    `<div class="fld w"><label for="fVal">Valideynin adı, soyadı</label><input id="fVal" maxlength="120" value="${v('valideyn')}" autocomplete="off"></div>` +
+    `<div class="fld"><span class="lb">Valideyn</span>${optBtns('qohumluq', QOHUM, s.qohumluq)}</div>` +
+    `<div class="fld"><label for="fTel">Telefon</label><input id="fTel" inputmode="tel" maxlength="40" value="${v('telefon')}" placeholder="+994" autocomplete="off"></div>` +
+    `<div class="fld"><label for="fJoin">Qoşulma tarixi</label><input type="date" id="fJoin" value="${v('joined_at')}" max="${S.today}"></div>` +
+    (s.status === 'ayrilib' ? `<div class="fld"><label for="fLeft">Ayrılma tarixi</label><input type="date" id="fLeft" value="${v('left_at')}" max="${S.today}"></div><div class="fld w"><label for="fWhy">Ayrılma səbəbi</label><input id="fWhy" maxlength="300" value="${v('left_reason')}"></div>` : '<div></div>') +
+    `<div class="fld w"><label for="fNote">Qeyd</label><textarea id="fNote" maxlength="2000">${v('qeyd')}</textarea></div>` +
+    `</div></div><div class="df"><button class="btn green" data-a="formok">${n ? 'Bazaya əlavə et' : 'Yadda saxla'}</button><button class="btn soft" data-a="close">Ləğv et</button></div>`);
+  drawer.dataset.id = n ? '' : s.id; setTimeout(() => $('#fAd').focus(), 250);
+}
+function showFormErr(t) { let e = $('#form .ferr'); if (!e) { e = document.createElement('div'); e.className = 'ferr'; $('#form').prepend(e); } e.textContent = t; e.scrollIntoView({ block: 'nearest' }); }
+async function submitForm(btn) {
+  const pick = name => { const o = drawer.querySelector(`.opt[data-name="${name}"] [aria-pressed="true"]`); return o ? o.dataset.v : ''; };
+  const id = drawer.dataset.id ? Number(drawer.dataset.id) : null, old = id ? byId(id) : null, pay = $('#fPay').value.trim();
+  const o = { ad: $('#fAd').value, soyad: $('#fSoyad').value, cins: pick('cins'), sinif: Number($('#fSin').value), sektor: pick('sektor'), format: pick('format'), odenis: pay === '' ? NaN : Number(pay),
+    valideyn: $('#fVal').value, qohumluq: pick('qohumluq'), telefon: $('#fTel').value, joined_at: $('#fJoin').value || null, qeyd: $('#fNote').value, status: old ? old.status : 'aktiv' };
+  if (old && old.status === 'ayrilib') { o.left_at = $('#fLeft').value || old.left_at; o.left_reason = $('#fWhy').value; }
+  if (id) o.id = id;
+  if (!o.ad.trim() || !o.soyad.trim()) { btn.disabled = false; return showFormErr('Ad və soyad yazılmalıdır.'); }
+  if (!o.cins) { btn.disabled = false; return showFormErr('Cinsi seçilməlidir.'); }
+  if (!o.sinif) { btn.disabled = false; return showFormErr('Sinif seçilməlidir.'); }
+  if (!Number.isInteger(o.odenis) || o.odenis < 0) { btn.disabled = false; return showFormErr('Aylıq ödəniş rəqəmlə yazılmalıdır.'); }
+  const st = await saveStudent(o, id ? 'Dəyişiklik yadda saxlanıldı.' : 'Şagird bazaya əlavə olundu.');
+  openCard(st.id);
+}
+$('#bNew').addEventListener('click', () => openForm(null));
+
+/* ---------- PIN change, lock ---------- */
+$('#bLock').addEventListener('click', () => { api('logout').catch(() => {}); showLock(); });
+$('#bPin').addEventListener('click', () => {
+  modal.innerHTML = `<div class="box"><h3>PIN kodu dəyiş</h3><p>Yeni PIN 8 rəqəmdən ibarət olmalıdır. Dəyişəndən sonra başqa cihazlarda yenidən giriş tələb olunacaq.</p>` +
+    `<div class="fld"><label for="p0">İndiki PIN</label><input id="p0" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>` +
+    `<div class="fld"><label for="p1">Yeni PIN</label><input id="p1" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>` +
+    `<div class="fld"><label for="p2">Yeni PIN, təkrar</label><input id="p2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></div>` +
+    `<div class="ferr" id="perr" hidden></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn green" id="pOk">Dəyiş</button><button class="btn soft" id="pNo">Ləğv et</button></div></div>`;
+  modal.classList.add('on'); modal.setAttribute('aria-hidden', 'false'); veil.classList.add('on'); setTimeout(() => $('#p0').focus(), 100);
+  const err = t => { $('#perr').textContent = t; $('#perr').hidden = false; };
+  $('#pNo').addEventListener('click', closeModal);
+  $('#pOk').addEventListener('click', async () => {
+    const a = $('#p0').value, b = $('#p1').value, c = $('#p2').value;
+    if (!/^\d{8}$/.test(a)) return err('İndiki PIN 8 rəqəm olmalıdır.');
+    if (!/^\d{8}$/.test(b)) return err('Yeni PIN 8 rəqəm olmalıdır.');
+    if (b !== c) return err('Yeni PIN iki dəfə eyni yazılmalıdır.');
+    if (a === b) return err('Yeni PIN indikindən fərqli olmalıdır.');
+    $('#pOk').disabled = true;
+    try { await api('change_pin', { current: a, next: b }); closeModal(); toast('PIN kod dəyişdirildi.'); }
+    catch (e) { $('#pOk').disabled = false; err(errText(e)); }
+  });
+});
+
+/* ---------- toast ---------- */
+let toastT = null;
+function toast(msg, action, fn) {
+  const t = $('#toast'); t.innerHTML = ''; const sp = document.createElement('span'); sp.textContent = msg; t.appendChild(sp); t.classList.toggle('plain', !action);
+  if (action) { const b = document.createElement('button'); b.textContent = action; b.addEventListener('click', () => { t.classList.remove('on'); fn(); }); t.appendChild(b); }
+  t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), action ? 8000 : 3200);
+}
+
+/* ---------- start ---------- */
+(async () => {
+  if (token) { try { await enter(); return; } catch (e) { if (e.code !== 'auth') { showLock(errText(e)); return; } } }
+  showLock();
+})();
+</script>
+</body>
+</html>
