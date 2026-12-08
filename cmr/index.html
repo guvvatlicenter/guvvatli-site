@@ -199,6 +199,26 @@ select.f.set{background-color:var(--lime-soft)}
 #toast button{background:var(--lime);color:var(--ink);border-radius:100px;padding:7px 14px;font-weight:800;font-size:13.5px;white-space:nowrap}
 #toast.plain{padding-right:22px}
 
+/* ===== teachers ===== */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tc{background:var(--paper);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.tc h3{font-size:25px}
+.tc .sek,.tc .sn{display:flex;gap:6px;flex-wrap:wrap}
+.tc .sek{margin-top:10px}
+.tag.lime{background:var(--lime-soft);color:var(--green-deep)}
+.tag b{font-weight:900;margin-left:6px}
+.tc .big{display:flex;align-items:baseline;gap:10px}
+.tc .big b{font-size:54px;font-weight:900;letter-spacing:-.045em;line-height:.9;color:var(--green-deep)}
+.tc .big span{color:var(--muted);font-weight:600}
+.tc .facts{margin-top:0}
+.tc .none,.bars .none{margin:0;color:var(--muted);font-weight:500}
+.tc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.warn{background:var(--lime-soft);border-radius:18px;padding:14px 18px;display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:700;margin-bottom:14px}
+.bars.wide .bar{grid-template-columns:150px 1fr 150px}
+.hint{font-size:12.5px;color:var(--muted);font-weight:500}
+.list .mu{color:var(--muted)}
+#tsum{margin-top:14px}
+
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}}
 @media (max-width:760px){
   body{font-size:15px}
@@ -206,12 +226,13 @@ select.f.set{background-color:var(--lime-soft)}
   .brand span{display:none}
   .top .sp{display:none}
   .tabs{order:3;width:100%}
-  .tabs button{flex:1}
+  .tabs button{flex:1;padding:9px 6px}
   .top .acts{margin-left:auto;display:flex;gap:6px}
   .kpis{grid-template-columns:1fr 1fr}
   .kpi.main{grid-column:1/-1}
   .bars{gap:12px}
-  .bar{grid-template-columns:1fr auto;gap:5px 8px;font-size:14px}
+  .bar,.bars.wide .bar{grid-template-columns:1fr auto;gap:5px 8px;font-size:14px}
+  .tc{padding:20px 18px}
   .bar .track{grid-column:1/-1;order:3;height:16px}
   .scroll.list{display:none}
   .cards{display:flex}
@@ -225,6 +246,7 @@ select.f.set{background-color:var(--lime-soft)}
   main{padding-top:22px}
   .top .btn{padding:10px 15px;font-size:13.5px}
   #bNew{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;padding:16px 22px;font-size:15px;box-shadow:0 10px 30px rgba(6,20,14,.35)}
+  body[data-view="muellimler"] #bNew{display:none}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (min-width:761px){.top .acts{display:flex;gap:8px}}
@@ -252,6 +274,7 @@ select.f.set{background-color:var(--lime-soft)}
     <div class="tabs" role="tablist">
       <button role="tab" data-view="icmal" aria-selected="true">İcmal</button>
       <button role="tab" data-view="sagirdler" aria-selected="false">Şagirdlər</button>
+      <button role="tab" data-view="muellimler" aria-selected="false">Müəllimlər</button>
     </div>
     <div class="sp"></div>
     <div class="acts">
@@ -272,6 +295,8 @@ select.f.set{background-color:var(--lime-soft)}
       </div>
       <h2>Siniflər üzrə aktiv şagirdlər</h2>
       <div class="card pad"><div class="bars" id="bars"></div></div>
+      <h2>Müəllimlər üzrə aktiv şagirdlər</h2>
+      <div class="card pad"><div class="bars wide" id="tbars"></div></div>
     </section>
 
     <section id="v-sagirdler" hidden>
@@ -285,12 +310,21 @@ select.f.set{background-color:var(--lime-soft)}
         <select class="f" id="fSektor" aria-label="Sektor"></select>
         <select class="f" id="fFormat" aria-label="Format"></select>
         <select class="f" id="fCins" aria-label="Cinsi"></select>
+        <select class="f" id="fMuel" aria-label="Müəllim"></select>
         <button class="clear" id="bClear" hidden>Filtrləri təmizlə</button>
       </div>
       <div class="card scroll list"><table id="tbl"></table></div>
       <div class="cards" id="cards"></div>
       <div class="empty" id="empty" hidden>Bu şərtlərə uyğun şagird tapılmadı.</div>
       <div class="sum" id="sum"></div>
+    </section>
+
+    <section id="v-muellimler" hidden>
+      <div class="hd"><h1>Müəllimlər</h1><button class="btn dark" id="bNewT">Yeni müəllim</button></div>
+      <div class="warn" id="twarn" hidden></div>
+      <div class="tgrid" id="tgrid"></div>
+      <div class="empty" id="tempty" hidden>Hələ müəllim əlavə olunmayıb.</div>
+      <div class="sum" id="tsum"></div>
     </section>
   </main>
 </div>
@@ -316,7 +350,12 @@ const low = s => String(s ?? '').toLocaleLowerCase('az');
 const fold = s => low(s).replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g');
 const SEKTOR = ['Azərbaycan', 'Rus', 'İngilis'], FORMAT = ['Qrup', 'Fərdi'], CINS = ['Qız', 'Oğlan'], QOHUM = ['Ana', 'Ata', 'Digər'];
 
-const S = { students: [], baseline: null, today: '', view: 'icmal', f: { q: '', status: 'aktiv', sinif: '', sektor: '', format: '', cins: '' }, sort: { key: 'soyad', dir: 1 } };
+const S = { students: [], teachers: [], baseline: null, today: '', view: 'icmal', f: { q: '', status: 'aktiv', sinif: '', sektor: '', format: '', cins: '', muel: '' }, sort: { key: 'soyad', dir: 1 } };
+const tById = id => S.teachers.find(t => t.id === id);
+const tName = id => { const t = id == null ? null : tById(id); return t ? t.ad : null; };
+const tFull = id => { const n = tName(id); return n ? n + ' müəllim' : null; };
+const joinVe = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' və ' + a[a.length - 1] : (a[0] || '');
+const sekT = t => joinVe(t.sektorlar) + (t.sektorlar.length > 1 ? ' sektorları' : ' sektoru');
 let token = null, idleTimer = null;
 try { token = sessionStorage.getItem('cmr_t'); } catch (e) {}
 
@@ -390,7 +429,7 @@ pins.forEach((p, i) => {
 });
 function showLock(msg) {
   token = null; try { sessionStorage.removeItem('cmr_t'); } catch (e) {}
-  S.students = []; clearTimeout(idleTimer); closeDrawer(); closeModal();
+  S.students = []; S.teachers = []; clearTimeout(idleTimer); closeDrawer(); closeModal();
   $('#app').hidden = true; $('#lock').hidden = false; pinClear(false);
   if (Date.now() >= lockUntil) { pinDisabled(false); pinMsg(msg || 'Daxil olmaq üçün 8 rəqəmli PIN kodu yazın.'); setTimeout(() => pins[0].focus(), 50); }
 }
@@ -400,12 +439,14 @@ function idleReset() { clearTimeout(idleTimer); if (token) idleTimer = setTimeou
 /* ---------- load ---------- */
 async function enter() {
   const d = await api('data');
-  S.students = d.students; S.baseline = d.baseline; S.today = d.today;
+  S.students = d.students; S.teachers = d.teachers || []; S.baseline = d.baseline; S.today = d.today;
   $('#lock').hidden = true; $('#app').hidden = false; idleReset(); renderAll();
 }
-function renderAll() { renderIcmal(); renderFilters(); renderList(); }
+function renderAll() { renderIcmal(); renderFilters(); renderList(); renderTeachers(); }
+function refresh() { renderIcmal(); renderList(); renderTeachers(); }
 function setView(v) {
-  S.view = v; $('#v-icmal').hidden = v !== 'icmal'; $('#v-sagirdler').hidden = v !== 'sagirdler';
+  S.view = v; $('#v-icmal').hidden = v !== 'icmal'; $('#v-sagirdler').hidden = v !== 'sagirdler'; $('#v-muellimler').hidden = v !== 'muellimler';
+  document.body.dataset.view = v;
   $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v)); window.scrollTo(0, 0);
 }
 $$('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
@@ -449,26 +490,93 @@ function renderIcmal() {
     `<div class="cell"><span>${esc(g.v)}${SEKTOR.includes(g.v) ? ' sektoru' : ''}</span><b class="num">${g.n}</b><i class="num">${fmt(g.sum)} AZN</i></div>`).join('');
   const bs = []; for (let n = 1; n <= 11; n++) { const g = act.filter(s => s.sinif === n); bs.push({ n, c: g.length, sum: g.reduce((a, s) => a + s.odenis, 0) }); }
   const mx = Math.max(1, ...bs.map(b => b.c));
-  $('#bars').innerHTML = bs.map(b => `<div class="bar"><span class="t">${sinifT(b.n)}</span><div class="track">${b.c ? `<div class="fill" style="width:${Math.max(3, b.c / mx * 100)}%"></div>` : ''}</div><span class="v num"><b>${b.c}</b> şagird, ${fmt(b.sum)} AZN</span></div>`).join('');
+  const bar = (t, c, sum, top) => `<div class="bar"><span class="t">${t}</span><div class="track">${c ? `<div class="fill" style="width:${Math.max(3, c / top * 100)}%"></div>` : ''}</div><span class="v num"><b>${c}</b> şagird, ${fmt(sum)} AZN</span></div>`;
+  $('#bars').innerHTML = bs.map(b => bar(sinifT(b.n), b.c, b.sum, mx)).join('');
+  const ts = tStats(), tmx = Math.max(1, ts.none.n, ...ts.list.map(g => g.n));
+  $('#tbars').innerHTML = ts.list.length || ts.none.n
+    ? ts.list.map(g => bar(esc(g.t.ad) + ' müəllim', g.n, g.sum, tmx)).join('') + (ts.none.n ? bar('Müəllimi yazılmayıb', ts.none.n, ts.none.sum, tmx) : '')
+    : '<p class="none">Hələ müəllim əlavə olunmayıb.</p>';
+}
+
+/* ---------- teachers ---------- */
+function tStats() {
+  const m = new Map(S.teachers.map(t => [t.id, { t, n: 0, sum: 0, qrup: 0, ferdi: 0, by: {} }])), none = { n: 0, sum: 0 };
+  for (const s of S.students) {
+    if (s.status !== 'aktiv') continue;
+    const g = m.get(s.teacher_id);
+    if (!g) { none.n++; none.sum += s.odenis; continue; }
+    g.n++; g.sum += s.odenis; if (s.format === 'Fərdi') g.ferdi++; else g.qrup++; g.by[s.sinif] = (g.by[s.sinif] || 0) + 1;
+  }
+  return { list: [...m.values()], none };
+}
+function renderTeachers() {
+  const st = tStats();
+  $('#tgrid').innerHTML = st.list.map(g => {
+    const t = g.t;
+    return `<article class="tc" data-tid="${t.id}"><div><h3>${esc(t.ad)} müəllim</h3><div class="sek">${t.sektorlar.map(v => `<span class="tag lime">${esc(v)} sektoru</span>`).join('')}</div></div>` +
+      `<div class="big"><b class="num">${g.n}</b><span>aktiv şagird</span></div>` +
+      (g.n ? `<div class="sn">${Object.keys(g.by).map(Number).sort((a, b) => a - b).map(n => `<span class="tag">${sinifT(n)}<b class="num">${g.by[n]}</b></span>`).join('')}</div>` +
+        `<div class="facts">${fact('Qrup / fərdi', `<span class="num">${g.qrup} / ${g.ferdi}</span>`)}${fact('Aylıq ödəniş', `<span class="num">${fmt(g.sum)} AZN</span>`)}</div>`
+        : `<p class="none">Hələ şagirdi yoxdur.</p>`) +
+      `<div class="acts">${g.n ? `<button class="btn green" data-ta="students">Şagirdlərinə bax</button>` : ''}<button class="btn soft" data-ta="edit">Düzəliş</button></div></article>`;
+  }).join('');
+  $('#tempty').hidden = st.list.length > 0;
+  $('#twarn').hidden = !st.none.n;
+  $('#twarn').innerHTML = st.none.n ? `<span>Müəllimi yazılmayan <span class="num">${st.none.n}</span> aktiv şagird var.</span><button class="btn dark" data-ta="none">Siyahıya bax</button>` : '';
+  const withT = st.list.reduce((a, g) => a + g.n, 0), sumT = st.list.reduce((a, g) => a + g.sum, 0);
+  $('#tsum').hidden = !st.list.length;
+  $('#tsum').innerHTML = `<span>Müəllimlər<b class="num">${st.list.length}</b></span><span>Müəllimi olan aktiv şagirdlər<b class="num">${withT}</b></span><span>Onların aylıq ödənişi<b class="num">${fmt(sumT)} AZN</b></span>`;
+}
+$('#v-muellimler').addEventListener('click', e => {
+  const b = e.target.closest('[data-ta]'); if (!b) return; const a = b.dataset.ta, c = b.closest('[data-tid]'), tid = c ? Number(c.dataset.tid) : null;
+  if (a === 'edit') return openTForm(tById(tid));
+  Object.assign(S.f, { q: '', status: 'aktiv', sinif: '', sektor: '', format: '', cins: '', muel: a === 'none' ? 'none' : String(tid) });
+  renderFilters(); renderList(); setView('sagirdler');
+});
+$('#bNewT').addEventListener('click', () => openTForm(null));
+function openTForm(t) {
+  const n = !t; t = t || { ad: '', sektorlar: [] };
+  openDrawer(
+    `<div class="dh"><h3>${n ? 'Yeni müəllim' : 'Düzəliş'}</h3><button class="x" data-a="close">Bağla</button></div>` +
+    `<div class="db"><div class="form" id="form">` +
+    `<div class="fld w"><label for="tAd">Müəllimin adı</label><input id="tAd" maxlength="80" value="${esc(t.ad)}" placeholder="Məsələn: Ayşə" autocomplete="off"></div>` +
+    `<div class="fld w"><span class="lb">Dərs dediyi sektor</span><div class="opt multi" data-name="sektorlar">${SEKTOR.map(v => `<button type="button" data-v="${esc(v)}" aria-pressed="${t.sektorlar.includes(v)}">${esc(v)}</button>`).join('')}</div><span class="hint">Bir neçə sektor seçmək olar.</span></div>` +
+    `</div><div id="ask"></div></div>` +
+    `<div class="df"><button class="btn green" data-a="tformok">${n ? 'Əlavə et' : 'Yadda saxla'}</button>${n ? '' : '<button class="btn red" data-a="tdel">Sil</button>'}<button class="btn soft" data-a="close">Ləğv et</button></div>`);
+  drawer.dataset.tid = n ? '' : t.id; setTimeout(() => $('#tAd').focus(), 250);
+}
+async function submitTeacher(btn) {
+  const tid = drawer.dataset.tid ? Number(drawer.dataset.tid) : null;
+  const ad = $('#tAd').value.replace(/\s+/g, ' ').trim().replace(/\s+müəllimə?$/i, '');
+  const sektorlar = [...drawer.querySelectorAll('.opt[data-name="sektorlar"] [aria-pressed="true"]')].map(o => o.dataset.v);
+  if (!ad) { btn.disabled = false; return showFormErr('Müəllimin adı yazılmalıdır.'); }
+  if (!sektorlar.length) { btn.disabled = false; return showFormErr('Ən azı bir sektor seçilməlidir.'); }
+  const d = await api('save_teacher', { teacher: Object.assign({ ad, sektorlar }, tid ? { id: tid } : {}) });
+  const i = S.teachers.findIndex(t => t.id === d.teacher.id); if (i >= 0) S.teachers[i] = d.teacher; else S.teachers.push(d.teacher);
+  renderAll(); closeDrawer(); toast(tid ? 'Dəyişiklik yadda saxlanıldı.' : 'Müəllim əlavə olundu.');
 }
 
 /* ---------- list ---------- */
-const COLS = [['ad', 'Ad'], ['soyad', 'Soyad'], ['cins', 'Cinsi'], ['valideyn', 'Valideynin adı, soyadı'], ['qohumluq', 'Valideyn', 'c'], ['sinif', 'Sinif', 'c'], ['sektor', 'Sektor', 'c'], ['format', 'Format', 'c'], ['odenis', 'Ödəniş (AZN)', 'c']];
+const COLS = [['ad', 'Ad'], ['soyad', 'Soyad'], ['cins', 'Cinsi'], ['valideyn', 'Valideynin adı, soyadı'], ['qohumluq', 'Valideyn', 'c'], ['sinif', 'Sinif', 'c'], ['sektor', 'Sektor', 'c'], ['format', 'Format', 'c'], ['muellim', 'Müəllim', 'c'], ['odenis', 'Ödəniş (AZN)', 'c']];
 function renderFilters() {
   const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
   $('#fSinif').innerHTML = opt('', 'Bütün siniflər') + Array.from({ length: 11 }, (_, i) => opt(i + 1, sinifT(i + 1))).join('');
   $('#fSektor').innerHTML = opt('', 'Bütün sektorlar') + SEKTOR.map(v => opt(v, v)).join('');
   $('#fFormat').innerHTML = opt('', 'Qrup və fərdi') + FORMAT.map(v => opt(v, v)).join('');
   $('#fCins').innerHTML = opt('', 'Qız və oğlan') + CINS.map(v => opt(v, v)).join('');
-  $('#fSinif').value = S.f.sinif; $('#fSektor').value = S.f.sektor; $('#fFormat').value = S.f.format; $('#fCins').value = S.f.cins; $('#q').value = S.f.q;
+  if (S.f.muel && S.f.muel !== 'none' && !tById(Number(S.f.muel))) S.f.muel = '';
+  $('#fMuel').innerHTML = opt('', 'Bütün müəllimlər') + S.teachers.map(t => opt(t.id, t.ad + ' müəllim')).join('') + opt('none', 'Müəllimi yazılmayıb');
+  $('#fSinif').value = S.f.sinif; $('#fSektor').value = S.f.sektor; $('#fFormat').value = S.f.format; $('#fCins').value = S.f.cins; $('#fMuel').value = S.f.muel; $('#q').value = S.f.q;
 }
 function filtered() {
   const f = S.f, q = fold(f.q.trim()), ql = low(f.q.trim());
   let rows = S.students.filter(s =>
     (f.status === 'all' || s.status === f.status) && (!f.sinif || s.sinif === Number(f.sinif)) && (!f.sektor || s.sektor === f.sektor) && (!f.format || s.format === f.format) && (!f.cins || s.cins === f.cins) &&
+    (!f.muel || (f.muel === 'none' ? !tById(s.teacher_id) : s.teacher_id === Number(f.muel))) &&
     (!q || [s.ad + ' ' + s.soyad, s.soyad + ' ' + s.ad, s.valideyn, s.telefon].some(t => t && (fold(t).includes(q) || low(t).includes(ql) || (/\d/.test(q) && String(t).replace(/\D/g, '').includes(q.replace(/\D/g, '') || '~'))))));
   const { key, dir } = S.sort;
-  const cmp = (a, b) => { const x = a[key], y = b[key]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'az'); };
+  const val = s => key === 'muellim' ? tName(s.teacher_id) : s[key];
+  const cmp = (a, b) => { const x = val(a), y = val(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'az'); };
   rows.sort((a, b) => cmp(a, b) * dir || a.soyad.localeCompare(b.soyad, 'az') || a.ad.localeCompare(b.ad, 'az') || a.id - b.id);
   return rows;
 }
@@ -476,23 +584,24 @@ function renderList() {
   const all = S.students, na = all.filter(s => s.status === 'aktiv').length;
   $('#seg').innerHTML = [['aktiv', 'Aktiv', na], ['ayrilib', 'Ayrılanlar', all.length - na], ['all', 'Hamısı', all.length]].map(([v, t, n]) => `<button data-st="${v}" aria-pressed="${S.f.status === v}">${t}<b class="num">${n}</b></button>`).join('');
   $$('select.f').forEach(s => s.classList.toggle('set', !!s.value));
-  $('#bClear').hidden = !(S.f.q || S.f.sinif || S.f.sektor || S.f.format || S.f.cins);
+  $('#bClear').hidden = !(S.f.q || S.f.sinif || S.f.sektor || S.f.format || S.f.cins || S.f.muel);
   const rows = filtered(), showLeft = S.f.status !== 'aktiv';
   const cols = showLeft ? COLS.concat([['left_at', 'Ayrılma tarixi', 'c']]) : COLS;
-  const cell = (s, k) => k === 'left_at' ? (s.left_at ? dstr(s.left_at) : s.status === 'aktiv' ? '<span class="pill ok">Aktiv</span>' : '') : esc(s[k] ?? '');
+  const cell = (s, k) => k === 'left_at' ? (s.left_at ? dstr(s.left_at) : s.status === 'aktiv' ? '<span class="pill ok">Aktiv</span>' : '') :
+    k === 'muellim' ? (tName(s.teacher_id) ? esc(tName(s.teacher_id)) : s.status === 'aktiv' ? '<span class="mu">Yazılmayıb</span>' : '') : esc(s[k] ?? '');
   $('#tbl').innerHTML = '<thead><tr><th>№</th>' + cols.map(([k, t, c]) => `<th data-k="${k}" class="${c || ''}"${S.sort.key === k ? ` aria-sort="${S.sort.dir > 0 ? 'ascending' : 'descending'}"` : ''}>${t}</th>`).join('') + '</tr></thead><tbody>' +
     rows.map((s, i) => `<tr data-id="${s.id}"><td class="n num">${i + 1}</td>` + cols.map(([k, , c]) => `<td class="${c || ''}${k === 'ad' || k === 'soyad' ? ' nm' : ''}${k === 'odenis' ? ' pay num' : ''}">${cell(s, k)}</td>`).join('') + '</tr>').join('') + '</tbody>';
   $('#cards').innerHTML = rows.map(s => `<button class="sc" data-id="${s.id}"><span class="n1">${esc(s.ad)} ${esc(s.soyad)}</span><span class="p1 num">${fmt(s.odenis)}<small>AZN</small></span>` +
     `<span class="m1">${s.valideyn ? esc(s.valideyn) + (s.qohumluq ? ', ' + low(s.qohumluq) : '') : 'Valideyn yazılmayıb'}</span>` +
-    `<span class="tags"><span class="tag">${sinifT(s.sinif)}</span><span class="tag">${esc(s.sektor)}</span><span class="tag">${esc(s.format)}</span>${s.status === 'ayrilib' ? `<span class="pill off">Ayrılıb${s.left_at ? ', ' + dstr(s.left_at) : ''}</span>` : ''}</span></button>`).join('');
+    `<span class="tags"><span class="tag">${sinifT(s.sinif)}</span><span class="tag">${esc(s.sektor)}</span><span class="tag">${esc(s.format)}</span>${tFull(s.teacher_id) ? `<span class="tag lime">${esc(tFull(s.teacher_id))}</span>` : ''}${s.status === 'ayrilib' ? `<span class="pill off">Ayrılıb${s.left_at ? ', ' + dstr(s.left_at) : ''}</span>` : ''}</span></button>`).join('');
   $('#empty').hidden = rows.length > 0;
   const pay = rows.filter(s => s.status === 'aktiv').reduce((a, s) => a + s.odenis, 0);
   $('#sum').innerHTML = `<span>Siyahıda<b class="num">${rows.length}</b> şagird</span>` + (S.f.status !== 'ayrilib' ? `<span>Aktivlərin aylıq ödənişi<b class="num">${fmt(pay)} AZN</b></span>` : '');
 }
 $('#q').addEventListener('input', e => { S.f.q = e.target.value; renderList(); });
 $('#seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.f.status = b.dataset.st; renderList(); });
-[['fSinif', 'sinif'], ['fSektor', 'sektor'], ['fFormat', 'format'], ['fCins', 'cins']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S.f[k] = e.target.value; renderList(); }));
-$('#bClear').addEventListener('click', () => { Object.assign(S.f, { q: '', sinif: '', sektor: '', format: '', cins: '' }); renderFilters(); renderList(); });
+[['fSinif', 'sinif'], ['fSektor', 'sektor'], ['fFormat', 'format'], ['fCins', 'cins'], ['fMuel', 'muel']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S.f[k] = e.target.value; renderList(); }));
+$('#bClear').addEventListener('click', () => { Object.assign(S.f, { q: '', sinif: '', sektor: '', format: '', cins: '', muel: '' }); renderFilters(); renderList(); });
 $('#tbl').addEventListener('click', e => {
   const th = e.target.closest('th[data-k]'); if (th) { const k = th.dataset.k; S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : 1 }; renderList(); return; }
   const tr = e.target.closest('tr[data-id]'); if (tr) openCard(Number(tr.dataset.id));
@@ -510,9 +619,9 @@ $('#bXls').addEventListener('click', async () => {
   try {
     await loadXlsx();
     const rows = filtered();
-    const aoa = [['№', 'Ad', 'Soyad', 'Cinsi', 'Valideynin adı, soyadı', 'Valideyn', 'Telefon', 'Sinif', 'Sektor', 'Format', 'Ödəniş (AZN)', 'Vəziyyət', 'Qoşulma tarixi', 'Ayrılma tarixi', 'Ayrılma səbəbi', 'Qeyd']]
-      .concat(rows.map((s, i) => [i + 1, s.ad, s.soyad, s.cins, s.valideyn || '', s.qohumluq || '', s.telefon || '', s.sinif, s.sektor, s.format, s.odenis, s.status === 'aktiv' ? 'Aktiv' : 'Ayrılıb', s.joined_at || '', s.left_at || '', s.left_reason || '', s.qeyd || '']));
-    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [5, 14, 18, 8, 26, 9, 18, 6, 12, 8, 12, 10, 13, 13, 24, 30].map(w => ({ wch: w }));
+    const aoa = [['№', 'Ad', 'Soyad', 'Cinsi', 'Valideynin adı, soyadı', 'Valideyn', 'Telefon', 'Sinif', 'Sektor', 'Format', 'Müəllim', 'Ödəniş (AZN)', 'Vəziyyət', 'Qoşulma tarixi', 'Ayrılma tarixi', 'Ayrılma səbəbi', 'Qeyd']]
+      .concat(rows.map((s, i) => [i + 1, s.ad, s.soyad, s.cins, s.valideyn || '', s.qohumluq || '', s.telefon || '', s.sinif, s.sektor, s.format, tName(s.teacher_id) || '', s.odenis, s.status === 'aktiv' ? 'Aktiv' : 'Ayrılıb', s.joined_at || '', s.left_at || '', s.left_reason || '', s.qeyd || '']));
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [5, 14, 18, 8, 26, 9, 18, 6, 12, 8, 14, 12, 10, 13, 13, 24, 30].map(w => ({ wch: w }));
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Şagirdlər');
     XLSX.writeFile(wb, 'Guvvatli_Center_sagirdler_' + S.today + '.xlsx');
   } catch (e) { toast('Excel faylı hazırlanmadı. Yenidən yoxlayın.'); }
@@ -535,7 +644,7 @@ function openCard(id) {
     `<div class="dh"><div><span class="pill ${on ? 'ok' : 'off'}">${on ? 'Aktiv şagird' : 'Ayrılıb'}</span><h3 style="margin-top:10px">${esc(s.ad)} ${esc(s.soyad)}</h3></div><button class="x" data-a="close">Bağla</button></div>` +
     `<div class="db"><div class="facts">` +
     fact('Aylıq ödəniş', `<span class="num">${fmt(s.odenis)} AZN</span>`, 'big') + fact('Sinif', sinifT(s.sinif), 'big') +
-    fact('Sektor', esc(s.sektor)) + fact('Format', esc(s.format)) + fact('Cinsi', esc(s.cins)) + fact('Qoşulma tarixi', s.joined_at ? dstr(s.joined_at) : 'Yazılmayıb') +
+    fact('Sektor', esc(s.sektor)) + fact('Format', esc(s.format)) + fact('Müəllim', tFull(s.teacher_id) ? esc(tFull(s.teacher_id)) : 'Yazılmayıb', 'w') + fact('Cinsi', esc(s.cins)) + fact('Qoşulma tarixi', s.joined_at ? dstr(s.joined_at) : 'Yazılmayıb') +
     fact('Valideyn', s.valideyn ? esc(s.valideyn) + (s.qohumluq ? ' (' + low(s.qohumluq) + ')' : '') : 'Yazılmayıb', 'w') +
     fact('Telefon', s.telefon ? esc(s.telefon) : 'Yazılmayıb', 'w') +
     (on ? '' : fact('Ayrılma tarixi', s.left_at ? dstr(s.left_at) : 'Yazılmayıb') + fact('Ayrılma səbəbi', s.left_reason ? esc(s.left_reason) : 'Yazılmayıb')) +
@@ -549,7 +658,7 @@ function openCard(id) {
 async function saveStudent(obj, okMsg) {
   const d = await api('save', { student: obj }); const i = S.students.findIndex(s => s.id === d.student.id);
   if (i >= 0) S.students[i] = d.student; else S.students.push(d.student);
-  renderIcmal(); renderList(); toast(okMsg); return d.student;
+  refresh(); toast(okMsg); return d.student;
 }
 drawer.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a, id = Number(drawer.dataset.id), s = byId(id), ask = $('#ask');
@@ -557,19 +666,33 @@ drawer.addEventListener('click', async e => {
   if (a === 'edit') return openForm(s);
   if (a === 'askno') { ask.innerHTML = ''; return; }
   if (a === 'leave') { ask.innerHTML = `<div class="ask"><p>${esc(s.ad)} ${esc(s.soyad)} nə vaxt ayrılıb?</p><div class="fld"><label for="lvD">Ayrılma tarixi</label><input type="date" id="lvD" value="${S.today}" max="${S.today}"></div><div class="fld"><label for="lvR">Səbəbi (istəyə görə)</label><input id="lvR" maxlength="300" placeholder="Məsələn: başqa şəhərə köçüb"></div><div class="row"><button class="btn dark" data-a="leaveok">Ayrıldı kimi qeyd et</button><button class="btn soft" data-a="askno">Ləğv et</button></div></div>`; ask.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
+  if (a === 'tdel') {
+    const t = tById(Number(drawer.dataset.tid)), n = S.students.filter(x => x.teacher_id === t.id).length;
+    ask.innerHTML = `<div class="ask"><p>${esc(t.ad)} müəllim siyahıdan silinsin?${n ? ' Ona yazılan ' + n + ' şagird bazada qalacaq, amma müəllimi yazılmamış olacaq.' : ''}</p><div class="row"><button class="btn red" data-a="tdelok">Bəli, sil</button><button class="btn soft" data-a="askno">Yox, qalsın</button></div></div>`; ask.scrollIntoView({ block: 'end', behavior: 'smooth' }); return;
+  }
   if (a === 'del') { ask.innerHTML = `<div class="ask"><p>${esc(s.ad)} ${esc(s.soyad)} bazadan silinsin?</p><div class="row"><button class="btn red" data-a="delok">Bəli, sil</button><button class="btn soft" data-a="askno">Yox, qalsın</button></div></div>`; ask.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
   b.disabled = true;
   try {
     if (a === 'leaveok') { await saveStudent(Object.assign({}, s, { status: 'ayrilib', left_at: $('#lvD').value || S.today, left_reason: $('#lvR').value }), 'Ayrılanlar siyahısına keçirildi.'); openCard(id); }
     if (a === 'back') { await saveStudent(Object.assign({}, s, { status: 'aktiv' }), 'Şagird aktivlərə qaytarıldı.'); openCard(id); }
     if (a === 'delok') {
-      await api('remove', { id }); S.students = S.students.filter(x => x.id !== id); renderIcmal(); renderList(); closeDrawer();
-      toast('Şagird silindi.', 'Geri qaytar', async () => { try { const d = await api('restore', { id }); S.students.push(d.student); renderIcmal(); renderList(); toast('Şagird geri qaytarıldı.'); } catch (er) { toast(errText(er)); } });
+      await api('remove', { id }); S.students = S.students.filter(x => x.id !== id); refresh(); closeDrawer();
+      toast('Şagird silindi.', 'Geri qaytar', async () => { try { const d = await api('restore', { id }); S.students.push(d.student); refresh(); toast('Şagird geri qaytarıldı.'); } catch (er) { toast(errText(er)); } });
     }
     if (a === 'formok') await submitForm(b);
-  } catch (er) { b.disabled = false; if (a === 'formok') showFormErr(errText(er)); else toast(errText(er)); }
+    if (a === 'tformok') await submitTeacher(b);
+    if (a === 'tdelok') {
+      const tid = Number(drawer.dataset.tid); await api('remove_teacher', { id: tid });
+      S.teachers = S.teachers.filter(t => t.id !== tid); S.students.forEach(x => { if (x.teacher_id === tid) x.teacher_id = null; });
+      renderAll(); closeDrawer(); toast('Müəllim siyahıdan silindi.');
+    }
+  } catch (er) { b.disabled = false; if (a === 'formok' || a === 'tformok') showFormErr(errText(er)); else toast(errText(er)); }
 });
-drawer.addEventListener('click', e => { const o = e.target.closest('.opt button'); if (!o) return; [...o.parentElement.children].forEach(x => x.setAttribute('aria-pressed', x === o)); });
+drawer.addEventListener('click', e => {
+  const o = e.target.closest('.opt button'); if (!o) return;
+  if (o.parentElement.classList.contains('multi')) o.setAttribute('aria-pressed', o.getAttribute('aria-pressed') !== 'true');
+  else [...o.parentElement.children].forEach(x => x.setAttribute('aria-pressed', x === o));
+});
 
 const optBtns = (name, list, val) => `<div class="opt" data-name="${name}">` + list.map(v => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === val}">${esc(v)}</button>`).join('') + '</div>';
 function openForm(s) {
@@ -585,6 +708,7 @@ function openForm(s) {
     `<div class="fld w"><span class="lb">Sektor</span>${optBtns('sektor', SEKTOR, s.sektor)}</div>` +
     `<div class="fld"><span class="lb">Format</span>${optBtns('format', FORMAT, s.format)}</div>` +
     `<div class="fld"><label for="fPay">Aylıq ödəniş (AZN)</label><input id="fPay" inputmode="numeric" maxlength="6" value="${v('odenis')}" autocomplete="off"></div>` +
+    `<div class="fld w"><label for="fMu">Müəllim</label><select id="fMu"><option value="">Yazılmayıb</option>${S.teachers.map(t => `<option value="${t.id}"${s.teacher_id === t.id ? ' selected' : ''}>${esc(t.ad)} müəllim, ${esc(sekT(t))}</option>`).join('')}</select></div>` +
     `<div class="fld w"><label for="fVal">Valideynin adı, soyadı</label><input id="fVal" maxlength="120" value="${v('valideyn')}" autocomplete="off"></div>` +
     `<div class="fld"><span class="lb">Valideyn</span>${optBtns('qohumluq', QOHUM, s.qohumluq)}</div>` +
     `<div class="fld"><label for="fTel">Telefon</label><input id="fTel" inputmode="tel" maxlength="40" value="${v('telefon')}" placeholder="+994" autocomplete="off"></div>` +
@@ -599,7 +723,7 @@ async function submitForm(btn) {
   const pick = name => { const o = drawer.querySelector(`.opt[data-name="${name}"] [aria-pressed="true"]`); return o ? o.dataset.v : ''; };
   const id = drawer.dataset.id ? Number(drawer.dataset.id) : null, old = id ? byId(id) : null, pay = $('#fPay').value.trim();
   const o = { ad: $('#fAd').value, soyad: $('#fSoyad').value, cins: pick('cins'), sinif: Number($('#fSin').value), sektor: pick('sektor'), format: pick('format'), odenis: pay === '' ? NaN : Number(pay),
-    valideyn: $('#fVal').value, qohumluq: pick('qohumluq'), telefon: $('#fTel').value, joined_at: $('#fJoin').value || null, qeyd: $('#fNote').value, status: old ? old.status : 'aktiv' };
+    valideyn: $('#fVal').value, qohumluq: pick('qohumluq'), telefon: $('#fTel').value, joined_at: $('#fJoin').value || null, qeyd: $('#fNote').value, status: old ? old.status : 'aktiv', teacher_id: $('#fMu').value ? Number($('#fMu').value) : null };
   if (old && old.status === 'ayrilib') { o.left_at = $('#fLeft').value || old.left_at; o.left_reason = $('#fWhy').value; }
   if (id) o.id = id;
   if (!o.ad.trim() || !o.soyad.trim()) { btn.disabled = false; return showFormErr('Ad və soyad yazılmalıdır.'); }
