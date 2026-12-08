@@ -119,8 +119,10 @@ td.r,th.r{text-align:right}
 .bar .v{text-align:right;color:var(--muted)}
 .bar .v b{color:var(--ink);font-weight:800}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.split .cell{background:var(--mist);border-radius:16px;padding:14px 16px}
-.split .cell b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.split.s3{grid-template-columns:repeat(3,1fr)}
+.split+.split{margin-top:10px}
+.split .cell{background:var(--mist);border-radius:16px;padding:14px 16px;min-width:0;display:flex;flex-direction:column}
+.split .cell b{display:block;margin-top:auto;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
 .split .cell span{font-size:13.5px;color:var(--muted)}
 .split .cell i{font-style:normal;font-weight:700;color:var(--green);font-size:14px}
 
@@ -247,6 +249,11 @@ select.f.set{background-color:var(--lime-soft)}
   .top .btn{padding:10px 15px;font-size:13.5px}
   #bNew{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;padding:16px 22px;font-size:15px;box-shadow:0 10px 30px rgba(6,20,14,.35)}
   body[data-view="muellimler"] #bNew{display:none}
+  .split.s3{gap:8px}
+  .split.s3 .cell{padding:12px 10px}
+  .split.s3 .cell span{font-size:12.5px}
+  .split.s3 .cell b{font-size:23px}
+  .split.s3 .cell i{font-size:13px}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media (min-width:761px){.top .acts{display:flex;gap:8px}}
@@ -291,7 +298,7 @@ select.f.set{background-color:var(--lime-soft)}
       <h2>Aylıq hərəkət</h2>
       <div class="cols">
         <div class="card"><div class="scroll"><table class="mv" id="mv"></table></div><p class="note" id="mvnote"></p></div>
-        <div class="card pad"><h3>Sektor və format</h3><div class="split" id="split"></div></div>
+        <div class="card pad"><h3>Sektor və format</h3><div id="split"></div></div>
       </div>
       <h2>Siniflər üzrə aktiv şagirdlər</h2>
       <div class="card pad"><div class="bars" id="bars"></div></div>
@@ -486,8 +493,9 @@ function renderIcmal() {
     `</tbody><tfoot><tr><td>Cəmi</td><td></td><td class="c num">${tj}</td><td class="c num">${tl}</td><td></td></tr></tfoot>`;
   $('#mvnote').textContent = cap(AY[Number(cur.slice(5)) - 1]) + ' ayı bu günə qədər olan hərəkəti göstərir.';
   const grp = (key, list) => list.map(v => { const g = act.filter(s => s[key] === v); return { v, n: g.length, sum: g.reduce((a, s) => a + s.odenis, 0) }; }).filter(g => g.n);
-  $('#split').innerHTML = grp('sektor', SEKTOR).concat(grp('format', FORMAT)).map(g =>
-    `<div class="cell"><span>${esc(g.v)}${SEKTOR.includes(g.v) ? ' sektoru' : ''}</span><b class="num">${g.n}</b><i class="num">${fmt(g.sum)} AZN</i></div>`).join('');
+  const cellH = (g, t) => `<div class="cell"><span>${esc(g.v)}${t}</span><b class="num">${g.n}</b><i class="num">${fmt(g.sum)} AZN</i></div>`;
+  const sk = grp('sektor', SEKTOR), fm = grp('format', FORMAT);
+  $('#split').innerHTML = `<div class="split${sk.length > 2 ? ' s3' : ''}">${sk.map(g => cellH(g, ' sektoru')).join('')}</div><div class="split">${fm.map(g => cellH(g, '')).join('')}</div>`;
   const bs = []; for (let n = 1; n <= 11; n++) { const g = act.filter(s => s.sinif === n); bs.push({ n, c: g.length, sum: g.reduce((a, s) => a + s.odenis, 0) }); }
   const mx = Math.max(1, ...bs.map(b => b.c));
   const bar = (t, c, sum, top) => `<div class="bar"><span class="t">${t}</span><div class="track">${c ? `<div class="fill" style="width:${Math.max(3, c / top * 100)}%"></div>` : ''}</div><span class="v num"><b>${c}</b> şagird, ${fmt(sum)} AZN</span></div>`;
