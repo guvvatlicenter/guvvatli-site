@@ -357,7 +357,7 @@ const low = s => String(s ?? '').toLocaleLowerCase('az');
 const fold = s => low(s).replace(/ə/g, 'e').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ğ/g, 'g');
 const SEKTOR = ['Azərbaycan', 'Rus', 'İngilis'], FORMAT = ['Qrup', 'Fərdi'], CINS = ['Qız', 'Oğlan'], QOHUM = ['Ana', 'Ata', 'Digər'];
 
-const S = { students: [], teachers: [], baseline: null, today: '', view: 'icmal', f: { q: '', status: 'aktiv', sinif: '', sektor: '', format: '', cins: '', muel: '' }, sort: { key: 'soyad', dir: 1 } };
+const S = { students: [], teachers: [], baseline: null, today: '', view: 'icmal', f: { q: '', status: 'aktiv', sinif: '', sektor: '', format: '', cins: '', muel: '' }, sort: { key: null, dir: 1 } };
 const tById = id => S.teachers.find(t => t.id === id);
 const tName = id => { const t = id == null ? null : tById(id); return t ? t.ad : null; };
 const tFull = id => { const n = tName(id); return n ? n + ' müəllim' : null; };
@@ -576,17 +576,54 @@ function renderFilters() {
   $('#fMuel').innerHTML = opt('', 'Bütün müəllimlər') + S.teachers.map(t => opt(t.id, t.ad + ' müəllim')).join('') + opt('none', 'Müəllimi yazılmayıb');
   $('#fSinif').value = S.f.sinif; $('#fSektor').value = S.f.sektor; $('#fFormat').value = S.f.format; $('#fCins').value = S.f.cins; $('#fMuel').value = S.f.muel; $('#q').value = S.f.q;
 }
-function filtered() {
+function filtered(forFile) {
   const f = S.f, q = fold(f.q.trim()), ql = low(f.q.trim());
   let rows = S.students.filter(s =>
     (f.status === 'all' || s.status === f.status) && (!f.sinif || s.sinif === Number(f.sinif)) && (!f.sektor || s.sektor === f.sektor) && (!f.format || s.format === f.format) && (!f.cins || s.cins === f.cins) &&
     (!f.muel || (f.muel === 'none' ? !tById(s.teacher_id) : s.teacher_id === Number(f.muel))) &&
     (!q || [s.ad + ' ' + s.soyad, s.soyad + ' ' + s.ad, s.valideyn, s.telefon].some(t => t && (fold(t).includes(q) || low(t).includes(ql) || (/\d/.test(q) && String(t).replace(/\D/g, '').includes(q.replace(/\D/g, '') || '~'))))));
-  const { key, dir } = S.sort;
+  // The file never goes out in name order: a name sort chosen on screen is for looking someone up, not for the export.
+  const key = forFile && NAME_KEYS.includes(S.sort.key) ? null : S.sort.key, dir = S.sort.dir;
+  if (!key) return mix(rows);
   const val = s => key === 'muellim' ? tName(s.teacher_id) : s[key];
   const cmp = (a, b) => { const x = val(a), y = val(b); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return typeof x === 'number' ? x - y : String(x).localeCompare(String(y), 'az'); };
-  rows.sort((a, b) => cmp(a, b) * dir || a.soyad.localeCompare(b.soyad, 'az') || a.ad.localeCompare(b.ad, 'az') || a.id - b.id);
-  return rows;
+  rows.sort((a, b) => cmp(a, b) * dir || a.id - b.id);
+  const out = [];
+  for (let i = 0, j; i < rows.length; i = j) { j = i + 1; while (j < rows.length && cmp(rows[i], rows[j]) === 0) j++; out.push(...mix(rows.slice(i, j))); }   // equal values: mixed, not alphabetical
+  return out;
+}
+
+/* ---------- mixed order ----------
+   The default order of every list and of the Excel file. Nothing is alphabetical, and students with the same family
+   name (Məmmədov and Məmmədova count as one) are spread over the whole list instead of standing next to each other.
+   The order is fixed for a given list: the same students always come out in the same order. */
+const NAME_KEYS = ['ad', 'soyad', 'valideyn'];
+const rnd = n => { let x = (n | 0) + 0x9e3779b9 | 0; x = Math.imul(x ^ x >>> 16, 0x85ebca6b); x = Math.imul(x ^ x >>> 13, 0xc2b2ae35); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
+const rndS = s => { let x = 2166136261; for (let i = 0; i < s.length; i++) x = Math.imul(x ^ s.charCodeAt(i), 16777619); return rnd(x); };
+const famKey = s => fold(s.soyad).replace(/\s+/g, '').replace(/(ov|ev)a$/, '$1');
+function mix(rows) {
+  const fam = new Map();
+  for (const s of rows) { const k = famKey(s); if (!fam.has(k)) fam.set(k, []); fam.get(k).push(s); }
+  const a = [];
+  for (const [k, list] of fam) {
+    list.sort((x, y) => rnd(x.id) - rnd(y.id) || x.id - y.id);
+    const off = rndS(k);   // each family gets evenly spaced places, shifted and slightly shaken so no pattern shows
+    list.forEach((s, j) => a.push({ s, k, p: (j + off + (rnd(s.id ^ 0x5bd1e995) - .5) * .6) / list.length, t: rnd(s.id * 7 + 3) }));
+  }
+  a.sort((x, y) => x.p - y.p || x.t - y.t || x.s.id - y.s.id);
+  // Two of one family can still end up side by side in a short list. Swap one with the row that leaves both families furthest apart.
+  const n = a.length, near = (pos, k, skip) => { let m = n; for (let x = 0; x < n; x++) if (x !== pos && x !== skip && a[x].k === k) m = Math.min(m, Math.abs(x - pos)); return m; };
+  for (let i = 1; i < n; i++) {
+    if (a[i].k !== a[i - 1].k) continue;
+    let best = -1, far = 1;
+    for (let j = 0; j < n; j++) {
+      if (a[j].k === a[i].k) continue;
+      const d = Math.min(near(j, a[i].k, i), near(i, a[j].k, j));
+      if (d > far) { far = d; best = j; }
+    }
+    if (best >= 0) { const t = a[i]; a[i] = a[best]; a[best] = t; }
+  }
+  return a.map(x => x.s);
 }
 function renderList() {
   const all = S.students, na = all.filter(s => s.status === 'aktiv').length;
@@ -611,7 +648,8 @@ $('#seg').addEventListener('click', e => { const b = e.target.closest('button');
 [['fSinif', 'sinif'], ['fSektor', 'sektor'], ['fFormat', 'format'], ['fCins', 'cins'], ['fMuel', 'muel']].forEach(([id, k]) => $('#' + id).addEventListener('change', e => { S.f[k] = e.target.value; renderList(); }));
 $('#bClear').addEventListener('click', () => { Object.assign(S.f, { q: '', sinif: '', sektor: '', format: '', cins: '', muel: '' }); renderFilters(); renderList(); });
 $('#tbl').addEventListener('click', e => {
-  const th = e.target.closest('th[data-k]'); if (th) { const k = th.dataset.k; S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : 1 }; renderList(); return; }
+  const th = e.target.closest('th[data-k]');   // first click: ascending, second: descending, third: back to the mixed order
+  if (th) { const k = th.dataset.k; S.sort = S.sort.key !== k ? { key: k, dir: 1 } : S.sort.dir > 0 ? { key: k, dir: -1 } : { key: null, dir: 1 }; renderList(); return; }
   const tr = e.target.closest('tr[data-id]'); if (tr) openCard(Number(tr.dataset.id));
 });
 $('#cards').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openCard(Number(b.dataset.id)); });
@@ -626,8 +664,8 @@ $('#bXls').addEventListener('click', async () => {
   const b = $('#bXls'); b.disabled = true;
   try {
     await loadXlsx();
-    const rows = filtered();
-    const aoa = [['№', 'Ad', 'Soyad', 'Cinsi', 'Valideynin adı, soyadı', 'Valideyn', 'Telefon', 'Sinif', 'Sektor', 'Format', 'Müəllim', 'Ödəniş (AZN)', 'Vəziyyət', 'Qoşulma tarixi', 'Ayrılma tarixi', 'Ayrılma səbəbi', 'Qeyd']]
+    const rows = filtered(true);
+    const aoa =[['№', 'Ad', 'Soyad', 'Cinsi', 'Valideynin adı, soyadı', 'Valideyn', 'Telefon', 'Sinif', 'Sektor', 'Format', 'Müəllim', 'Ödəniş (AZN)', 'Vəziyyət', 'Qoşulma tarixi', 'Ayrılma tarixi', 'Ayrılma səbəbi', 'Qeyd']]
       .concat(rows.map((s, i) => [i + 1, s.ad, s.soyad, s.cins, s.valideyn || '', s.qohumluq || '', s.telefon || '', s.sinif, s.sektor, s.format, tName(s.teacher_id) || '', s.odenis, s.status === 'aktiv' ? 'Aktiv' : 'Ayrılıb', s.joined_at || '', s.left_at || '', s.left_reason || '', s.qeyd || '']));
     const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [5, 14, 18, 8, 26, 9, 18, 6, 12, 8, 14, 12, 10, 13, 13, 24, 30].map(w => ({ wch: w }));
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Şagirdlər');
