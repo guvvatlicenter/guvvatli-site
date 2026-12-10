@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://jcinfzxgwkvxamevlwea.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#fff4b3">
+<title>Dərs jurnalı</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffd92b'/%3E%3Cpath d='M8 8h6v6H8zM18 8h6v6h-6zM8 18h6v6H8z' fill='%23211c05'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap">
+<style>
+/* VOICE everyday work tool, calm and bright
+   IDEA a teacher's class register on pale yellow paper: names down, days across, a filled square for every lesson
+   PICTURE the month register itself, plus the spoken note that fills it
+   COLOUR one very light yellow world (asked for, so kept in both themes), sun yellow marks, near-black ink, one red for debt
+   TYPE Onest 800 and Onest, full Azerbaijani letters
+   LAYOUT spoken note left, month money right, names to tap, register beneath; all stacked on a phone */
+:root{color-scheme:light;--bg:#fffce8;--band:#fff4b3;--pan:#ffffff;--soft:#fff9d6;--sun:#ffd92b;--deep:#f2b600;--ink:#211c05;--mute:#695f23;--edge:#cdbb55;--red:#b3261e;--redbg:#ffe9e2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h2{font-size:26px}h3{font-size:18px;font-weight:600;line-height:1.25}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:9px 18px;background:var(--pan);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--edge)}
+button:hover{background:var(--soft)}button:active{transform:translateY(1px)}
+button.main{background:var(--sun);color:var(--ink);box-shadow:none}button.main:hover{background:var(--deep)}
+button.dark{background:var(--ink);color:#fffce8;box-shadow:none}button.dark:hover{background:#3d3512}
+button.quiet{background:none;box-shadow:none;padding-inline:10px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button.red{color:var(--red)}button.del{background:var(--redbg);color:var(--red);box-shadow:none;flex:none}button.del:hover{background:#ffd3c8}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;border:1.5px solid var(--edge);border-radius:12px;background:#fff;padding:9px 12px;font-size:16px}
+.dt{position:relative;display:block}.dt input{color:transparent;position:relative}.dt input::-webkit-datetime-edit{opacity:0}.dt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.dt b{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink);z-index:1}.dt b.e{color:var(--mute)}
+.dt::after{content:"";position:absolute;right:13px;top:50%;width:18px;height:16px;margin-top:-8px;border:2px solid var(--ink);border-top-width:5px;border-radius:4px;pointer-events:none}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--ink);flex:none;margin:0}
+.mute{color:var(--mute)}.small{font-size:14px}.red{color:var(--red)}.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#lock{min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(var(--band),var(--band)) top/100% 42% no-repeat}
+#lock .pan{width:min(560px,100%);display:grid;gap:18px;padding:clamp(22px,5vw,40px)}
+#lock h1{font-size:clamp(28px,6vw,38px)}
+#pin{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,1.4vw,10px)}
+#pin input{padding:0;text-align:center;font-size:clamp(22px,6vw,30px);font-weight:800;min-height:clamp(52px,13vw,66px);background:var(--soft)}
+#pin input:focus{background:#fff;border-color:var(--ink)}#pin input:not(:placeholder-shown){background:var(--sun)}
+#lockMsg{min-height:3em}
+</style>
+<div id="lock"><div class="pan"><p class="mute">Dərs jurnalı</p><h1 id="lockT">PIN kodu yazın</h1><div id="pin" role="group" aria-label="8 rəqəmli PIN"></div><p id="lockMsg" aria-live="polite"></p></div></div>
+<div id="app" hidden>
+<style>
+.top{background:var(--band);padding-block:16px 0}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.top h1{font-size:30px}
+.tabs{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;justify-content:flex-end;scrollbar-width:none}
+.tabs button{background:none;box-shadow:none;border-radius:12px 12px 0 0;padding:10px 16px;white-space:nowrap;flex:none}
+.tabs button:hover{background:#ffeb85}
+.tabs button[aria-selected=true]{background:var(--bg)}
+.slim{display:none}
+.note{background:var(--ink);color:#fffce8;padding:10px 0}.note .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.note button{min-height:40px}
+@media(max-width:620px){.top h1{font-size:26px}.tabs{justify-content:flex-start;flex-basis:100%;margin-inline:-6px}.tabs{gap:0}.tabs button{padding:10px 8px;font-size:15px}.wide{display:none}.slim{display:inline}}
+@media(max-width:400px){.tabs button{padding:10px 6px;font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+  <h1>Dərs jurnalı</h1>
+  <nav class="tabs" role="tablist" aria-label="Bölmələr">
+    <button role="tab" id="t-bugun" data-a="tab" data-v="bugun" aria-selected="true">Bu gün</button>
+    <button role="tab" id="t-kalendar" data-a="tab" data-v="kalendar" aria-selected="false">Kalendar</button>
+    <button role="tab" id="t-sagirdler" data-a="tab" data-v="sagirdler" aria-selected="false">Şagirdlər</button>
+    <button role="tab" id="t-telimler" data-a="tab" data-v="telimler" aria-selected="false">Təlimlər</button>
+    <button role="tab" id="t-hesabat" data-a="tab" data-v="hesabat" aria-selected="false"><span class="wide">Ay hesabatı</span><span class="slim">Hesabat</span></button>
+  </nav>
+</div></header>
+<div class="note" id="demoNote" hidden><div class="wrap"><span>Bu nümunədir. Adlar və rəqəmlər uydurmadır, burada etdikləriniz saxlanmır.</span><button class="main" data-a="demoOff">Öz jurnalıma qayıt</button></div></div>
+<div class="note" id="stateNote" role="status" hidden><div class="wrap"><span id="stateText"></span></div></div>
+
+<main>
+<style>
+.say{background:linear-gradient(var(--band),var(--band)) top/100% 120px no-repeat;padding-block:0 8px}
+.tabs+*{}
+.duo{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding-top:20px}
+@media(min-width:820px){.duo{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.pan{background:var(--pan);border-radius:20px;padding:clamp(16px,2.4vw,26px);box-shadow:0 1px 0 #e9dc94}
+.sayp{display:flex;flex-direction:column;gap:12px}
+#txt{min-height:118px;resize:vertical;font-size:18px;line-height:1.45;background:var(--soft);border-color:transparent;flex:1}
+#txt:focus{border-color:var(--ink)}
+#mic[data-on="1"]{background:var(--red);color:#fff;box-shadow:none}
+.sum{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.big{font-weight:800;font-size:clamp(38px,5vw,54px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.big small{font-size:.42em;letter-spacing:0;font-weight:600}
+.bar{height:18px;border-radius:9px;background:#f6ecb4;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .4s}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-radius:22px;padding:9px 16px;text-align:left}
+.chips button.on{background:var(--sun);box-shadow:none}.chips button.no{background:var(--redbg);color:var(--red);box-shadow:none}
+.rev{display:grid;gap:8px}
+.it{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--soft);border-radius:12px;padding:11px 14px}
+.it label{display:flex;gap:12px;align-items:center;flex:1 1 260px;cursor:pointer}
+.it select{flex:1 1 190px;width:auto}.it input[type=number]{width:110px;flex:none}
+.sec{padding-block:22px}
+.sec>.row{margin-bottom:14px}
+</style>
+<section id="v-bugun" role="tabpanel">
+  <div class="say"><div class="wrap">
+    <div class="duo">
+      <div class="pan sayp">
+        <h2><label for="txt">Bu gün kimlə keçdiniz?</label></h2>
+        <textarea id="txt" placeholder="Danışdığınız kimi deyin. Məsələn: Aysellə və Muradla keçdim, Nihad qoşulmadı. Ayselin anası 120 manat ödədi."></textarea>
+        <p class="mute small" id="heard" aria-live="polite" hidden></p>
+        <div class="row">
+          <button id="mic" data-a="mic" hidden>Danışmağa başla</button>
+          <button class="main" id="read" data-a="read">Jurnala hazırla</button>
+          <span class="mute small" id="sayHint">Yazmazdan əvvəl sizə göstərəcək.</span>
+        </div>
+      </div>
+      <div class="pan sum" id="sum"></div>
+    </div>
+    <div class="pan" id="review" style="margin-top:16px" hidden></div>
+    <div id="due"></div>
+  </div></div>
+  <div class="wrap sec" style="padding-bottom:4px">
+    <div class="row sp"><h3>Dərsi yazmaq üçün ada toxunun</h3><div class="row"><label class="small mute" for="day">Tarix</label><span class="dt" style="width:170px"><input type="date" id="day"><b></b></span></div></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <style>
+  .reg{display:grid;gap:4px}
+  .rr{display:grid;grid-template-columns:170px minmax(0,1fr) 170px;gap:14px;align-items:center;width:100%;text-align:left;padding:7px 14px;min-height:46px;box-shadow:none;border-radius:12px;font-weight:500;background:var(--pan)}
+  .rr.head{background:none;min-height:0;padding-block:0;font-size:13px;color:var(--mute)}
+  button.rr:hover{background:#fff6c4}
+  .rr b{font-weight:600;overflow-wrap:anywhere;line-height:1.25}
+  .days{display:grid;gap:3px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+  .days span{display:grid;place-items:center;height:24px;border-radius:5px;background:#fff8d2;font-size:13px;font-weight:600;line-height:1}
+  .days .we{background:#fbefb9}.days .ok{background:var(--sun)}.days .tr{background:var(--ink);color:var(--sun)}
+  .days .no{background:#fff;box-shadow:inset 0 0 0 2.5px var(--red)}.days .now{outline:2px solid var(--ink);outline-offset:0}
+  .head .days span{background:none;height:20px;font-weight:500}.head .days .now{outline:0;background:var(--ink);color:#fffce8}
+  .rr .end{text-align:right;display:grid;line-height:1.3}.rr .end .small{white-space:normal}
+  .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:12px}.leg span{display:flex;gap:8px;align-items:center}
+  .leg i{width:16px;height:16px;border-radius:4px;background:var(--sun)}.leg .tr{background:var(--ink)}.leg .no{background:#fff;box-shadow:inset 0 0 0 2.5px var(--red)}
+  .grp{font-weight:600;margin:16px 0 6px;padding-inline:14px}
+  .mon{display:flex;align-items:center;gap:6px}.mon button{width:44px;padding:0;font-size:20px}.mon span{min-width:128px;text-align:center;font-weight:600}
+  .empty{background:var(--pan);border-radius:20px;padding:clamp(20px,4vw,40px);display:grid;gap:14px;justify-items:start}.empty p{max-width:60ch}
+  .log{display:grid;gap:4px}
+  .lg{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:6px 14px;align-items:center;width:100%;text-align:left;background:var(--pan);box-shadow:none;font-weight:500;padding:9px 14px}
+  .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}.lrow .del{padding-inline:16px}
+  .lg .d{color:var(--mute);font-size:14px;white-space:nowrap}
+  @media(max-width:760px){.rr{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 12px}.rr .days{grid-column:1/-1;grid-row:2;gap:2px}.days span{height:20px;font-size:13px;border-radius:3px}.rr .end{grid-auto-flow:column;gap:10px;align-items:baseline}.head>b,.head>.end{display:none}.head .days span{font-size:13px;overflow:visible}.head .days .hid{visibility:hidden}.head .days .now{background:none;color:var(--ink);font-weight:800}
+   .lg{grid-template-columns:minmax(0,1fr) auto}.lg .d{grid-column:1/-1}.lg .d+*{grid-row:2}}
+  </style>
+  <div class="wrap sec">
+    <div class="row sp"><h2>Ayın jurnalı</h2><div class="mon" data-mon></div></div>
+    <div id="reg"></div>
+  </div>
+  <div class="wrap sec" id="logBox"></div>
+</section>
+
+<section id="v-kalendar" role="tabpanel" hidden>
+  <style>
+  .cbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .seg{display:flex;background:var(--band);border-radius:14px;padding:4px}.seg button{background:none;box-shadow:none;padding:6px 16px;min-height:40px;border-radius:11px}.seg button[aria-pressed=true]{background:var(--ink);color:#fffce8}
+  .cnav{display:flex;gap:6px}.cnav .ar{width:44px;padding:0;font-size:20px}
+  .cg{background:var(--pan);border-radius:20px;padding:10px}
+  .chd,.cbd{display:grid;grid-template-columns:50px repeat(var(--c),minmax(0,1fr));gap:4px}
+  .chd{margin-bottom:6px}.chd button{box-shadow:none;background:none;min-height:50px;padding:4px;line-height:1.15;font-weight:500;font-size:14px}.chd button b{display:block;font-size:20px;font-weight:800}.chd button:hover{background:var(--soft)}
+  .chd .now{background:var(--ink)!important;color:#fffce8}
+  .unt{display:grid;gap:3px;align-content:start}.unt .ev{position:static;width:100%}
+  .hrs{position:relative;font-size:13px;color:var(--mute)}.hrs span{position:absolute;right:6px;transform:translateY(-2px)}
+  .col{position:relative;border-radius:10px;background:repeating-linear-gradient(#fffdf1 0 52px,#fff8d8 52px 104px);cursor:copy}
+  .ev{position:absolute;min-height:22px;padding:3px 8px;border-radius:8px;text-align:left;overflow:hidden;font-size:14px;line-height:1.2;font-weight:600;display:block;box-shadow:inset 0 0 0 1.5px var(--edge);background:#fff}
+  .ev span{display:block;font-weight:500;font-size:13px}.ev:hover{filter:brightness(.96);z-index:2}
+  .e-ok{background:var(--sun)!important;box-shadow:none}.e-tr{background:var(--ink)!important;color:var(--sun);box-shadow:none}.e-no{background:#fff!important;box-shadow:inset 0 0 0 2.5px var(--red);color:var(--red)}.e-lt{background:#ffc9bb!important;box-shadow:none;color:#7d140d}.e-ot{background:#ece4c4!important;box-shadow:none}.e-pl{background:#fff!important;box-shadow:inset 0 0 0 1.5px var(--edge)}
+  .nowl{position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--red);pointer-events:none;z-index:1}
+  .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.mg .wn{font-size:14px;color:var(--mute);text-align:center}
+  .mc{display:flex;flex-direction:column;gap:3px;min-height:112px;padding:7px;border-radius:12px;background:var(--pan);box-shadow:none;text-align:left;font-weight:500;align-items:stretch;justify-content:flex-start}
+  .mc.out{background:none;color:var(--mute)}.mc.now{box-shadow:inset 0 0 0 2.5px var(--ink)}.mc>b{font-size:15px}
+  .mc i{font-style:normal;font-size:13px;line-height:1.25;border-radius:6px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .yg{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+  .ym{background:var(--pan);border-radius:18px;padding:14px;box-shadow:none;text-align:left;display:grid;gap:10px;align-content:start;font-weight:500}.ym.now{box-shadow:inset 0 0 0 2.5px var(--ink)}
+  .ym .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.ym .h b{font-size:18px}
+  .yd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.yd i{aspect-ratio:1;border-radius:5px;background:#fff8d2;font-style:normal;font-size:13px;display:grid;place-items:center;line-height:1}.yd .v{background:none}.yd .p{box-shadow:inset 0 0 0 1.5px var(--edge);background:#fff}.yd .a{background:#ffeb85}.yd .b{background:var(--sun)}.yd .c{background:var(--deep)}.yd .t{outline:2px solid var(--ink)}
+  .ag{display:grid;gap:14px}.ag h3{margin-bottom:6px;display:flex;justify-content:space-between;gap:10px;align-items:center}.ag h3 button{min-height:40px}
+  .ar1{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;align-items:center;font-weight:600;margin-bottom:4px;padding:10px 14px}.ar1 small{font-weight:500;font-size:14px}
+  .wdp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.wdp label{position:relative;display:block;cursor:pointer}.wdp input{position:absolute;opacity:0;inset:0;width:100%;height:100%}.wdp span{display:grid;place-items:center;min-height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--edge);font-weight:600}.wdp input:checked+span{background:var(--sun);box-shadow:none}.wdp input:focus-visible+span{outline:3px solid var(--ink)}
+  @media(max-width:640px){.seg{flex:1 1 100%}.seg button{flex:1;padding-inline:6px}.mc{min-height:64px;padding:5px 4px;align-items:center}.mc .ms{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}.mc i{width:11px;height:11px;padding:0;font-size:0;border-radius:3px}.mc .mr{width:auto;font-size:13px;height:auto;background:none!important}.yg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ym{padding:10px}.ym .h{display:grid;gap:0}.yd{gap:2px}.yd i{font-size:0;border-radius:3px}}
+  @media(min-width:641px){.mc .ms{display:grid;gap:3px}}
+  </style>
+  <div class="wrap sec">
+    <div class="cbar"><h2 id="cTitle">Kalendar</h2><div class="seg" id="cSeg" role="group" aria-label="Görünüş"></div></div>
+    <div class="cbar" style="margin-bottom:14px"><p class="mute" id="cSum"></p><div class="row"><div class="cnav"><button class="ar" data-a="cPrev" aria-label="Geri">‹</button><button data-a="cNow">Bu gün</button><button class="ar" data-a="cNext" aria-label="İrəli">›</button></div><button class="main" data-a="planNew">Dərs planla</button></div></div>
+    <div id="cal"></div>
+    <div class="leg" id="cLeg"></div>
+  </div>
+</section>
+
+<section id="v-sagirdler" role="tabpanel" hidden>
+  <style>
+  .tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-bottom:14px}
+  .pl{display:grid;gap:4px}
+  .pr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) 110px 170px;gap:6px 16px;align-items:center;width:100%;text-align:left;background:var(--pan);box-shadow:none;padding:11px 16px;font-weight:500}
+  .pr .bal{text-align:right;font-weight:600}
+  .pot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;border-top:3px solid var(--ink);margin-top:16px;padding:18px 16px}.pot .big{font-size:clamp(34px,4.4vw,46px)}
+  @media(max-width:680px){.tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools input{grid-column:1/-1}.pr{grid-template-columns:minmax(0,1fr) auto}.pr .hide{display:none}}
+  </style>
+  <div class="wrap sec">
+    <div class="row sp"><h2>Şagirdlər və müəllimlər</h2><button class="quiet" data-a="settings">Ayarlar</button></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Ad axtar" aria-label="Ad axtar">
+      <select id="flt" aria-label="Siyahını seç"><option value="all">Hamısı</option><option value="debt">Ödəniş alınmalı olanlar</option><option value="ind">Fərdi dərs</option><option value="tr">Təlimdə olanlar</option><option value="old">Arxiv</option></select>
+      <button class="main" data-a="newPerson">Yeni şagird</button>
+    </div>
+    <div id="people"></div>
+  </div>
+</section>
+
+<section id="v-telimler" role="tabpanel" hidden>
+  <style>
+  .gl{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .gc{background:var(--pan);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .gc .chips button{min-height:40px;padding:7px 14px}
+  .gc .row{margin-top:auto}
+  .dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:14px;height:14px;border-radius:4px;background:#fbefb9}.dots i.f{background:var(--ink)}
+  </style>
+  <div class="wrap sec">
+    <div class="row sp"><h2>Təlimlər və qruplar</h2><button class="main" data-a="newGroup">Yeni təlim və ya qrup</button></div>
+    <div class="gl" id="groups"></div>
+  </div>
+</section>
+
+<section id="v-hesabat" role="tabpanel" hidden>
+  <style>
+  .rep{display:grid;gap:16px}
+  .fig4{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fig4 div{background:var(--band);border-radius:16px;padding:16px}.fig4 b{display:block;font-size:clamp(22px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+  .scroll{overflow-x:auto}
+  table{border-collapse:separate;border-spacing:0 3px;width:100%}
+  th{font-weight:500;color:var(--mute);font-size:14px;text-align:right;padding:4px 10px}
+  td{background:var(--soft);padding:10px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left;white-space:normal}td:first-child{border-radius:10px 0 0 10px}td:last-child{border-radius:0 10px 10px 0;font-weight:600}
+  tfoot td{background:var(--band);font-weight:800}
+  td button{background:none;box-shadow:none;padding:0;min-height:28px;text-align:left;font-weight:600}
+  .tr6{display:grid;gap:8px}.tr6>div{display:grid;grid-template-columns:88px minmax(0,1fr) 92px;gap:12px;align-items:center}.tr6 .bar{height:24px;position:relative;background:none}.tr6 .bar i{position:absolute;inset:0 auto 0 0;border-radius:6px}.tr6 .bar i.c{background:#f6ecb4}
+  @media(max-width:760px){.fig4{grid-template-columns:repeat(2,minmax(0,1fr))}.scroll table,.scroll thead,.scroll tbody,.scroll tfoot{display:block}.scroll thead{display:none}.scroll tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:6px;gap:2px 14px}.scroll tfoot tr{background:var(--band)}.scroll td{background:none!important;padding:2px 0;display:flex;justify-content:space-between;gap:8px;font-size:15px}.scroll td:first-child{grid-column:1/-1;font-size:16px}.scroll td:not(:first-child)::before{content:attr(data-l);color:var(--mute);font-weight:400}}
+  @media(max-width:430px){.scroll tr{grid-template-columns:minmax(0,1fr)}.scroll td:empty{display:none}}
+  </style>
+  <div class="wrap sec">
+    <div class="row sp"><h2 id="repTitle">Ayın hesabı</h2><div class="mon" data-mon></div></div>
+    <div class="rep" id="rep"></div>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;background:var(--bg);color:var(--ink);width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgb(33 28 5/.45)}
+.dlg{padding:clamp(16px,3vw,28px);display:grid;gap:16px}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.fg label{display:grid;gap:5px;font-size:14px;color:var(--mute);align-content:start}.fg label>*{color:var(--ink)}.fg .w{grid-column:1/-1}
+@media(max-width:460px){.fg{grid-template-columns:minmax(0,1fr)}}
+.at{display:grid;grid-template-columns:minmax(0,1fr) 150px 100px;gap:8px;align-items:center}
+@media(max-width:460px){.at{grid-template-columns:minmax(0,1fr) 84px}.at b{grid-column:1/-1}}
+.ck{display:flex;gap:12px;align-items:flex-start}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fffce8;border-radius:16px;padding:10px 12px 10px 20px;display:flex;gap:14px;align-items:center;z-index:9;width:max-content;max-width:calc(100vw - 24px)}
+#toast button{flex:none;min-height:40px;background:var(--sun);color:var(--ink);box-shadow:none;white-space:nowrap}
+</style>
+<dialog id="dlg" aria-label="Pəncərə"><div class="dlg" id="dbody"></div></dialog>
+<div id="toast" role="status" hidden><span id="toastT"></span><button id="toastB" data-a="undo">Geri qaytar</button></div>
+<div style="height:80px"></div>
+</div>
+
+<script>
+/* guvvatli.az nüsxəsi: PIN, server bazası, brauzerin öz səs tanıması */
+{
+const API='https://jcinfzxgwkvxamevlwea.supabase.co/functions/v1/tg2247',Q=s=>document.querySelector(s),COLS=['people','groups','lessons','payments','charges','settings','plans'];
+const setupKey=(location.hash.match(/^#qur-([a-f0-9]{48})$/)||[])[1]||'';
+let token='',mode=setupKey?'new':'login',first='',busy=false,docs=null,subs=[],writing=0,opened,timer=0,tick=0;
+const ready=new Promise(r=>opened=r);
+try{token=sessionStorage.getItem('tg-token')||''}catch{}
+const keepTok=t=>{token=t;try{t?sessionStorage.setItem('tg-token',t):sessionStorage.removeItem('tg-token')}catch{}};
+async function api(action,x){let r;try{r=await fetch(API,{method:'POST',headers:{'content-type':'application/json',...(token?{'x-tg-token':token}:{})},body:JSON.stringify({action,...x})})}catch{throw{code:'unavailable'}}
+  const j=await r.json().catch(()=>({code:'server'}));if(j.ok)return j;if(j.code==='auth'){keepTok('');lock('Sessiya bitib. PIN kodu yenidən yazın.')}throw j}
+/* PIN ekranı */
+const box=Q('#pin'),msg=(t,e)=>{Q('#lockMsg').textContent=t;Q('#lockMsg').classList.toggle('red',!!e)};
+for(let i=0;i<8;i++){const e=document.createElement('input');e.type='password';e.inputMode='numeric';e.maxLength=1;e.autocomplete='off';e.placeholder=' ';e.id='pin'+i;e.setAttribute('aria-label',(i+1)+'-ci rəqəm');box.append(e)}
+const P=[...box.children],clear=f=>{P.forEach(p=>p.value='');if(f)P[0].focus()},off=v=>P.forEach(p=>p.disabled=v);
+const title=()=>{Q('#lockT').textContent=mode==='new'?'Yeni PIN qurun':mode==='again'?'PIN-i təkrar yazın':'PIN kodu yazın';msg(mode==='new'?'Yalnız sizin biləcəyiniz 8 rəqəm seçin. Doğum tarixi və ya telefon nömrəsi yazmayın.':mode==='again'?'Eyni 8 rəqəmi bir də yazın.':'Daxil olmaq üçün 8 rəqəm yazın.')};
+function lock(t){clearInterval(timer);document.querySelectorAll('dialog[open]').forEach(d=>d.close());Q('#app').hidden=true;Q('#lock').hidden=false;off(false);clear(true);title();if(t)msg(t)}
+function wait(s){off(true);clear();clearInterval(tick);const end=Date.now()+s*1000,f=()=>{const l=Math.ceil((end-Date.now())/1000);if(l<=0){clearInterval(tick);off(false);title();P[0].focus();return}msg('Çox səhv cəhd oldu. '+(l>=60?Math.floor(l/60)+' dəqiqə ':'')+l%60+' saniyə sonra yenidən yoxlayın.',true)};f();tick=setInterval(f,1000)}
+async function go(){const pin=P.map(p=>p.value).join('');if(busy||!/^\d{8}$/.test(pin))return;
+  if(mode==='new'){if(/^(\d)\1{7}$/.test(pin)||'0123456789012345 9876543210987654'.includes(pin)){clear(true);return msg('Bu PIN çox asandır. Başqa 8 rəqəm seçin.',true)}first=pin;mode='again';clear(true);return title()}
+  if(mode==='again'&&pin!==first){mode='new';first='';clear(true);title();return msg('İki PIN fərqli oldu. Yenidən başlayın.',true)}
+  busy=true;msg('Yoxlanılır');off(true);
+  try{const j=mode==='again'?await api('setup',{key:setupKey,pin}):await api('login',{pin});first='';mode='login';keepTok(j.token);if(setupKey)history.replaceState(null,'',location.pathname);await enter()}
+  catch(e){off(false);clear(true);if(e.code==='locked')wait(e.wait||60);else if(e.code==='wrong')msg('PIN düzgün deyil.'+(e.left?' '+e.left+' cəhd qalıb.':''),true);else if(e.code==='nopin')msg('PIN hələ qurulmayıb. Sizə göndərilən linki açın.',true);else if(e.code==='badlink'){mode='login';title();msg('Bu link artıq işləmir. PIN qurulubsa, onu yazın.',true)}else msg('Bağlantı alınmadı. İnterneti yoxlayıb yenidən yazın.',true);if(mode==='again'){mode='new';first=''}}
+  busy=false}
+P.forEach((p,i)=>{p.addEventListener('input',()=>{const d=p.value.replace(/\D/g,'');p.value=d.slice(-1);if(p.value&&i<7)P[i+1].focus();if(P.every(x=>x.value))go()});
+  p.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!p.value&&i){P[i-1].value='';P[i-1].focus();e.preventDefault()}if(e.key==='ArrowLeft'&&i)P[i-1].focus();if(e.key==='ArrowRight'&&i<7)P[i+1].focus()});
+  p.addEventListener('paste',e=>{e.preventDefault();[...(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,8)].forEach((c,k)=>P[k].value=c);go()})});
+/* baza */
+const snap=c=>({docs:Object.entries(docs[c]||{}).map(([id,d])=>({id,exists:true,data:()=>d})),metadata:{fromCache:false}});
+async function pull(force){if(writing&&!force)return;const n=writing,j=await api('data');if(writing!==n)return;const old=docs;docs=j.docs;for(const[c,f]of subs)if(!old||JSON.stringify(old[c])!==JSON.stringify(docs[c]))f(snap(c))}
+async function enter(){docs=null;await pull(true);Q('#lock').hidden=true;Q('#app').hidden=false;opened();clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)pull().catch(()=>{})},20000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token&&docs&&!Q('#app').hidden)pull().catch(()=>{})});
+const write=async ops=>{writing++;try{await api('write',{ops});for(const o of ops)o.data?(docs[o.col]??={})[o.id]=structuredClone(o.data):delete docs[o.col]?.[o.id]}finally{writing--}};
+const DB={batch:write,doc:p=>{const[col,id]=p.split('/');return{set:data=>write([{col,id,data}]),delete:()=>write([{col,id,data:null}])}},collection:c=>({onSnapshot:f=>{subs.push([c,f]);if(docs)f(snap(c))}})};
+/* səs: Chrome və Safari-nin öz tanıması */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const voice=SR?(()=>{let r=null,on=false,H={p:[],f:[],s:[]},lang='az-AZ',stopped=null;const say=(k,v)=>H[k].forEach(f=>f(v));
+  return{active:()=>on,onPartial:f=>H.p.push(f),onFinal:f=>H.f.push(f),onState:f=>H.s.push(f),stop:()=>new Promise(k=>{if(!on)return k();stopped=k;r.stop()}),
+  start:()=>new Promise((ok,no)=>{r=new SR();r.lang=lang;r.continuous=true;r.interimResults=true;on=true;say('s',{state:'starting'});let err='',sent=0;
+    r.onstart=()=>{say('s',{state:'listening'});ok()};
+    r.onresult=e=>{let part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){if(i>=sent){sent=i+1;say('f',{text:' '+x[0].transcript.trim()})}}else part+=x[0].transcript}say('p',{text:part})};
+    r.onerror=e=>err=e.error;
+    r.onend=()=>{on=false;say('p',{text:''});const c={'not-allowed':'not_granted','service-not-allowed':'not_granted','language-not-supported':'unavailable','audio-capture':'upstream_error',network:'upstream_error'}[err];if(err==='language-not-supported'&&lang==='az-AZ')lang='tr-TR';say('s',{state:'idle',reason:c||'stopped'});if(c)no({code:c});else ok();stopped?.();stopped=null}
+    try{r.start()}catch{on=false;no({code:'upstream_error'})}})}})():null;
+const save=async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+window.claude={use:async n=>{if(n==='db'){await ready;return DB}return n==='downloads'?{save}:n==='dictation'?voice:null}};
+/* ayarlarda: kilid və PIN dəyişmək */
+window.jurnalSite={tools:'<div class="row"><button type="button" id="sLock">Jurnalı kilidlə</button><button type="button" id="sPin">PIN-i dəyiş</button></div>'};
+document.addEventListener('click',async e=>{const id=e.target.id;if(id==='sLock'){api('logout').catch(()=>{});keepTok('');mode='login';lock()}
+  if(id==='sPin'){const F=(n,l)=>`<label class="w">${l}<input id="${n}" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>`;Q('#dbody').innerHTML=`<h2>PIN-i dəyiş</h2><div class="fg">${F('c0','İndiki PIN')}${F('c1','Yeni PIN, 8 rəqəm')}${F('c2','Yeni PIN, təkrar')}</div><p id="cM" class="mute" role="status">Dəyişəndən sonra başqa cihazlarda yeni PIN istəniləcək.</p><div class="row"><button class="main" id="cGo">Dəyiş</button><button data-a="close">Ləğv et</button></div>`}
+  if(id==='cGo'){const[a,b,c]=['c0','c1','c2'].map(x=>Q('#'+x).value),m=(t,r)=>{Q('#cM').textContent=t;Q('#cM').className=r?'red':'mute'};if(!/^\d{8}$/.test(b))return m('Yeni PIN 8 rəqəm olmalıdır.',1);if(b!==c)return m('Yeni PIN iki dəfə eyni yazılmalıdır.',1);e.target.disabled=true;try{await api('change_pin',{current:a,next:b});Q('#dbody').innerHTML='<h2>PIN dəyişdi</h2><div><button class="main" data-a="close">Bağla</button></div>'}catch(x){if(Q('#cM')){e.target.disabled=false;m(x.code==='wrong'?'İndiki PIN düzgün deyil.':x.code==='locked'?'Çox səhv cəhd oldu. Bir azdan yenidən yoxlayın.':'Alınmadı. Yenidən cəhd edin.',1)}}}});
+title();if(token&&!setupKey){msg('Açılır');off(true);enter().catch(e=>{if(e.code!=='auth'){off(false);keepTok('');title();msg('Bağlantı alınmadı. PIN yazıb yenidən yoxlayın.',true)}})}else setTimeout(()=>P[0].focus(),50);
+}
+</script>
+<script>
+{
+const TABS=['bugun','kalendar','sagirdler','telimler','hesabat'];
+const $=s=>document.querySelector(s),h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avqust','sentyabr','oktyabr','noyabr','dekabr'],COLS=['people','groups','lessons','payments','charges','settings','plans'];
+const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()),today=()=>ymd(new Date());
+const cap=s=>s.charAt(0).toLocaleUpperCase('az')+s.slice(1),mName=ym=>cap(MON[+ym.slice(5,7)-1])+' '+ym.slice(0,4);
+const dName=d=>+d.slice(8,10)+' '+MON[+d.slice(5,7)-1],shiftM=(ym,n)=>{const d=new Date(+ym.slice(0,4),+ym.slice(5,7)-1+n,1);return ymd(d).slice(0,7)};
+const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||''),num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?Math.round(n*1e4)/1e4:null};
+const f=n=>{n=Math.round((n||0)*100)/100;const[a,b]=Math.abs(n).toFixed(Number.isInteger(n)?0:2).split('.');return(n<0?'−':'')+a.replace(/\B(?=(\d{3})+$)/g,' ')+(b?','+b:'')},azn=n=>f(n)+' AZN';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),low=s=>String(s||'').trim().toLocaleLowerCase('az'),byName=(a,b)=>String(a.name).localeCompare(String(b.name),'az');
+const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
+let real=blank(),demo=null,db=null,sample=null,dict=null,ready=false,got=new Set(),tab='bugun',ym=today().slice(0,7),R=null,undoOps=null,openP=null,toastTimer=0,logN=12;
+const S=()=>demo||real,list=c=>Object.entries(S()[c]).map(([id,d])=>({...d,id}));
+const people=()=>list('people').sort(byName),groups=()=>list('groups').sort((a,b)=>(a.order??99)-(b.order??99)||String(a.title).localeCompare(String(b.title),'az'));
+const pn=id=>S().people[id]?.name||'Silinmiş şagird',rule=()=>!!S().settings.main?.absentCharge;
+
+/* hesab */
+const sumV=a=>a.reduce((x,y)=>x+(Number(y)||0),0);
+function acct(pid,upTo,only){const inR=d=>only?d.slice(0,7)===only:(!upTo||d.slice(0,7)<=upTo);let ch=0,pay=0,ok=0,no=0,nul=0;
+  for(const l of Object.values(S().lessons)){const st=l.att?.[pid];if(!st||!inR(l.date))continue;st==='ok'?ok++:no++;const c=l.charge?.[pid];if(c==null)nul++;else ch+=Number(c)||0}
+  for(const c of Object.values(S().charges))if(c.pid===pid&&inR(c.date))ch+=Number(c.amount)||0;
+  for(const p of Object.values(S().payments))if(p.pid===pid&&inR(p.date))pay+=Number(p.amount)||0;
+  return{ch,pay,ok,no,nul,bal:Math.round((ch-pay)*100)/100}}
+/* paket: neçə dərsdən bir ödəniş alınır */
+const isD=gid=>S().groups[gid]?.kind==='ders';
+function unitOf(pid){const p=S().people[pid]||{};if(p.plan==='lesson')return num(p.rate);if(p.plan==='month')return null;return num(Object.values(S().groups).find(g=>g.members?.[pid]?.plan==='lesson')?.members[pid].price)}
+function packOf(pid,upTo){const p=S().people[pid]||{},n=num(p.pack),r=unitOf(pid);if(!n||!r)return null;const b=acct(pid,upTo).bal,sum=Math.round(n*r*100)/100;if(p.unk||(paidNow(pid)&&b<=0))return{sum,left:n,due:false,pay:0};if(p.packPre){const left=Math.max(0,Math.floor(-b/r+.01));return{sum,left,due:left<1,pay:Math.max(sum,(Math.floor(b/sum+1e-6)+1)*sum)}}const left=Math.max(0,n-Math.floor(b/r+.01));return{sum,left,due:left<1,pay:Math.max(sum,Math.floor(b/sum+1e-6)*sum)}}
+/* jurnaldan əvvəl ödənilmiş dərslər hələ bitməyib */
+function paidNow(pid){const d=S().people[pid]?.paidTo,T=today();return!!d&&(d>T||(d===T&&!Object.values(S().lessons).some(l=>l.date===d&&l.att?.[pid])))}
+/* kim nə vəziyyətdədir: qalan dərs və ya alınmalı ödəniş */
+function state(pid,upTo){const a=acct(pid,upTo),p=S().people[pid]||{},R=(t,c,owe=0,s=t)=>({t,c,owe,s});if(a.nul)return R('Qiymət yazılmayıb','red',Math.max(0,a.bal));if(p.unk)return R('Son ödəniş dəqiqləşdirilir','mute',0,'dəqiqləşdirilir');
+  if(upTo&&upTo<today().slice(0,7)&&!a.ch&&!a.pay)return R('','mute');if(paidNow(pid)&&a.bal<=0){const n=Object.values(events(today(),p.paidTo)).flat().filter(e=>e.k==='p'&&(e.pid===pid||S().groups[e.gid]?.members?.[pid])).length;return n?R('Ödənişə '+n+' dərs qalıb','mute',0,n+' dərs qalıb'):R('Ödənilib','mute')}
+  const k=packOf(pid,upTo);if(k)return k.due?R(azn(k.pay)+' alınmalıdır','red',p.active===false?0:k.pay):R('Ödənişə '+k.left+' dərs qalıb','mute',0,k.left+' dərs qalıb');
+  if(a.bal>0)return R(azn(a.bal)+' alınmalıdır','red',a.bal);if(a.bal<0){const n=p.plan==='lesson'&&p.rate?Math.floor(-a.bal/p.rate+.01):0;return R(n?n+' dərs qalıb':azn(-a.bal)+' artıq ödəyib','')}return R(a.ch||a.pay?'Hesab bağlıdır':'Hələ yazı yoxdur','mute')}
+const balText=pid=>state(pid);
+function month(m){const r={ch:0,pay:0,ind:0,tr:0,no:0,chI:0,chT:0,payT:0};
+  for(const l of Object.values(S().lessons))if(l.date.slice(0,7)===m){l.gid?(isD(l.gid)?(r.ind++,r.no+=Object.values(l.att||{}).filter(x=>x==='no').length):r.tr++):(Object.values(l.att||{}).includes('ok')?r.ind++:r.no++);const c=sumV(Object.values(l.charge||{}));r.ch+=c;l.gid&&!isD(l.gid)?r.chT+=c:r.chI+=c}
+  for(const c of Object.values(S().charges))if(c.date.slice(0,7)===m){const a=Number(c.amount)||0;r.ch+=a;c.gid&&!isD(c.gid)?r.chT+=a:r.chI+=a}
+  for(const p of Object.values(S().payments))if(p.date.slice(0,7)===m){const a=Number(p.amount)||0;r.pay+=a;if(isT(p.pid))r.payT+=a}return r}
+const oweAll=m=>Object.keys(S().people).reduce((x,id)=>x+state(id,m).owe,0);
+const isT=pid=>S().people[pid]?.plan==='none'&&!Object.values(S().groups).some(g=>g.kind==='ders'&&g.members?.[pid]);
+function rateFor(pid,gid){const p=S().people[pid]||{};if(gid){const m=S().groups[gid]?.members?.[pid];return m?.plan==='lesson'?num(m.price):0}if(p.plan==='month')return 0;return num(p.rate)}
+const amt=(pid,gid,st,date)=>{if(S().people[pid]?.unk)return 0;if(date&&date<=(S().people[pid]?.paidTo||''))return 0;const r=rateFor(pid,gid);return st==='ok'||rule()?r:0};
+function dueMonthly(m){const out=[];for(const p of people())if(p.active!==false&&p.plan==='month'&&num(p.rate)&&(p.from||'')<=m+'-31'&&!S().charges['mi-'+p.id+'-'+m])out.push({id:'mi-'+p.id+'-'+m,pid:p.id,gid:null,amount:num(p.rate),label:'Aylıq dərs haqqı'});
+  for(const g of groups())if(g.active!==false)for(const[pid,x]of Object.entries(g.members||{})){if(x.plan!=='month'||!num(x.price)||(x.from||'').slice(0,7)>m)continue;const id='m-'+g.id+'-'+pid+'-'+m;if(S().charges[id])continue;const n=Object.keys(S().charges).filter(k=>k.startsWith('m-'+g.id+'-'+pid+'-')).length;if(g.months&&n>=g.months)continue;out.push({id,pid,gid:g.id,amount:num(x.price),label:g.title+', aylıq'})}return out}
+
+/* yazmaq */
+async function apply(ops,msg){if(!ops.length)return true;if(!demo&&(!db||!ready)){toast('Məlumat hələ yüklənməyib. Bir az gözləyib yenidən toxunun.');return false}
+  for(const o of[...ops])if(o.col==='payments'&&o.data&&S().people[o.data.pid]?.unk&&!ops.some(x=>x.col==='people'&&x.id===o.data.pid))ops.push(put('people',o.data.pid,{...structuredClone(S().people[o.data.pid]),unk:false}));
+  const inv=ops.map(o=>({col:o.col,id:o.id,data:S()[o.col][o.id]?structuredClone(S()[o.col][o.id]):null})).reverse();
+  if(demo){for(const o of ops)o.data?demo[o.col][o.id]=o.data:delete demo[o.col][o.id];draw()}
+  else{let done=0;try{if(db.batch)await db.batch(ops);else for(let i=0;i<ops.length;i+=5){await Promise.all(ops.slice(i,i+5).map(o=>{const r=db.doc(o.col+'/'+o.id);return o.data?r.set(o.data):r.delete()}));done=Math.min(i+5,ops.length)}}
+    catch(e){toast(e?.code==='quota_exceeded'?'Jurnalda yer bitib.':'Yadda qalmadı ('+ops.length+' yazıdan '+done+' yazıldı). İnterneti yoxlayıb yenidən cəhd edin.');return false}
+    for(const o of ops)o.data?real[o.col][o.id]=o.data:delete real[o.col][o.id];draw()}
+  if(msg){undoOps=inv;toast(msg,true)}return true}
+function toast(t,u){($('#dlg').open?$('#dlg'):document.body).append($('#toast'));$('#toastT').textContent=t;$('#toastB').hidden=!u;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('#toast').hidden=true;undoOps=null},u?11000:6000)}
+const put=(col,id,data)=>({col,id,data}),cut=(col,id)=>({col,id,data:null});
+const mkL=(date,gid,att,x={})=>({date,gid:gid||null,att,charge:Object.fromEntries(Object.entries(att).map(([p,s])=>[p,amt(p,gid,s,date)])),topic:'',created:new Date().toISOString(),...timeOf(date,gid?null:Object.keys(att)[0],gid),...x});
+
+/* bu gün */
+function drawSum(){const r=month(ym),d=oweAll(ym),w=r.pay+d?r.pay/(r.pay+d)*100:0;
+  $('#sum').innerHTML=`<h3>${mName(ym)}</h3><div><div class="big">${f(r.pay)} <small>AZN yığılıb</small></div></div><div class="bar" role="img" aria-label="${f(r.pay)} manat yığılıb, ${f(d)} manat hələ alınmalıdır"><i style="width:${w}%"></i></div>
+  <dl class="kv"><dt>Hələ alınmalıdır</dt><dd class="${d?'red':''}">${azn(d)}</dd><dt>Keçilən dərs</dt><dd>${r.ind}</dd><dt>Keçilən təlim</dt><dd>${r.tr}</dd><dt>Qoşulmayan</dt><dd>${r.no}</dd></dl>`}
+function drawDue(){const d=ym===today().slice(0,7)?dueMonthly(ym):[];const k=people().filter(p=>p.active!==false&&packOf(p.id)?.due);const s=(k.length?`<div class="pan" style="margin-top:16px;background:var(--ink);color:#fffce8;display:grid;gap:10px"><h3>Ödəniş vaxtıdır</h3>${k.map(p=>`<div class="row sp" style="flex-wrap:nowrap"><span>${h(p.name)}: ${p.packPre?'növbəti '+p.pack+' dərs üçün':p.pack+' dərs tamam oldu,'} ${azn(packOf(p.id).pay)}</span><button class="main" style="flex:none" data-a="newPay" data-id="${h(p.id)}">Ödəniş yaz</button></div>`).join('')}</div>`:'')+(d.length?`<div class="pan row sp" style="margin-top:16px;background:var(--ink);color:#fffce8"><span>${mName(ym)} üçün aylıq haqqı yazılmayan ${d.length} nəfər var, cəmi ${azn(sumV(d.map(x=>x.amount)))}.</span><button class="main" data-a="due">Haqları yaz</button></div>`:'');$('#due').innerHTML=s;return s}
+function drawChips(){const d=$('#day').value||today(),ls=list('lessons').filter(l=>l.date===d),tm={};for(const e of events(d,d)[d]||[])if(e.k==='p'&&(e.pid||e.gid))tm[e.pid||e.gid]??=e.time;const first=(a,b)=>(tm[a.id]?0:1)-(tm[b.id]?0:1)||String(tm[a.id]||'').localeCompare(tm[b.id]||''),hr=id=>tm[id]?' '+h(tm[id]):'';let o='';
+  for(const p of people().sort(first))if(p.active!==false&&p.plan!=='none'){const m=ls.filter(l=>!l.gid&&l.att?.[p.id]),no=m.length&&m.every(l=>l.att[p.id]!=='ok');o+=`<button class="${m.length?(no?'no':'on'):''}" data-a="chip" data-id="${h(p.id)}">${h(p.name)}${m.length?no?' qoşulmadı':m.length>1?' keçdi, '+m.length+' dərs':' keçdi':hr(p.id)}</button>`}
+  for(const g of groups().sort(first))if(g.active!==false&&Object.keys(g.members||{}).length){const m=ls.filter(l=>l.gid===g.id);o+=`<button class="${m.length?'on':''}" data-a="gchip" data-id="${h(g.id)}">${h(g.title)}${m.length?' keçdi':hr(g.id)}</button>`}
+  $('#chips').innerHTML=o||'<span class="mute">Şagird əlavə edəndə adlar burada görünəcək.</span>'}
+function cells(m,fn){const n=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();let o='';for(let i=1;i<=n;i++){const d=m+'-'+p2(i),w=new Date(+m.slice(0,4),+m.slice(5,7)-1,i).getDay();o+=fn(d,i,(w===0||w===6?'we ':'')+(d===today()?'now ':''))}return`<div class="days" style="--n:${n}">${o}</div>`}
+function drawReg(){const ls=list('lessons').filter(l=>l.date.slice(0,7)===ym),ps=people().filter(p=>(p.active!==false&&p.plan!=='none')||ls.some(l=>!l.gid&&l.att?.[p.id])),gs=groups().filter(g=>(g.active!==false&&Object.keys(g.members||{}).length)||ls.some(l=>l.gid===g.id));
+  if(!ps.length&&!gs.length){$('#reg').innerHTML=`<div class="empty"><h3>Jurnal hazırdır, ilk adları gözləyir</h3><p>Yuxarıdakı xanaya şagirdlərinizi adı, fənni və bir dərsin qiyməti ilə deyin: “Şagirdlərim Aysel, fizika, dərsi 40 manat, Murad, SAT, dərsi 50 manat”. Siyahını bir dəfəyə yaradacaq.</p><div class="row"><button class="main" data-a="newPerson">Şagirdi əl ilə əlavə et</button><button data-a="demoOn">Dolu jurnala nümunə bax</button></div></div>`;return}
+  let o=`<div class="reg"><div class="rr head"><b>Ad</b>${cells(ym,(d,i,c)=>`<span class="${c.includes('now')?'now':''}${i===1||i%5===0?'':' hid'}">${i}</span>`)}<span class="end">Keçilən və qalan dərs</span></div>`;
+  for(const p of ps){const m=ls.filter(l=>!l.gid&&l.att?.[p.id]),b=state(p.id,ym);let ok=0;for(const l of m)if(l.att[p.id]==='ok')ok++;
+    o+=`<button class="rr" data-a="person" data-id="${h(p.id)}"><b>${h(p.name)}</b>${cells(ym,(d,i,c)=>{const x=m.filter(l=>l.date===d),k=x.filter(l=>l.att[p.id]==='ok').length;return`<span class="${c}${x.length?k?'ok':'no':''}">${k>1?k:''}</span>`})}<span class="end"><span class="num">${ok} dərs</span><span class="num ${b.c} small">${h(b.s)}</span></span></button>`}
+  for(const[nm,G]of[['Qruplar',gs.filter(g=>g.kind==='ders')],['Təlimlər',gs.filter(g=>g.kind!=='ders')]])if(G.length){o+=`<div class="grp">${nm}</div>`;for(const g of G){const m=ls.filter(l=>l.gid===g.id);o+=`<button class="rr" data-a="group" data-id="${h(g.id)}"><b>${h(g.title)}</b>${cells(ym,(d,i,c)=>{const k=m.filter(l=>l.date===d).length;return`<span class="${c}${k?g.kind==='ders'?'ok':'tr':''}">${k>1?k:''}</span>`})}<span class="end"><span class="num">${m.length} ${g.kind==='ders'?'dərs':'təlim'}</span><span class="num mute small">${Object.keys(g.members||{}).length} nəfər</span></span></button>`}}
+  $('#reg').innerHTML=o+'</div><div class="leg"><span><i></i>Dərs keçildi</span><span><i class="tr"></i>Təlim keçildi</span><span><i class="no"></i>Qoşulmadı</span></div>'}
+function lessonLine(l){if(l.gid){const no=Object.entries(l.att||{}).filter(x=>x[1]!=='ok').map(x=>pn(x[0]));return(S().groups[l.gid]?.title||'Silinmiş təlim')+(no.length?'. Qoşulmadı: '+no.join(', '):'')}const pid=Object.keys(l.att||{})[0];return pn(pid)+(l.att?.[pid]==='ok'?' ilə dərs':' qoşulmadı')}
+function drawLog(){const a=[...list('lessons').map(l=>({k:'lesson',id:l.id,date:l.date,c:l.created,t:lessonLine(l)+(l.topic?', '+l.topic:''),v:Object.values(l.charge||{}).some(x=>x==null)?'Qiymət yoxdur':''})),...list('payments').map(p=>({k:'pay',id:p.id,date:p.date,c:p.created,t:pn(p.pid)+' ödədi'+(p.note?', '+p.note:''),v:'+'+azn(p.amount)}))].sort((x,y)=>y.date.localeCompare(x.date)||String(y.c).localeCompare(String(x.c)));
+  $('#logBox').innerHTML=a.length?`<div class="row sp"><h2>Son yazılar</h2><span class="mute small">Səhv yazını silin, düzəltmək üçün yazıya toxunun</span></div><div class="log">${a.slice(0,logN).map(x=>`<div class="lrow"><button class="lg" data-a="${x.k}" data-id="${h(x.id)}"><span class="d">${dName(x.date)}</span><span>${h(x.t)}</span><span class="num">${h(x.v)}</span></button><button class="del" data-a="del" data-col="${{lesson:'lessons',pay:'payments',charge:'charges'}[x.k]}" data-id="${h(x.id)}" aria-label="${h(dName(x.date)+', '+x.t)} yazısını sil">Sil</button></div>`).join('')}</div>${a.length>logN?'<div class="row" style="margin-top:12px"><button data-a="more">Daha çox göstər</button></div>':''}`:''}
+
+/* siyahılar */
+const planT=p=>p.plan==='month'?(num(p.rate)?'Aylıq '+azn(p.rate):'Aylıq, qiymət yoxdur'):p.plan==='none'?(packOf(p.id)?'Qrupda '+p.pack+' dərsə '+azn(packOf(p.id).sum):'Qrupda və ya təlimdə'):(num(p.rate)!=null?(num(p.pack)?p.pack+' dərsə '+azn(p.pack*p.rate)+', dərsi '+azn(p.rate):'Dərsi '+azn(p.rate)):'Qiymət yazılmayıb');
+/* bir şagirdin bir aylıq ödənişi: paket, aylıq qiymət, yoxsa həftəlik dərs sayı × 4 */
+function monthlyOf(pid){const p=S().people[pid],k=packOf(pid);if(k)return k.sum;if(p.plan==='month')return num(p.rate);const r=unitOf(pid),w=list('plans').filter(x=>(x.pid===pid||S().groups[x.gid]?.members?.[pid])&&x.days?.length&&(!x.until||x.until>=today())).reduce((a,x)=>a+x.days.length,0);return r&&w?r*w*4:null}
+function potential(){const a=people().filter(p=>p.active!==false&&!isT(p.id)),v=a.map(p=>monthlyOf(p.id)),no=v.filter(x=>x==null).length;return a.length?`<div class="pot"><div><h3>Şagirdlərdən aylıq potensial qazanc</h3><p class="mute small">${a.length} şagirdin bir aylıq ödənişinin cəmi${no?'. '+no+' nəfərin qiyməti yazılmayıb, cəmə düşmür':''}</p></div><div class="big">${f(sumV(v))} <small>AZN</small></div></div>`:''}
+const inG=pid=>groups().filter(g=>g.members?.[pid]);
+function drawPeople(){const q=low($('#q').value),v=$('#flt').value,all=people();const a=all.filter(p=>(!q||low([p.name,p.contact,p.subject,p.phone].join(' ')).includes(q))&&(v==='old'?p.active===false:p.active!==false)&&(v!=='debt'||state(p.id).owe>0)&&(v!=='ind'||p.plan!=='none')&&(v!=='tr'||inG(p.id).length));
+  $('#people').innerHTML=a.length?`<div class="pl">${a.map(p=>{const b=balText(p.id),m=acct(p.id,null,ym);return`<button class="pr" data-a="person" data-id="${h(p.id)}"><span><b>${h(p.name)}</b>${p.subject?`<br><span class="mute small">${h(p.subject)}</span>`:''}</span><span class="hide small">${h(planT(p))}${inG(p.id).length?'<br><span class="mute">'+h(inG(p.id).map(g=>g.title).join(', '))+'</span>':''}</span><span class="hide num small">Bu ay ${m.ok} dərs</span><span class="bal ${b.c}">${h(b.t)}</span></button>`}).join('')}</div>${v==='old'?'':potential()}`:`<div class="empty"><h3>${all.length?'Bu seçimə uyğun ad yoxdur':'Siyahı hələ boşdur'}</h3><p>${all.length?'Axtarışı və ya seçimi dəyişin.':'Şagirdi əlavə edəndə bir dərsin qiymətini yazın, qalanını jurnal özü hesablayır.'}</p>${all.length?'':'<button class="main" data-a="newPerson">Yeni şagird</button>'}</div>`}
+const priceT=g=>[num(g.priceMonth)?azn(g.priceMonth)+' aylıq':'',num(g.priceOnce)?azn(g.priceOnce)+' birdəfəlik':'',num(g.priceLesson)?azn(g.priceLesson)+' bir dərs':''].filter(Boolean).join(', ');
+function drawGroups(){$('#groups').innerHTML=groups().map(g=>{const n=list('lessons').filter(l=>l.gid===g.id).length,m=Object.keys(g.members||{}).sort((a,b)=>pn(a).localeCompare(pn(b),'az'));return`<article class="gc"${g.active===false?' style="opacity:.6"':''}><div><h3>${h(g.title)}</h3><p class="mute">${h(priceT(g)||'Qiymət yazılmayıb')}</p>${g.note?`<p class="small">${h(g.note)}</p>`:''}${schedL(x=>x.gid===g.id)}</div>
+  ${g.sessions?`<div><p class="small">${g.sessions} təlimdən ${n} keçilib</p><div class="dots" aria-hidden="true">${Array.from({length:Math.min(60,g.sessions)},(_,i)=>`<i class="${i<n?'f':''}"></i>`).join('')}</div></div>`:n?`<p class="small">${n} dəfə keçilib</p>`:''}
+  <div class="chips">${m.map(id=>{const b=balText(id);return`<button data-a="person" data-id="${h(id)}">${h(pn(id))}${b.c==='red'?` <span class="red">${h(b.t)}</span>`:''}</button>`}).join('')||'<span class="mute small">Hələ iştirakçı yoxdur.</span>'}</div>
+  <div class="row"><button class="main" data-a="member" data-id="${h(g.id)}">İştirakçı əlavə et</button>${m.length?`<button data-a="gchip" data-id="${h(g.id)}" data-new="1">${g.kind==='ders'?'Dərsi yaz':'Təlimi yaz'}</button>`:''}<button data-a="planFor" data-w="g:${h(g.id)}">Kalendara sal</button><button class="quiet" data-a="group" data-id="${h(g.id)}">Düzəlt</button></div></article>`}).join('')||'<div class="empty"><h3>Təlim yoxdur</h3><p>Təlimin adını və qiymətini yazın, sonra iştirakçıları əlavə edin.</p></div>'}
+
+/* ay hesabatı */
+const repRows=()=>people().map(p=>({p,m:acct(p.id,null,ym),e:state(p.id,ym)})).filter(x=>x.m.ok||x.m.no||x.m.pay||x.e.owe);
+const leftT=x=>x.e.owe?'':x.e.s.replace(/ dərs qalıb$/,'');
+function drawRep(){const r=month(ym),rows=repRows(),owe=sumV(rows.map(x=>x.e.owe));$('#repTitle').textContent=rows.length?`Yığılıb ${azn(r.pay)}${owe?', alınmalıdır '+azn(owe):''}`:'Ayın hesabı';
+  const six=Array.from({length:6},(_,i)=>shiftM(ym,i-5)).map(m=>({m,...month(m)})),mx=Math.max(1,...six.map(x=>x.pay));
+  $('#rep').innerHTML=`${ym===today().slice(0,7)?drawDue():''}${lateBox(ym)}<div class="fig4"><div>Yığılıb<b>${azn(r.pay)}</b></div><div>Hələ alınmalıdır<b>${azn(owe)}</b></div><div>Dərslərdən yığılıb<b>${azn(r.pay-r.payT)}</b></div><div>Təlimlərdən yığılıb<b>${azn(r.payT)}</b></div></div>
+  <div class="pan"><div class="row sp" style="margin-bottom:8px"><h3>Kimdən nə qədər</h3><div class="row"><button data-a="copyRep">Hesabatı kopyala</button><button data-a="csv" id="csv" ${dl?'':'hidden'}>Excel üçün endir</button></div></div>
+  ${rows.length?`<div class="scroll"><table><thead><tr><th>Ad</th><th>Dərs</th><th>Qoşulmayıb</th><th>Bu ay ödəyib</th><th>Qalan dərs</th><th>Alınmalıdır</th></tr></thead><tbody>${rows.map(x=>`<tr><td><button data-a="person" data-id="${h(x.p.id)}">${h(x.p.name)}</button></td><td data-l="Dərs">${x.m.ok}</td><td data-l="Qoşulmayıb">${x.m.no}</td><td data-l="Bu ay ödəyib">${f(x.m.pay)}</td><td data-l="Qalan dərs" style="white-space:normal">${h(leftT(x))}</td><td data-l="Alınmalıdır" class="${x.e.owe?'red':''}">${x.e.owe?f(x.e.owe):''}</td></tr>`).join('')}</tbody><tfoot><tr><td>Cəmi</td><td data-l="Dərs">${sumV(rows.map(x=>x.m.ok))}</td><td data-l="Qoşulmayıb">${sumV(rows.map(x=>x.m.no))}</td><td data-l="Bu ay ödəyib">${f(r.pay)}</td><td></td><td data-l="Alınmalıdır">${f(owe)}</td></tr></tfoot></table></div><p class="mute small" style="margin-top:10px">Məbləğlər AZN ilədir.</p>`:'<p class="mute">Bu ay üçün yazı yoxdur.</p>'}</div>
+  <div class="pan"><h3 style="margin-bottom:12px">Son altı ayda yığılan</h3><div class="tr6">${six.map(x=>`<div><span>${cap(MON[+x.m.slice(5)-1])}</span><span class="bar" role="img" aria-label="yığılıb ${f(x.pay)}"><i style="width:${x.pay/mx*100}%"></i></span><span class="num" style="text-align:right">${azn(x.pay)}</span></div>`).join('')}</div></div>`}
+function stmt(pid){const p=S().people[pid],m=acct(pid,null,ym),e=state(pid,ym),ds=list('lessons').filter(l=>l.date.slice(0,7)===ym&&l.att?.[pid]==='ok').map(l=>+l.date.slice(8)).sort((a,b)=>a-b);
+  return[`${p.name}, ${mName(ym)}`,ds.length?`Keçilən dərs: ${ds.length} (${ds.join(', ')} ${MON[+ym.slice(5)-1]})`:'',m.no?`Qoşulmadığı dərs: ${m.no}`:'',m.pay?`Bu ay ödənilib: ${azn(m.pay)}`:'',e.owe?(p.pack&&p.packPre?`Növbəti ${p.pack} dərs üçün ödəniş: `:'Ödəniləcək məbləğ: ')+azn(e.owe):p.unk?'':e.t].filter(Boolean).join('\n')}
+const repText=()=>{const r=month(ym),rows=repRows();return[`${mName(ym)} hesabatı`,`Dərs: ${r.ind}, təlim: ${r.tr}, qoşulmayan: ${r.no}`,`Yığılıb: ${azn(r.pay)}`,`Hələ alınmalıdır: ${azn(sumV(rows.map(x=>x.e.owe)))}`,'',...rows.map(x=>`${x.p.name}: ${x.m.ok} dərs, ${x.m.pay?'ödəyib '+azn(x.m.pay)+', ':''}${x.e.t.charAt(0).toLocaleLowerCase('az')+x.e.t.slice(1)}`)].join('\n')};
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Kopyalandı. İstədiyiniz yerə yapışdırın.')}catch{dlg(`<h2>Mətni seçib kopyalayın</h2><textarea rows="10" readonly>${h(t)}</textarea><button data-a="close">Bağla</button>`)}}
+
+/* tarix həmişə gün.ay.il, saat 24 saatlıq */
+const dmy=d=>isDate(d)?d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4):'',syncDates=()=>document.querySelectorAll('.dt').forEach(x=>{const v=dmy(x.firstElementChild.value),b=x.lastElementChild;b.textContent=v||'gün.ay.il';b.classList.toggle('e',!v)});
+document.addEventListener('input',e=>{const t=e.target;if(t.type==='date')syncDates();if(t.dataset.tm!==undefined&&!/delete/.test(e.inputType||'')){const d=t.value.replace(/\D/g,'').slice(0,4);if(d.length>=2&&!/^\d:/.test(t.value))t.value=d.slice(0,2)+':'+d.slice(2)}});
+document.addEventListener('change',e=>{if(e.target.type==='date')syncDates();if(e.target.dataset.tm!==undefined){const m=e.target.value.match(/^(\d{1,2}):?(\d{0,2})$/);if(m)e.target.value=m[1].padStart(2,'0')+':'+(m[2]||'').padEnd(2,'0')}});
+/* pəncərələr */
+function dlg(html){$('#dbody').innerHTML=html;syncDates();if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0}
+const close=()=>$('#dlg').close();$('#dlg').addEventListener('close',()=>{openP=null;document.body.append($('#toast'))});$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))close()});
+const opt=(o,v)=>o.map(([k,t])=>`<option value="${h(k)}"${k===v?' selected':''}>${h(t)}</option>`).join(''),inp=(n,l,v,x='',c='')=>`<label class="${c}">${l}${x.includes('type="date"')?`<span class="dt"><input name="${n}" value="${h(v??'')}" ${x}><b></b></span>`:x.includes('type="time"')?`<input name="${n}" value="${h(v??'')}" ${x.replace('type="time"',TIME)}>`:`<input name="${n}" value="${h(v??'')}" ${x}>`}</label>`,TIME='data-tm inputmode="numeric" autocomplete="off" maxlength="5" placeholder="19:00" pattern="([01]?[0-9]|2[0-3]):[0-5][0-9]" title="Saatı 19:00 kimi yazın"',NUM='type="number" inputmode="decimal" min="0" step="any"';
+const PLAN=[['lesson','Hər dərsə görə ödəyir'],['month','Aylıq ödəyir'],['none','Fərdi dərsi yoxdur, qrupda və ya təlimdədir']];
+function showPerson(id){const p=S().people[id];if(!p)return close();openP=id;const a=acct(id),b=balText(id),m=acct(id,null,ym);
+  const ls=[...list('lessons').filter(l=>l.att?.[id]).map(l=>({k:'lesson',id:l.id,date:l.date,t:(l.gid?S().groups[l.gid]?.title||'Təlim':'Dərs')+(l.att[id]==='ok'?'':', qoşulmadı')+(l.topic?', '+l.topic:''),v:l.charge?.[id]==null?'Qiymət yoxdur':''})),...list('charges').filter(c=>c.pid===id).map(c=>({k:'charge',id:c.id,date:c.date,t:c.label||'Haqq',v:f(c.amount)})),...list('payments').filter(c=>c.pid===id).map(c=>({k:'pay',id:c.id,date:c.date,t:'Ödəniş'+(c.note?', '+c.note:''),v:'+'+f(c.amount)}))].sort((x,y)=>y.date.localeCompare(x.date));
+  const y=$('#dlg').scrollTop;dlg(`<div class="row sp"><h2>${h(p.name)}</h2><button data-a="close">Bağla</button></div><p class="mute">${h([p.subject,planT(p),p.contact,p.phone].filter(Boolean).join(', '))}</p>${p.note?`<p>${h(p.note)}</p>`:''}${schedL(x=>x.pid===id)}
+  <div class="pan"><div class="big ${b.c==='red'?'red':''}" style="font-size:34px;white-space:normal">${h(b.t)}</div><dl class="kv" style="margin-top:12px"><dt>${mName(ym)}, keçilən dərs</dt><dd>${m.ok}</dd><dt>Bu ay ödəyib</dt><dd>${azn(m.pay)}</dd><dt>İndiyə qədər cəmi ödəyib</dt><dd>${azn(a.pay)}</dd></dl></div>
+  <div class="row"><button class="main" data-a="newPay" data-id="${h(id)}">Ödəniş yaz</button>${p.plan!=='none'?`<button data-a="newLesson" data-id="${h(id)}">Dərs yaz</button>`:''}${p.plan!=='none'?`<button data-a="planFor" data-w="p:${h(id)}">Kalendara sal</button>`:''}<button data-a="stmt" data-id="${h(id)}">Hesabı kopyala</button><button data-a="newCharge" data-id="${h(id)}">Əlavə haqq</button><button class="quiet" data-a="editPerson" data-id="${h(id)}">Düzəlt</button></div>
+  <div class="log">${ls.slice(0,80).map(x=>`<div class="lrow"><button class="lg" data-a="${x.k}" data-id="${h(x.id)}"><span class="d">${dName(x.date)}</span><span>${h(x.t)}</span><span class="num">${h(x.v)}</span></button><button class="del" data-a="del" data-col="${{lesson:'lessons',pay:'payments',charge:'charges'}[x.k]}" data-id="${h(x.id)}" aria-label="${h(dName(x.date)+', '+x.t)} yazısını sil">Sil</button></div>`).join('')||'<p class="mute">Hələ dərs və ödəniş yazılmayıb.</p>'}</div>`);if(openP===id)$('#dlg').scrollTop=y}
+const form=(a,id,title,body,foot='')=>{openP=null;dlg(`<form data-f="${a}" data-id="${h(id||'')}" class="dlg" style="padding:0"><h2>${title}</h2>${body}<div class="row"><button class="main" type="submit">Yadda saxla</button><button type="button" data-a="close">Ləğv et</button>${foot}</div></form>`)};
+function personForm(id){const p=S().people[id]||{plan:'lesson'},used=id&&(list('lessons').some(l=>l.att?.[id])||list('payments').some(x=>x.pid===id)||list('charges').some(x=>x.pid===id)||inG(id).length||list('plans').some(x=>x.pid===id));
+  form('person',id,id?'Məlumatı düzəlt':'Yeni şagird',`<div class="fg">${inp('name','Ad, soyad',p.name,'required autocomplete="off"','w')}<label class="w">Necə ödəyir<select name="plan">${opt(PLAN,p.plan)}</select></label>${inp('rate','Bir dərsin qiyməti, AZN',p.rate,NUM)}${inp('pack','Neçə dərsdən bir ödəyir',p.pack,'type="number" min="0" step="1"')}${inp('packSum','Həmin dərslərin qiyməti, AZN',num(p.pack)&&unitOf(id)?Math.round(p.pack*unitOf(id)*100)/100:'',NUM)}${inp('subject','Fənn və ya proqram',p.subject)}${inp('contact','Valideyn',p.contact)}${inp('phone','Telefon',p.phone,'type="tel"')}${id?'':inp('old','Əvvəldən qalan borc, AZN','',NUM,'w')}${inp('paidTo','Əvvəlki ödənişin sonuncu dərsi (tarix, istəyə görə)',p.paidTo,'type="date"','w')}${inp('note','Qeyd',p.note,'','w')}</div>`,id?`<button type="button" class="quiet" data-a="arch" data-id="${h(id)}">${p.active===false?'Arxivdən qaytar':'Arxivə at'}</button>${used?'':`<button type="button" class="del" data-a="del" data-col="people" data-id="${h(id)}">Sil</button>`}`:'')}
+function groupForm(id){const g=S().groups[id]||{},m=Object.entries(g.members||{});form('group',id,id?'Təlimi düzəlt':'Yeni təlim',`<div class="fg">${inp('title','Təlimin və ya qrupun adı',g.title,'required')}<label>Növü<select name="kind">${opt([['','Müəllim təlimi'],['ders','Şagird qrupu']],g.kind||'')}</select></label>${inp('priceMonth','Aylıq qiymət, AZN',g.priceMonth,NUM)}${inp('priceOnce','Birdəfəlik qiymət, AZN',g.priceOnce,NUM)}${inp('priceLesson','Bir dərsin qiyməti, AZN',g.priceLesson,NUM)}${inp('months','Neçə ay davam edir',g.months,'type="number" min="0"')}${inp('sessions','Cəmi neçə təlim',g.sessions,'type="number" min="0"')}${inp('note','Qeyd',g.note)}</div>${m.length?`<div><h3>İştirakçılar</h3><div class="log" style="margin-top:8px">${m.map(([pid,x])=>`<div class="row sp" style="background:var(--pan);border-radius:12px;padding:6px 14px"><span>${h(pn(pid))}, ${x.plan==='month'?'aylıq':x.plan==='once'?'birdəfəlik':'hər dərsə görə'} ${azn(x.price)}</span><button type="button" class="quiet red" data-a="unmember" data-id="${h(id)}" data-p="${h(pid)}">Çıxar</button></div>`).join('')}</div></div>`:''}`,id?`<button type="button" class="quiet" data-a="garch" data-id="${h(id)}">${g.active===false?'Yenidən aç':'Təlimi bağla'}</button>${m.length||list('lessons').some(l=>l.gid===id)||list('plans').some(x=>x.gid===id)?'':`<button type="button" class="del" data-a="del" data-col="groups" data-id="${h(id)}">Sil</button>`}`:'')}
+const gPlans=g=>[['month','Aylıq ödəyir',g.priceMonth],['once','Birdəfəlik ödəyir',g.priceOnce],['lesson','Hər dərsə görə ödəyir',g.priceLesson]];
+function memberForm(gid){const g=S().groups[gid],pl=gPlans(g),d=(pl.find(x=>num(x[2]))||pl[0]),free=people().filter(p=>p.active!==false&&!g.members?.[p.id]);form('member',gid,h(g.title)+': yeni iştirakçı',`<div class="fg"><label class="w">Ad, soyad<input name="name" list="pdl" required autocomplete="off"><datalist id="pdl">${free.map(p=>`<option value="${h(p.name)}">`).join('')}</datalist></label><label>Necə ödəyir<select name="plan" data-c="mplan" data-id="${h(gid)}">${opt(pl.map(x=>[x[0],x[1]]),d[0])}</select></label>${inp('price','Qiymət, AZN',d[2],NUM+' required')}${inp('from','Başladığı tarix',today(),'type="date" required')}${inp('phone','Telefon','','type="tel"')}${inp('paid','İndi ödədiyi məbləğ, AZN','',NUM,'w')}</div><p class="mute small">Aylıq və birdəfəlik haqq iştirakçının hesabına dərhal yazılır. Premium kartı olan müəllim üçün qiymətə 0 yazın.</p>`)}
+let LF=null;
+function lessonForm(o){LF=structuredClone(o);const g=o.gid&&S().groups[o.gid],ids=[...new Set([...Object.keys(o.att||{}),...Object.keys(g?.members||{})])].sort((a,b)=>pn(a).localeCompare(pn(b),'az'));
+  form('lesson',o.id,o.gid?h(g?.title||'Təlim'):h(pn(ids[0])),`<div class="fg">${inp('date','Tarix',o.date,'type="date" required')}${inp('topic','Mövzu',o.topic)}${inp('time','Saat',o.time,'type="time"')}${inp('dur','Neçə dəqiqə',o.dur??60,'type="number" min="5" step="5"')}</div><div style="display:grid;gap:10px">${ids.map(id=>{const st=o.att?.[id]||(o.id?'':'ok');return`<div class="at"><b>${h(pn(id))}</b><select data-st="${h(id)}" aria-label="${h(pn(id))} iştirakı">${opt([...(o.gid?[['','Siyahıda deyil']]:[]),['ok','Keçdi'],['no','Qoşulmadı']],st)}</select><input ${NUM} data-am="${h(id)}" aria-label="${h(pn(id))} üçün haqq" placeholder="Haqq" value="${h(o.charge?.[id]??(o.id?'':amt(id,o.gid,st||'ok',o.date))??'')}"></div>`}).join('')}</div><p class="mute small">Sağdakı rəqəm bir dərsin qiymətidir, AZN. 0 yazsanız, dərs qalan dərslərdən çıxılmır.</p>`,o.id?`<button type="button" class="del" data-a="del" data-col="lessons" data-id="${h(o.id)}">Sil</button>`:'')}
+function markDlg(pid,d,lid){const L=list('lessons').filter(x=>x.date===d&&!x.gid&&x.att?.[pid]),l=lid?L.find(x=>x.id===lid):L[0],ev=(events(d,d)[d]||[]).find(e=>e.pid===pid),D=`data-id="${h(pid)}" data-d="${d}"`,ok=l&&l.att[pid]==='ok';openP=null;
+  dlg(`<div class="row sp" style="flex-wrap:nowrap"><h2>${h(pn(pid))}</h2><button data-a="close">Bağla</button></div><p class="mute">${cap(WDL[wdn(d)-1])}, ${dName(d)}${ev?.time?', '+ev.time:''}</p>
+  ${l?`<p>${ok?'“Dərs keçildi” yazılıb.':'“Qoşulmadı” yazılıb.'} Səhvdirsə, silin.</p><div class="row"><button class="del" data-a="del" data-col="lessons" data-id="${h(l.id)}">Bu yazını sil</button><button data-a="mark" ${D} data-l="${h(l.id)}" data-s="${ok?'no':'ok'}">${ok?'Qoşulmadı':'Keçdi'}</button><button class="quiet" data-a="editLesson" data-id="${h(l.id)}">Tarixi və saatı düzəlt</button></div>`
+  :`${ev?'':'<p>Kalendarda bu gün üçün dərsi yoxdur. Dərs keçilibsə, yenə də yaza bilərsiniz.</p>'}<div class="row"><button class="main" data-a="mark" ${D} data-s="ok">Keçdi</button><button data-a="mark" ${D} data-s="no">Qoşulmadı</button></div>`}`)}
+function payForm(pid,id){const x=S().payments[id]||{},k=packOf(pid),b=k?(k.due?k.pay:k.sum):acct(pid).bal;form('pay',id,h(pn(pid))+': ödəniş',`<input type="hidden" name="pid" value="${h(pid)}"><div class="fg">${inp('amount','Məbləğ, AZN',x.amount??(b>0?b:''),NUM+' required')}${inp('date','Tarix',x.date||today(),'type="date" required')}${inp('note','Qeyd (nağd, kart)',x.note,'','w')}</div>`,id?`<button type="button" class="del" data-a="del" data-col="payments" data-id="${h(id)}">Sil</button>`:'')}
+function chargeForm(pid,id){const x=S().charges[id]||{};form('charge',id,h(pn(pid))+': əlavə haqq',`<input type="hidden" name="pid" value="${h(pid)}"><div class="fg">${inp('label','Nə üçün',x.label,'required placeholder="Kitab, əvvəlki borc"','w')}${inp('amount','Məbləğ, AZN',x.amount,NUM+' required')}${inp('date','Tarix',x.date||today(),'type="date" required')}</div>`,id?`<button type="button" class="del" data-a="del" data-col="charges" data-id="${h(id)}">Sil</button>`:'')}
+
+/* formaların yazılması */
+const memberOps=(gid,pid,plan,price,from)=>{const g=structuredClone(S().groups[gid]);g.members={...g.members,[pid]:{plan,price,from}};const o=[put('groups',gid,g)];if(price&&plan==='month')o.push(put('charges','m-'+gid+'-'+pid+'-'+from.slice(0,7),{pid,gid,amount:price,date:from,label:g.title+', aylıq',created:new Date().toISOString()}));if(price&&plan==='once')o.push(put('charges','o-'+gid+'-'+pid,{pid,gid,amount:price,date:from,label:g.title+', birdəfəlik',created:new Date().toISOString()}));return o};
+const mkP=x=>({name:String(x.name).trim(),plan:x.plan||'lesson',rate:num(x.rate),pack:num(x.pack),packPre:x.packPre!==false,subject:x.subject||'',contact:x.contact||'',phone:x.phone||'',note:x.note||'',active:true,from:today(),created:new Date().toISOString()});
+const mkPay=(pid,amount,date,note)=>({pid,amount,date,note:note||'',created:new Date().toISOString()});
+const fillNull=(pid,p)=>{const o=[];const r=p.plan==='month'?0:num(p.rate);if(r==null)return o;for(const[id,l]of Object.entries(S().lessons))if(!l.gid&&l.att?.[pid]&&l.charge?.[pid]==null){const c=structuredClone(l);c.charge[pid]=l.date<=(p.paidTo||'')?0:l.att[pid]==='ok'||rule()?r:0;o.push(put('lessons',id,c))}return o};
+document.addEventListener('submit',async e=>{const F=e.target;if(!F.dataset.f)return;e.preventDefault();const d=Object.fromEntries(new FormData(F)),id=F.dataset.id,k=F.dataset.f,btn=F.querySelector('[type=submit]');let ops=[],msg='Yazıldı.',back=null;btn.disabled=true;
+  if(k==='person'){const nid=id||uid(),o=id?structuredClone(S().people[id]):mkP(d);Object.assign(o,{name:d.name.trim(),plan:d.plan,rate:num(d.rate),pack:num(d.pack),packPre:o.packPre!==false,paidTo:d.paidTo||null,unk:d.paidTo?false:!!o.unk,subject:d.subject.trim(),contact:d.contact.trim(),phone:d.phone.trim(),note:d.note.trim()});ops=[put('people',nid,o),...fillNull(nid,o)];if(num(d.old))ops.push(put('charges',uid(),{pid:nid,gid:null,amount:num(d.old),date:today(),label:'Əvvəlki borc',created:new Date().toISOString()}));msg=d.name.trim()+(id?': dəyişiklik yazıldı.':' siyahıya əlavə edildi.')}
+  if(k==='group'){const g=id?structuredClone(S().groups[id]):{members:{},active:true,created:new Date().toISOString()};Object.assign(g,{title:d.title.trim(),kind:d.kind||null,priceMonth:num(d.priceMonth),priceOnce:num(d.priceOnce),priceLesson:num(d.priceLesson),months:num(d.months),sessions:num(d.sessions),note:d.note.trim()});ops=[put('groups',id||uid(),g)]}
+  if(k==='member'){const ex=people().find(p=>low(p.name)===low(d.name));const pid=ex?ex.id:uid();if(!ex)ops.push(put('people',pid,mkP({name:d.name,plan:'none',phone:d.phone})));ops.push(...memberOps(id,pid,d.plan,num(d.price)||0,d.from));if(num(d.paid))ops.push(put('payments',uid(),mkPay(pid,num(d.paid),d.from,'')));msg=d.name.trim()+' təlimə yazıldı.'}
+  if(k==='lesson'){const l={...LF,date:d.date,topic:d.topic.trim(),time:tOk(d.time),dur:num(d.dur)||60,att:{},charge:{}};delete l.id;F.querySelectorAll('[data-st]').forEach(s=>{if(s.value){l.att[s.dataset.st]=s.value;l.charge[s.dataset.st]=num([...F.querySelectorAll('[data-am]')].find(x=>x.dataset.am===s.dataset.st).value)}});ops=[put('lessons',id||uid(),l)];msg='Dərs yazıldı.'}
+  if(k==='pay'){ops=[put('payments',id||uid(),{...(S().payments[id]||mkPay()),pid:d.pid,amount:num(d.amount),date:d.date,note:d.note.trim()})];msg=azn(num(d.amount))+' ödəniş yazıldı.';back=d.pid}
+  if(k==='charge'){ops=[put('charges',id||uid(),{gid:null,created:new Date().toISOString(),...(S().charges[id]||{}),pid:d.pid,amount:num(d.amount),date:d.date,label:d.label.trim()})];back=d.pid}
+  if(k==='plan'){const[w,x]=d.who.split(':'),days=[...F.querySelectorAll('[name=wd]:checked')].map(c=>+c.value),o={...(S().plans[id]||{skip:[],created:new Date().toISOString()}),pid:w==='p'?x:null,gid:w==='g'?x:null,title:w==='x'?d.title.trim():'',date:d.date,time:tOk(d.time),dur:num(d.dur)||60,days,until:d.until||null};
+    if(w==='x'&&!o.title){toast('Adını yazın.');btn.disabled=false;return}ops=[put('plans',id||uid(),o)];msg='Kalendara yazıldı.'}
+  if(k==='move'){const pl=S().plans[id];ops=[...skipOps(id,d.old),put('plans',uid(),{pid:pl.pid,gid:pl.gid,title:pl.title||'',date:d.date,time:tOk(d.time),dur:pl.dur||60,days:[],until:null,skip:[],created:new Date().toISOString()})];msg='Vaxtı dəyişdi: '+dName(d.date)+', '+d.time+'.'}
+  if(k==='settings'){ops=[put('settings','main',{...(S().settings.main||{}),absentCharge:!!d.absentCharge})]}
+  const ok=await apply(ops,msg);btn.disabled=false;if(ok)back?showPerson(back):close()});
+document.addEventListener('input',e=>{const t=e.target,F=t.form;if(!F?.packSum||!['rate','pack','packSum'].includes(t.name))return;const n=num(F.pack.value),v=num(F.rate.value),q=num(F.packSum.value);if(t.name==='packSum'&&n&&q)F.rate.value=num(q/n);else if(n&&v)F.packSum.value=Math.round(n*v*100)/100;else if(!n&&t.name==='pack')F.packSum.value=''});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c==='mplan'){const g=S().groups[t.dataset.id],x=gPlans(g).find(y=>y[0]===t.value);t.form.price.value=x?.[2]??''}
+  if(t.dataset.st!==undefined&&LF){const a=[...t.form.querySelectorAll('[data-am]')].find(x=>x.dataset.am===t.dataset.st);a.value=t.value?amt(t.dataset.st,LF.gid,t.value,t.form.date.value)??'':''}
+  if(t.id==='day')drawChips();if(t.id==='flt')drawPeople();
+  if(R&&t.dataset.ri!==undefined)R.items[+t.dataset.ri].on=t.checked;if(R&&t.dataset.rm!==undefined){R.people[+t.dataset.rm].map=t.value;dupes();drawRev()}if(R&&t.dataset.rr!==undefined)R.people[+t.dataset.rr].rate=num(t.value)});
+$('#q').addEventListener('input',drawPeople);
+
+/* kalendar */
+const WD=['B.e','Ç.a','Ç','C.a','C','Ş','B'],WDL=['bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə','bazar'];
+const toD=d=>new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)),addD=(d,n)=>{const x=toD(d);x.setDate(x.getDate()+n);return ymd(x)},wdn=d=>(toD(d).getDay()+6)%7+1;
+const tOk=t=>/^([01]?\d|2[0-3]):[0-5]\d$/.test(t||'')?String(t).padStart(5,'0'):'',mins=t=>+t.slice(0,2)*60+ +t.slice(3,5),nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()},hm=m=>p2(Math.floor(m/60)%24)+':'+p2(m%60);
+let cv='week',cd=today();try{const v=localStorage.getItem('jurnal-kalendar');if(['day','week','month','year'].includes(v))cv=v}catch{}
+const small=matchMedia('(max-width:640px)');small.addEventListener('change',()=>{if(tab==='kalendar')drawCal()});
+/* plan ilə jurnal yazısını tutuşdurur: yazılan dərs plandakı yerini tutur */
+function events(from,to){const M={},T=today(),N=nowM(),add=e=>(M[e.date]??=[]).push(e),by={};
+  for(const l of list('lessons'))if(l.date>=from&&l.date<=to){const pid=l.gid?null:Object.keys(l.att||{})[0],ok=l.gid||l.att?.[pid]==='ok',e={k:'l',id:l.id,date:l.date,time:tOk(l.time),dur:l.dur||60,pid,gid:l.gid,c:l.gid&&!isD(l.gid)?'e-tr':ok?'e-ok':'e-no',s:ok?'Keçildi':'Qoşulmadı',t:l.gid?S().groups[l.gid]?.title||'Təlim':pn(pid),ch:sumV(Object.values(l.charge||{}))};add(e);(by[l.date+(l.gid||pid)]??=[]).push(e)}
+  const P=list('plans').sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+  const occ=[];for(const x of P){if(!isDate(x.date)||(x.pid&&!S().people[x.pid])||(x.gid&&!S().groups[x.gid]))continue;if((x.pid&&S().people[x.pid].active===false)||(x.gid&&S().groups[x.gid].active===false))continue;const on=d=>{if(!(x.skip||[]).includes(d))occ.push([x,d])};
+    if(!x.days?.length){if(x.date>=from&&x.date<=to)on(x.date);continue}const end=x.until&&x.until<to?x.until:to;for(let d=x.date>from?x.date:from;d<=end;d=addD(d,1))if(x.days.includes(wdn(d)))on(d)}
+  const open=[];for(const[x,d]of occ){const e=(by[d+(x.pid||x.gid)]||[]).find(e=>!e.used&&e.time===x.time);if(e)e.used=true;else open.push([x,d])}
+  for(const[x,d]of open){const key=x.pid||x.gid,e=key&&(by[d+key]||[]).find(e=>!e.used);if(e){e.used=true;if(!e.time){e.time=tOk(x.time);e.dur=x.dur||60}continue}
+    const late=key&&(d<T||(d===T&&mins(tOk(x.time)||'23:59')+(x.dur||60)<=N));add({k:'p',id:x.id,date:d,time:tOk(x.time),dur:x.dur||60,pid:x.pid,gid:x.gid,c:key?late?'e-lt':'e-pl':'e-ot',s:late?'Yazılmayıb':key?'Planda':'',late,t:x.pid?pn(x.pid):x.gid?S().groups[x.gid].title:x.title||'İş',ch:0})}
+  for(const a of Object.values(M))a.sort((a,b)=>a.time.localeCompare(b.time)||a.t.localeCompare(b.t,'az'));return M}
+function timeOf(date,pid,gid){const key=gid||pid,e=key&&(events(date,date)[date]||[]).find(e=>e.k==='p'&&(e.pid||e.gid)===key);return e?.time?{time:e.time,dur:e.dur}:{}}
+const schedT=x=>(x.days?.length?'Hər '+x.days.map(n=>WDL[n-1]).join(', '):cap(dName(x.date)))+', '+x.time;
+const schedL=fn=>{const a=list('plans').filter(x=>fn(x)&&(x.days?.length?!x.until||x.until>=today():x.date>=today())).sort((a,b)=>(b.days?.length?1:0)-(a.days?.length?1:0)||a.date.localeCompare(b.date)).slice(0,5);return a.length?`<div class="row" style="gap:6px;margin-top:6px">${a.map(x=>`<button class="small" style="min-height:40px;padding:6px 12px" data-a="planEdit" data-id="${h(x.id)}">${h(schedT(x))}</button>`).join('')}</div>`:''};
+function lateBox(m){const end=m+'-31'<today()?m+'-31':today();if(m>today().slice(0,7))return'';const n=Object.values(events(m+'-01',end)).flat().filter(e=>e.late).length;return n?`<div class="pan row sp"><span><b>${n} dərs</b> kalendarda var, amma keçilib-keçilmədiyi yazılmayıb. Yazılmayan dərs qalan dərslərdən çıxılmır.</span><button data-a="lateGo">Kalendarda bax</button></div>`:''}
+const evB=(e,st='',full)=>`<button class="ev ${e.c}" style="${st}" data-a="${e.k==='l'?'lesson':'occ'}" data-id="${h(e.id)}" data-d="${e.date}" title="${h(e.time+' '+e.t)}">${h(full||!e.pid?e.t:e.t.split(' ')[0])}${e.time?`<span>${e.time}${full?'-'+hm(mins(e.time)+e.dur)+(e.s?', '+e.s.toLocaleLowerCase('az'):''):''}</span>`:''}</button>`;
+function grid(ds,M){const all=ds.flatMap(d=>M[d]||[]),tm=all.filter(e=>e.time),un=all.some(e=>!e.time),H=52;let a=9,b=22;for(const e of tm){a=Math.min(a,Math.floor(mins(e.time)/60));b=Math.max(b,Math.ceil((mins(e.time)+e.dur)/60))}b=Math.min(24,b);
+  const col=d=>{const E=(M[d]||[]).filter(e=>e.time).map(e=>({e,s:mins(e.time),f:mins(e.time)+Math.max(25,e.dur)}));let gr=[],end=-1,o='';const flush=()=>{const L=[];for(const x of gr){let i=L.findIndex(f=>f<=x.s);if(i<0)i=L.push(0)-1;L[i]=x.f;x.i=i}for(const x of gr)o+=evB(x.e,`top:${(x.s-a*60)/60*H+1}px;height:${Math.min(x.f,b*60)/60*H-x.s/60*H-2}px;left:calc(${x.i/L.length*100}% + 2px);width:calc(${100/L.length}% - 4px)`,ds.length===1);gr=[]};
+    for(const x of E){if(x.s>=end)flush();gr.push(x);end=Math.max(end,x.f)}flush();const n=nowM();return`<div class="col" data-a="slot" data-d="${d}" data-h="${a}" style="height:${(b-a)*H}px">${o}${d===today()&&n>=a*60&&n<b*60?`<div class="nowl" style="top:${(n-a*60)/60*H}px"></div>`:''}</div>`};
+  return`<div class="cg" style="--c:${ds.length}">${ds.length>1?`<div class="chd"><span></span>${ds.map(d=>`<button data-a="calDay" data-d="${d}" class="${d===today()?'now':''}">${WD[wdn(d)-1]}<b>${+d.slice(8)}</b></button>`).join('')}</div>`:''}${un?`<div class="cbd" style="margin-bottom:6px"><span class="mute" style="font-size:13px">Saatsız</span>${ds.map(d=>`<div class="unt">${(M[d]||[]).filter(e=>!e.time).map(e=>evB(e)).join('')}</div>`).join('')}</div>`:''}<div class="cbd"><div class="hrs">${Array.from({length:b-a},(_,i)=>`<span style="top:${i*H}px">${p2(a+i)}:00</span>`).join('')}</div>${ds.map(col).join('')}</div></div>`}
+const agenda=(ds,M)=>`<div class="ag">${ds.map(d=>`<div><h3><span>${d===today()?'Bu gün':cap(WDL[wdn(d)-1])}, ${dName(d)}</span><button class="quiet" style="flex:none;white-space:nowrap" data-a="planDay" data-d="${d}">Əlavə et</button></h3>${(M[d]||[]).map(e=>`<button class="ar1 ${e.c}" data-a="${e.k==='l'?'lesson':'occ'}" data-id="${h(e.id)}" data-d="${d}"><span class="num">${e.time||''}</span><span>${h(e.t)}</span><small>${e.s}</small></button>`).join('')||'<p class="mute small">Boş gündür</p>'}</div>`).join('')}</div>`;
+function drawCal(){const T=today();$('#cSeg').innerHTML=[['day','Gün'],['week','Həftə'],['month','Ay'],['year','İl']].map(([k,t])=>`<button data-a="cView" data-v="${k}" aria-pressed="${cv===k}">${t}</button>`).join('');
+  const ws=addD(cd,1-wdn(cd)),m=cd.slice(0,7),y=cd.slice(0,4);let from,to,ti,o='',M;
+  if(cv==='day'){from=to=cd;ti=`${dName(cd)} ${y}, ${WDL[wdn(cd)-1]}`}
+  if(cv==='week'){from=ws;to=addD(ws,6);ti=from.slice(0,7)===to.slice(0,7)?`${+from.slice(8)}-${+to.slice(8)} ${MON[+to.slice(5,7)-1]} ${to.slice(0,4)}`:`${dName(from)}-${dName(to)} ${to.slice(0,4)}`}
+  if(cv==='month'){from=m+'-01';to=addD(shiftM(m,1)+'-01',-1);ti=mName(m)}
+  if(cv==='year'){from=y+'-01-01';to=y+'-12-31';ti=y+'-ci il'.replace('ci',['cu','ci','ci','cü','cü','ci','cı','ci','ci','cu'][+y%10])}
+  const g0=addD(from,1-wdn(from)),g1=addD(to,7-wdn(to));M=events(cv==='month'?g0:from,cv==='month'?g1:to);
+  const all=Object.entries(M).filter(([d])=>d>=from&&d<=to).flatMap(x=>x[1]),n=fn=>all.filter(fn).length,ok=n(e=>e.c==='e-ok'||e.c==='e-tr'),no=n(e=>e.c==='e-no'),pl=n(e=>e.c==='e-pl'),lt=n(e=>e.late);
+  $('#cTitle').textContent=ti;$('#cSum').textContent=all.length?[ok?ok+' keçilib':'',pl?pl+' planda':'',no?no+' nəfər qoşulmayıb':'',lt?lt+' yazılmayıb':''].filter(Boolean).join(', '):'Bu vaxt üçün hələ heç nə yoxdur.';
+  if(cv==='day')o=grid([cd],M);
+  if(cv==='week'){const ds=Array.from({length:7},(_,i)=>addD(ws,i));o=small.matches?agenda(ds,M):grid(ds,M)}
+  if(cv==='month'){o=`<div class="mg">${WD.map(w=>`<span class="wn">${w}</span>`).join('')}`;const mx=small.matches?6:3;for(let d=g0;d<=g1;d=addD(d,1)){const E=M[d]||[],k=E.length>mx?mx-(small.matches?0:1):E.length;o+=`<button class="mc ${d<from||d>to?'out ':''}${d===T?'now':''}" data-a="calDay" data-d="${d}" aria-label="${dName(d)}, ${E.length} yazı"><b>${+d.slice(8)}</b><span class="ms">${E.slice(0,k).map(e=>`<i class="${e.c}">${e.time?e.time+' ':''}${h(e.pid?e.t.split(' ')[0]:e.t)}</i>`).join('')}${E.length>k?`<i class="mr">+${E.length-k}</i>`:''}</span></button>`}o+='</div>'}
+  if(cv==='year'){o='<div class="yg">';for(let i=1;i<=12;i++){const q=y+'-'+p2(i),a=q+'-01',z=addD(shiftM(q,1)+'-01',-1);let c=0,p=0,b='<i class="v"></i>'.repeat(wdn(a)-1);for(let d=a;d<=z;d=addD(d,1)){const E=M[d]||[],k=E.filter(e=>e.c==='e-ok'||e.c==='e-tr').length,f=E.filter(e=>e.k==='p').length;c+=k;p+=E.filter(e=>e.c==='e-pl').length;b+=`<i class="${k>=4?'c':k>=2?'b':k?'a':f?'p':''}${d===T?' t':''}">${+d.slice(8)}</i>`}
+      o+=`<button class="ym ${q===T.slice(0,7)?'now':''}" data-a="calMon" data-d="${a}"><span class="h"><b>${cap(MON[i-1])}</b><span class="small mute">${c?c+' keçilib':p?p+' planda':''}</span></span><span class="yd">${b}</span></button>`}o+='</div>'}
+  if(!list('plans').length&&!demo)o=`<div class="pan" style="margin-bottom:14px"><h3>Daimi dərslərinizi bir dəfə yazın</h3><p style="margin-top:6px;max-width:70ch">Məsələn, Aysel hər bazar ertəsi və cümə axşamı saat 19:00. Kalendar hər həftə özü dolacaq, siz yalnız keçildi və ya qoşulmadı deyəcəksiniz. Cədvəli “Bu gün” bölməsində səslə də deyə bilərsiniz.</p></div>`+o;
+  const K=(s,t)=>`<span><i style="${s}"></i>${t}</span>`,pl0='background:#fff;box-shadow:inset 0 0 0 1.5px var(--edge)';
+  $('#cLeg').innerHTML=K(pl0,'Planda var')+(cv==='year'?K('background:#ffeb85','Gündə 1 dərs')+K('','2 və ya 3 dərs')+K('background:var(--deep)','4 və daha çox'):K('','Dərs keçildi')+K('background:var(--ink)','Təlim keçildi')+K('background:#fff;box-shadow:inset 0 0 0 2.5px var(--red)','Qoşulmadı')+K('background:#ffc9bb','Vaxtı keçib, yazılmayıb'));
+  $('#cal').innerHTML=o}
+const setCal=(v,d)=>{cv=v;cd=d||cd;try{localStorage.setItem('jurnal-kalendar',v)}catch{}drawCal()};
+const stepC=n=>{if(cv==='day')cd=addD(cd,n);if(cv==='week')cd=addD(cd,7*n);if(cv==='month')cd=shiftM(cd.slice(0,7),n)+'-01';if(cv==='year')cd=(+cd.slice(0,4)+n)+cd.slice(4,7)+'-01';drawCal()};
+function planForm(o,id){const who=o.pid?'p:'+o.pid:o.gid?'g:'+o.gid:o.title?'x:':o.who||'',ps=people().filter(p=>(p.active!==false&&p.plan!=='none')||p.id===o.pid),gs=groups().filter(g=>g.active!==false||g.id===o.gid),w=who||(ps[0]?'p:'+ps[0].id:gs[0]?'g:'+gs[0].id:'x:');
+  form('plan',id,id?'Cədvəli düzəlt':'Kalendara yaz',`<div class="fg"><label class="w">Kim və ya nə<select name="who" data-c="pwho">${ps.length?`<optgroup label="Şagirdlər">${opt(ps.map(p=>['p:'+p.id,p.name]),w)}</optgroup>`:''}${gs.length?`<optgroup label="Təlimlər">${opt(gs.map(g=>['g:'+g.id,g.title]),w)}</optgroup>`:''}<optgroup label="Digər">${opt([['x:','Başqa iş, görüş']],w)}</optgroup></select></label><label class="w" id="ptitle" ${w==='x:'?'':'hidden'}>Adı<input name="title" value="${h(o.title||'')}" placeholder="Valideyn görüşü"></label>${inp('date',id&&o.days?.length?'Başladığı tarix':'Tarix',o.date||today(),'type="date" required')}${inp('time','Saat',o.time||'19:00','type="time" required')}${inp('dur','Neçə dəqiqə',o.dur||60,'type="number" min="5" step="5" required')}${inp('until','Son tarix (istəyə görə)',o.until,'type="date"')}<div class="w"><p class="small mute" style="margin-bottom:6px">Hər həftə təkrarlanırsa, günləri seçin. Bir dəfəlikdirsə, boş saxlayın.</p><div class="wdp">${WD.map((t,i)=>`<label title="${WDL[i]}"><input type="checkbox" name="wd" value="${i+1}" aria-label="${WDL[i]}" ${(o.days||[]).includes(i+1)?'checked':''}><span>${t}</span></label>`).join('')}</div></div></div>`,id?`<button type="button" class="del" data-a="del" data-col="plans" data-id="${h(id)}">Kalendardan sil</button>`:'')}
+document.addEventListener('change',e=>{if(e.target.dataset.c==='pwho')$('#ptitle').hidden=e.target.value!=='x:'});
+const skipOps=(id,d)=>{const x=structuredClone(S().plans[id]);if(!x.days?.length)return[cut('plans',id)];x.skip=[...new Set([...(x.skip||[]),d])];return[put('plans',id,x)]};
+function occDlg(id,d){const x=S().plans[id];if(!x)return;openP=null;const past=d<=today(),D=`data-id="${h(id)}" data-d="${d}"`;dlg(`<div class="row sp"><h2>${h(x.pid?pn(x.pid):x.gid?S().groups[x.gid]?.title:x.title)}</h2><button data-a="close">Bağla</button></div><p class="mute">${cap(WDL[wdn(d)-1])}, ${dName(d)}, ${x.time} ilə ${hm(mins(tOk(x.time)||'00:00')+(x.dur||60))} arası${x.days?.length?'. Hər həftə təkrarlanır.':''}</p>
+  ${past&&x.pid?`<div class="row"><button class="main" data-a="occOk" ${D}>Keçdi</button><button class="red" data-a="occNo" ${D}>Qoşulmadı</button></div>`:past&&x.gid?`<div class="row"><button class="main" data-a="occGr" ${D}>Keçildi, iştirakı yaz</button></div>`:x.pid||x.gid?'<p class="small mute">Dərsin günü çatanda keçildi və ya qoşulmadı düymələri burada görünəcək.</p>':''}
+  <div class="row"><button data-a="occMove" ${D}>Başqa vaxta keçir</button><button data-a="occSkip" ${D}>${x.days?.length?'Yalnız bu dəfəni ləğv et':'Ləğv et'}</button><button class="quiet" data-a="planEdit" ${D}>Cədvəli düzəlt</button></div>`)}
+const occL=async(t,st)=>{const x=S().plans[t.dataset.id];if(await apply([put('lessons',uid(),mkL(t.dataset.d,null,{[x.pid]:st},{time:x.time,dur:x.dur||60}))],pn(x.pid)+(st==='ok'?' ilə dərs yazıldı.':' qoşulmadı, yazıldı.')))close()};
+const CAL={cView:t=>setCal(t.dataset.v),cPrev:()=>stepC(-1),cNext:()=>stepC(1),cNow:()=>{cd=today();drawCal()},calDay:t=>{setCal('day',t.dataset.d);scrollTo({top:0})},calMon:t=>setCal('month',t.dataset.d),
+  lateGo:()=>{cd=ym===today().slice(0,7)?today():ym+'-01';cv='month';go('kalendar')},
+  planNew:()=>planForm({date:cv==='day'||cd>today()?cd:today()}),planDay:t=>planForm({date:t.dataset.d}),planFor:t=>planForm({who:t.dataset.w}),planEdit:t=>planForm(S().plans[t.dataset.id],t.dataset.id),
+  slot:(t,e)=>{const q=Math.max(0,Math.min(47,Math.floor((e.clientY-t.getBoundingClientRect().top)/26)));planForm({date:t.dataset.d,time:hm(Math.min(1410,+t.dataset.h*60+q*30))})},
+  occ:t=>occDlg(t.dataset.id,t.dataset.d),occOk:t=>occL(t,'ok'),occNo:t=>occL(t,'no'),occGr:t=>{const x=S().plans[t.dataset.id];lessonForm({date:t.dataset.d,gid:x.gid,att:{},topic:'',time:x.time,dur:x.dur||60,created:new Date().toISOString()})},
+  occSkip:async t=>{if(await apply(skipOps(t.dataset.id,t.dataset.d),'Bu dərs kalendardan çıxarıldı.'))close()},
+  occMove:t=>{const x=S().plans[t.dataset.id];form('move',t.dataset.id,'Başqa vaxta keçir',`<input type="hidden" name="old" value="${t.dataset.d}"><div class="fg">${inp('date','Yeni tarix',t.dataset.d,'type="date" required')}${inp('time','Yeni saat',x.time,'type="time" required')}</div>`)}};
+
+/* danışılan qeydi oxumaq */
+function prompt(txt){const t=today(),wd=['bazar','bazar ertəsi','çərşənbə axşamı','çərşənbə','cümə axşamı','cümə','şənbə'][new Date().getDay()];
+ return`Sən Azərbaycanda işləyən bir müəllimin dərs jurnalını doldurursan. Müəllim günün sonunda danışır, sən dediyini JSON-a çevirirsən. Mətn səslə yazılıb, türkcə səs tanıma işlədilə bilər, ona görə adlar və sözlər bir az səhv ola bilər (məsələn "Aysel ile geçtim" = Aysellə dərs keçdi, "katılmadı" = qoşulmadı). Adları siyahıdakı ən yaxın səslənən adla uyğunlaşdır, amma əmin deyilsənsə uydurma, "unclear"-a yaz.
+
+Bu gün: ${t} (${wd}). "Dünən" və həftə günləri ən yaxın keçmiş tarixdir. Tarix deyilməyibsə ${$('#day').value||t}.
+
+Şagirdlər (id, ad, fənn, ödəniş): ${JSON.stringify(people().filter(p=>p.active!==false).map(p=>[p.id,p.name,p.subject,p.plan]))}
+Kalendardakı daimi dərslər (kim, günlər 1=bazar ertəsi ... 7=bazar, saat): ${JSON.stringify(list('plans').filter(x=>x.days?.length).map(x=>[x.pid||x.gid||x.title,x.days,x.time]))}
+Təlimlər və qruplar (id, ad, iştirakçı id-ləri): ${JSON.stringify(groups().filter(g=>g.active!==false).map(g=>[g.id,g.title,Object.keys(g.members||{})]))}
+
+Yalnız bu formada JSON qaytar:
+{"lessons":[{"person":"id və ya null","name":"deyilən ad","group":"id və ya null","date":"YYYY-MM-DD","joined":true,"absent":["qrupda qoşulmayanların id-ləri"],"count":1,"topic":"","time":"HH:MM və ya null","charge":null}],
+"plans":[{"person":"id və ya null","name":"deyilən ad","group":"id və ya null","title":"şagird və təlim deyilsə işin adı","date":"YYYY-MM-DD ilk gün","days":[1,4],"time":"HH:MM","dur":60}],
+"payments":[{"person":"id və ya null","name":"deyilən ad","amount":0,"date":"YYYY-MM-DD","note":"nağd, kart və ya boş"}],
+"people":[{"name":"","subject":"","plan":"lesson | month | none","rate":null,"pack":null,"packPre":true,"phone":"","contact":""}],
+"members":[{"group":"id","person":"id və ya null","name":"","plan":"month | once | lesson","price":null}],
+"unclear":["müəllimə veriləcək qısa sual, azərbaycanca"]}
+
+Qaydalar: fərdi dərsdə "person" doldur, "group" null olsun. Qrup və ya təlim keçilibsə "group" doldur, "person" null olsun. Qoşulmayan fərdi şagird də "lessons"-dadır, "joined": false. "charge" yalnız müəllim bu dərs üçün ayrıca məbləğ deyibsə və ya qoşulmayandan da haqq tutulacağını deyibsə rəqəmdir, yoxsa null. Siyahıda olmayan yeni şagirdi "people"-a yaz və dərsində "person": null, "name": eyni ad. Valideyn ödəyibsə ödəniş şagirdin adınadır. "plans" yalnız gələcək və ya daimi dərs vaxtı deyiləndə ("hər çərşənbə axşamı saat 7-də", "sabah 5-də"), hər həftə təkrarlanırsa "days" doldur, bir dəfəlikdirsə "days": []. Dərslər adətən günorta və axşam olur, "saat 7" 19:00 deməkdir. Saat deyilməyibsə plan yazma, "unclear"-a soruş. "members" yalnız müəllim kiminsə təlimə yazıldığını deyəndə. "rate" bir dərsin qiymətidir. "8 dərsə 320 manat" və ya "ayda 320, 8 dərsdən bir ödəyir" deyilsə, plan lesson, rate 40, pack 8 yaz. Müəllim əvvəlcə ödəniş alır, sonra dərs keçir: packPre həmişə true, yalnız dərslər bitəndən sonra ödənildiyi açıq deyilsə false. Deyilməyən heç nə əlavə etmə.
+
+Müəllimin dediyi:
+"""${txt.slice(0,6000)}"""`}
+const samePL=(i)=>list('lessons').find(l=>l.date===i.date&&(i.gid?l.gid===i.gid:!l.gid&&l.att?.[ref(i.pid)]));
+const ref=t=>{const n=R.people.find(x=>x.tmp===t);return n?n.map||t:t};
+function dupes(){for(const i of R.items)if(i.k==='lesson'){i.fix=null;i.dup=false;const l=samePL(i);if(!l)continue;const same=i.gid?JSON.stringify(Object.keys(l.att||{}).filter(x=>l.att[x]!=='ok').sort())===JSON.stringify([...i.absent].sort()):(l.att[ref(i.pid)]==='ok')===i.joined;if(same){i.dup=true;if(i.fresh)i.on=false}else i.fix=l.id;i.fresh=false}}
+function normal(j){const A=x=>Array.isArray(x)?x:[],P=S().people,G=S().groups,d0=$('#day').value||today(),dt=x=>isDate(x)?x:d0;R={people:[],items:[],unclear:A(j.unclear).map(String).slice(0,6)};
+  const who=(id,name,none)=>{if(id&&P[id])return id;if(!String(name||'').trim())return null;const ex=people().find(p=>low(p.name)===low(name));if(ex)return ex.id;let n=R.people.find(x=>low(x.name)===low(name));if(!n){n={tmp:uid(),name:String(name).trim(),plan:none?'none':'lesson',rate:null,map:'',subject:''};R.people.push(n)}return n.tmp};
+  for(const p of A(j.people)){const t=who(null,p.name),n=R.people.find(x=>x.tmp===t);if(n)Object.assign(n,{plan:['lesson','month','none'].includes(p.plan)?p.plan:'lesson',rate:num(p.rate),pack:num(p.pack),packPre:p.packPre!==false,subject:String(p.subject||''),phone:String(p.phone||''),contact:String(p.contact||''),said:true})}
+  for(const l of A(j.lessons)){if(l.group&&G[l.group]){R.items.push({k:'lesson',on:true,fresh:true,gid:l.group,date:dt(l.date),absent:A(l.absent).filter(x=>G[l.group].members?.[x]),topic:String(l.topic||''),time:tOk(l.time)});continue}const pid=who(l.person,l.name);if(!pid){R.unclear.push('Bir dərsin kiminlə olduğunu anlamadım.');continue}const n=Math.min(5,Math.max(1,Math.round(Number(l.count)||1)));for(let i=0;i<n;i++)R.items.push({k:'lesson',on:true,fresh:true,pid,date:dt(l.date),joined:l.joined!==false,topic:String(l.topic||''),time:tOk(l.time),charge:num(l.charge)})}
+  for(const m of A(j.members)){const pid=who(m.person,m.name,true);if(pid&&G[m.group]&&!G[m.group].members?.[pid]){const pl=gPlans(G[m.group]),x=pl.find(y=>y[0]===m.plan)||pl.find(y=>num(y[2]))||pl[0];R.items.push({k:'member',on:true,pid,gid:m.group,plan:x[0],price:num(m.price)??num(x[2])??0})}}
+  for(const p of A(j.payments)){const pid=who(p.person,p.name,true),a=num(p.amount);if(pid&&a>0)R.items.push({k:'pay',on:true,pid,amount:a,date:dt(p.date),note:String(p.note||'')});else R.unclear.push('Bir ödənişin adı və ya məbləği aydın deyil.')}
+  for(const x of A(j.plans)){const gid=x.group&&G[x.group]?x.group:null,pid=gid?null:who(x.person,x.name),time=tOk(x.time);if(!time||(!gid&&!pid&&!x.title)){R.unclear.push('Kalendara yazılacaq bir işin adı və ya saatı aydın deyil.');continue}R.items.push({k:'plan',on:true,pid,gid,title:gid||pid?'':String(x.title),date:dt(x.date),days:A(x.days).map(Number).filter(n=>n>=1&&n<=7).sort(),time,dur:num(x.dur)||60})}
+  dupes()}
+function drawRev(){const b=$('#review');if(!R){b.hidden=true;b.innerHTML='';return}b.hidden=false;const nm=t=>{const n=R.people.find(x=>x.tmp===t);return n&&!n.map?n.name:pn(ref(t))},all=people();
+  const line=i=>i.k==='plan'?`Kalendara: ${i.gid?S().groups[i.gid].title:i.pid?nm(i.pid):i.title}, ${i.days.length?'hər həftə '+i.days.map(n=>WD[n-1]).join(', ')+', ':''}saat ${i.time}`:i.k==='pay'?`${nm(i.pid)} ${azn(i.amount)} ödədi${i.note?', '+i.note:''}`:i.k==='member'?`${nm(i.pid)} yazılır: ${S().groups[i.gid].title}, ${azn(i.price)}`:(i.gid?S().groups[i.gid].title+(i.absent.length?'. Qoşulmadı: '+i.absent.map(pn).join(', '):'. Hamı qoşuldu'):nm(i.pid)+(i.joined?' ilə dərs keçildi':' qoşulmadı')+(i.charge!=null?', haqq '+azn(i.charge):''))+(i.topic?', '+i.topic:'');
+  b.innerHTML=`<h2 style="margin-bottom:14px">${R.items.length||R.people.length?'Belə yazılacaq':'Yazılası bir şey tapılmadı'}</h2><div class="rev">${R.people.map((p,k)=>`<div class="it" style="background:var(--band)"><span style="flex:1 1 200px"><b>${h(p.name)}</b> siyahıda yoxdur</span><select data-rm="${k}" aria-label="${h(p.name)} kimdir">${opt([['','Yeni şagird kimi yarat'],...all.map(q=>[q.id,'Bu, '+q.name+' adlı şagirddir'])],p.map)}</select>${p.map||p.plan==='none'?'':`<input type="number" inputmode="decimal" min="0" step="any" data-rr="${k}" placeholder="${'Qiymət'}" aria-label="${h(p.name)} üçün qiymət" value="${h(p.rate??'')}">`}</div>`).join('')}
+  ${R.items.map((i,k)=>`<div class="it"><label><input type="checkbox" data-ri="${k}" ${i.on?'checked':''}><span>${h(line(i))}${i.date?` <span class="mute small">${dName(i.date)}</span>`:''}${i.dup?'<br><span class="red small">Həmin gün üçün belə yazı artıq var</span>':i.fix?'<br><span class="small">Həmin günün əvvəlki yazısı düzəldiləcək</span>':''}</span></label></div>`).join('')}</div>
+  ${R.unclear.length?`<div style="margin-top:14px"><h3>Dəqiqləşdirin</h3>${R.unclear.map(u=>`<p>${h(u)}</p>`).join('')}</div>`:''}<div class="row" style="margin-top:16px">${R.items.length||R.people.length?'<button class="dark" data-a="saveRev">Jurnala yaz</button>':''}<button data-a="dropRev">Ləğv et</button></div>`}
+async function saveRev(btn){const ops=[],need=new Set(R.items.filter(i=>i.on).map(i=>i.pid).filter(Boolean)),np={};for(const p of R.people)if(!p.map&&(p.said||need.has(p.tmp))){const o=mkP(p);np[p.tmp]=o;ops.push(put('people',p.tmp,o))}
+  const gm={};for(const i of R.items)if(i.on){const pid=i.pid&&ref(i.pid);
+    if(i.k==='pay')ops.push(put('payments',uid(),mkPay(pid,i.amount,i.date,i.note)));
+    if(i.k==='plan')ops.push(put('plans',uid(),{pid:pid||null,gid:i.gid,title:i.title,date:i.date,time:i.time,dur:i.dur,days:i.days,until:null,skip:[],created:new Date().toISOString()}));
+    if(i.k==='member'){const o=memberOps(i.gid,pid,i.plan,i.price,today());gm[i.gid]={...(gm[i.gid]||S().groups[i.gid].members),[pid]:{plan:i.plan,price:i.price,from:today()}};o[0].data.members=gm[i.gid];const at=ops.findIndex(x=>x.col==='groups'&&x.id===i.gid);if(at>=0)ops.splice(at,1);ops.push(...o)}
+    if(i.k==='lesson'){const old=i.fix&&S().lessons[i.fix];if(i.gid){const att=Object.fromEntries(Object.keys(S().groups[i.gid].members||{}).map(x=>[x,i.absent.includes(x)?'no':'ok']));ops.push(put('lessons',i.fix||uid(),mkL(i.date,i.gid,att,{topic:i.topic||old?.topic||'',...(i.time?{time:i.time,dur:old?.dur||60}:old?.time?{time:old.time,dur:old.dur}:{})})))}
+      else{const st=i.joined?'ok':'no',l=mkL(i.date,null,{[pid]:st},{topic:i.topic||old?.topic||'',...(i.time?{time:i.time,dur:old?.dur||60}:old?.time?{time:old.time,dur:old.dur}:{})}),n=np[pid];l.charge[pid]=i.charge??(n?(n.plan==='month'?0:st==='ok'||rule()?n.rate:0):amt(pid,null,st,i.date));ops.push(put('lessons',i.fix||uid(),l))}}}
+  if(!ops.length)return toast('Heç nə seçilməyib.');btn.disabled=true;if(await apply(ops,'Jurnala yazıldı.')){R=null;$('#txt').value='';keep();drawRev()}else btn.disabled=false}
+const keep=()=>{try{localStorage.setItem('jurnal-qaralama',$('#txt').value)}catch{}};try{$('#txt').value=localStorage.getItem('jurnal-qaralama')||''}catch{}$('#txt').addEventListener('input',keep);
+/* Claude olmayan yerdə sadə oxuma: adları və "keçdim, qoşulmadı, ödədi" sözlərini tapır */
+function localParse(t){const N=x=>low(x).replace(/[əıöüşçğ]/g,c=>({ə:'e',ı:'i',ö:'o',ü:'u',ş:'s',ç:'c',ğ:'g'}[c])).replace(/i\u0307/g,'i'),o={lessons:[],payments:[],unclear:[]},G={},d0=$('#day').value||today();let date=d0,ids=[],sum=null,pay=null;
+  const C=[...people().filter(p=>p.active!==false).map(p=>({p:p.id,n:N(p.name).split(/\s+/)[0]})),...groups().filter(g=>g.active!==false&&g.kind!=='ders'&&Object.keys(g.members||{}).length).map(g=>({g:g.id,n:N(g.title).split(/[\s,]+/)[0]}))].filter(c=>c.n.length>1);
+  const grp=(gid,pid,ok)=>{const k=gid+date,e=G[k]??={group:gid,date,absent:[],joined:true};if(!e.in){e.in=1;o.lessons.push(e)}if(!ok&&pid)e.absent.push(pid)};
+  const les=ok=>{if(!ids.length)o.unclear.push('Bir dərsin kiminlə olduğunu anlamadım. Ad siyahıda var?');for(const c of ids){if(c.g){grp(c.g,null,ok);continue}const g=S().people[c.p].plan==='none'&&groups().find(g=>g.kind==='ders'&&g.members?.[c.p]);g?grp(g.id,c.p,ok):o.lessons.push({person:c.p,date,joined:ok})}ids=[];sum=null};
+  const paid=(a,c)=>{if(c.length!==1||!c[0].p)o.unclear.push('Ödəniş kimə aiddir? '+azn(a));else o.payments.push({person:c[0].p,amount:a,date})};
+  for(const w of N(t).match(/\d+(?:[.,]\d+)?|[\p{L}]+/gu)||[]){
+    if(/^\d/.test(w)){const v=num(w);if(pay){paid(v,pay);pay=null}else sum=v;continue}
+    if(/^dunen/.test(w)){date=addD(today(),-1);continue}if(/^bugun/.test(w)){date=today();continue}
+    const hit=C.filter(c=>w.startsWith(c.n)&&w.length-c.n.length<=6).sort((a,b)=>b.n.length-a.n.length)[0];if(hit){if(!ids.includes(hit))ids.push(hit);continue}
+    if(/^(kecme|gecme|odeme)/.test(w)){ids=[];sum=null;continue}
+    if(/^(qosulma|gelme|katilma|olmadi|istiraketme)/.test(w)){les(false);continue}
+    if(/^(kecdi|kecdik|kecmis|kecir|gecti|qosuldu|geldi|katildi|oldu)/.test(w)){les(true);continue}
+    if(/^(odedi|odeyib|odenis|odemis|verdi|gonderdi|kocurdu)/.test(w)){if(sum!=null){paid(sum,ids);sum=null}else if(ids.length)pay=ids;ids=[]}}
+  if(pay)o.unclear.push('Ödənişin məbləğini yazın: '+pay.map(c=>pn(c.p)).join(', '));if(ids.length)o.unclear.push('Bunlar haqqında nə yazılsın: '+ids.map(c=>c.p?pn(c.p):S().groups[c.g].title).join(', ')+'?');return o}
+async function readNote(btn){const t=$('#txt').value.trim();if(!t)return toast('Əvvəlcə danışın və ya yazın.');if(!demo&&!ready)return toast('Məlumat hələ yüklənməyib. Bir az gözləyin.');
+  if(dict?.active())await dict.stop().catch(()=>{});btn.disabled=true;btn.textContent='Oxuyur';$('#sayHint').textContent='Bu, yarım dəqiqəyə qədər çəkə bilər.';
+  try{normal(sample?await sample.json(prompt($('#txt').value.trim()),{cache:false})||{}:localParse($('#txt').value));drawRev();$('#review').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  catch(e){const c=e?.code;toast(c==='not_granted'?'İcazə verilmədi. Ada toxunaraq əl ilə yaza bilərsiniz.':c==='rate_limited'?'Hazırda limit dolub. Bir azdan yenidən cəhd edin.':c==='session_expired'?'Claude hesabınıza yenidən daxil olun.':'Oxumaq alınmadı. Mətn yerindədir, yenidən cəhd edin.')}
+  btn.disabled=false;btn.textContent='Jurnala hazırla';$('#sayHint').textContent='Yazmazdan əvvəl sizə göstərəcək.'}
+let lang='tr';
+function mic(){if(!dict)return;if(dict.active())return void dict.stop().catch(()=>{});dict.start(lang?{language:lang}:{}).catch(e=>{const c=e?.code;if(c==='unavailable'){if(lang){lang='';toast('Bir də toxunun.')}else{$('#mic').hidden=true;toast('Mikrofon burada işləmir. Klaviaturanın mikrofonu ilə diktə edin.')}}else if(c==='not_granted'){$('#mic').hidden=true;toast('Mikrofona icazə verilmədi. Klaviaturanın mikrofonu ilə diktə edin.')}else if(c!=='stopped'&&c!=='dismissed')toast('Mikrofon açılmadı. Yenidən toxunun.')})}
+
+/* nümunə */
+function makeDemo(){const D=blank(),m=today().slice(0,7),last=+today().slice(8),P=[['Aysel Məmmədova','Fizika','lesson',40,[0,3]],['Murad Əliyev','SAT riyaziyyat','lesson',50,[1,4]],['Nihad Quliyev','Olimpiada','lesson',35,[2,6]],['Zəhra Həsənli','IGCSE riyaziyyat','lesson',45,[1,5]],['Kənan Rzayev','AP Calculus','month',280,[3,6]]];
+  P.forEach(([n,s,pl,r,w],i)=>{const id='d'+i,hh=[17,18,16,19,15][i];D.plans['s'+i]={pid:id,gid:null,title:'',date:shiftM(m,-1)+'-01',days:w.map(x=>x||7),time:hh+':00',dur:60,until:null,skip:[]};D.people[id]={name:n,subject:s,plan:pl,rate:r,active:true,from:shiftM(m,-2)+'-01',contact:'',phone:''};for(const mm of[shiftM(m,-1),m]){const e=mm===m?last:30;let k=0;for(let d=1;d<=Math.min(e,new Date(+mm.slice(0,4),+mm.slice(5),0).getDate());d++){const dt=mm+'-'+p2(d);if(w.includes(new Date(+mm.slice(0,4),+mm.slice(5)-1,d).getDay())){k++;const st=(d*7+i*5)%11===0?'no':'ok';D.lessons['l'+i+dt]={date:dt,gid:null,att:{[id]:st},charge:{[id]:pl==='month'||st==='no'?0:r},topic:'',created:dt}}}
+    if(pl==='month')D.charges['mi-'+id+'-'+mm]={pid:id,gid:null,amount:r,date:mm+'-01',label:'Aylıq dərs haqqı'};if(mm!==m&&pl==='month')D.payments['p'+i]={pid:id,amount:r,date:mm+'-02',note:'kart'}}
+    if(pl==='lesson'){Object.assign(D.people[id],{pack:8,packPre:true});const L=Object.values(D.lessons).filter(l=>l.att[id]==='ok').length,q=Math.floor(L/8)+1-(i===2?1:0);for(let j=0;j<q;j++)D.payments['q'+i+j]={pid:id,amount:r*8,date:(j<q-1||q<2?shiftM(m,-1)+'-0'+(j+1):m+'-01'),note:i%2?'kart':'nağd'}}});
+  const mem={};['Sevda müəllimə','Günel müəllimə','Elvin müəllim'].forEach((n,i)=>{const id='e'+i;D.people[id]={name:n,subject:'',plan:'none',rate:null,active:true};mem[id]={plan:i?'month':'once',price:i?80:200,from:m+'-01'};D.charges[(i?'m-g1-'+id+'-'+m:'o-g1-'+id)]={pid:id,gid:'g1',amount:i?80:200,date:m+'-01',label:'İxtisas ingiliscəsi'};if(i<2)D.payments['t'+i]={pid:id,amount:i?80:200,date:m+'-01',note:'kart'}});
+  D.groups.g1={title:'İxtisas ingiliscəsi',priceMonth:80,priceOnce:200,months:3,sessions:24,members:mem,active:true};for(let d=1;d<=last;d++)if([2,4].includes(new Date(+m.slice(0,4),+m.slice(5)-1,d).getDay()))D.lessons['g'+d]={date:m+'-'+p2(d),gid:'g1',att:{e0:'ok',e1:d%3?'ok':'no',e2:'ok'},charge:{e0:0,e1:0,e2:0},topic:'',created:m};D.plans.sg={pid:null,gid:'g1',title:'',date:m+'-01',days:[2,4],time:'21:00',dur:60,until:null,skip:[]};D.plans.sx={pid:null,gid:null,title:'Valideyn görüşü',date:addD(today(),1),days:[],time:'12:00',dur:45,until:null,skip:[]};return D}
+
+/* düymələr */
+let dl=null;
+const ACT={tab:(t)=>go(t.dataset.v),prev:()=>{ym=shiftM(ym,-1);draw()},next:()=>{ym=shiftM(ym,1);draw()},close,more:()=>{logN+=30;drawLog()},mic,read:readNote,saveRev,dropRev:()=>{R=null;drawRev()},
+  undo:async()=>{const o=undoOps;undoOps=null;$('#toast').hidden=true;if(o&&await apply(o))toast('Geri qaytarıldı.')},
+  demoOn:()=>{demo=makeDemo();R=null;drawRev();draw();scrollTo(0,0)},demoOff:()=>{demo=null;R=null;drawRev();draw()},
+  due:()=>{const d=dueMonthly(ym);apply(d.map(x=>put('charges',x.id,{pid:x.pid,gid:x.gid,amount:x.amount,label:x.label,date:ym+'-01',created:new Date().toISOString()})),'Aylıq haqlar yazıldı.')},
+  chip:t=>markDlg(t.dataset.id,$('#day').value||today()),mark:async t=>{const{id,d,s:st,l}=t.dataset,o=S().lessons[l]||{};if(await apply([put('lessons',l||uid(),mkL(d,null,{[id]:st},{topic:o.topic||'',...(o.time?{time:o.time,dur:o.dur}:{})}))],pn(id)+(st==='ok'?' ilə dərs yazıldı.':' qoşulmadı, yazıldı.')))close()},editLesson:t=>lessonForm({...S().lessons[t.dataset.id],id:t.dataset.id}),
+  gchip:t=>{const id=t.dataset.id,d=(tab==='bugun'&&$('#day').value)||today(),l=!t.dataset.new&&list('lessons').find(x=>x.date===d&&x.gid===id);lessonForm(l||{date:d,gid:id,att:{},topic:'',...timeOf(d,null,id),created:new Date().toISOString()})},
+  person:t=>showPerson(t.dataset.id),newPerson:()=>personForm(),editPerson:t=>personForm(t.dataset.id),newGroup:()=>groupForm(),group:t=>groupForm(t.dataset.id),member:t=>memberForm(t.dataset.id),
+  lesson:t=>{const l=S().lessons[t.dataset.id];if(!l)return;l.gid?lessonForm({...l,id:t.dataset.id}):markDlg(Object.keys(l.att)[0],l.date,t.dataset.id)},newLesson:t=>lessonForm({date:today(),gid:null,att:{[t.dataset.id]:'ok'},charge:{[t.dataset.id]:amt(t.dataset.id,null,'ok',today())},topic:'',...timeOf(today(),t.dataset.id,null),created:new Date().toISOString()}),
+  pay:t=>payForm(S().payments[t.dataset.id].pid,t.dataset.id),newPay:t=>payForm(t.dataset.id),charge:t=>chargeForm(S().charges[t.dataset.id].pid,t.dataset.id),newCharge:t=>chargeForm(t.dataset.id),
+  del:async t=>{if(await apply([cut(t.dataset.col,t.dataset.id)],'Silindi.')&&!openP)close()},
+  arch:async t=>{const p=structuredClone(S().people[t.dataset.id]);p.active=p.active===false;if(await apply([put('people',t.dataset.id,p)],p.active?'Siyahıya qaytarıldı.':'Arxivə atıldı. Hesabı itmir.'))close()},
+  garch:async t=>{const g=structuredClone(S().groups[t.dataset.id]);g.active=g.active===false;if(await apply([put('groups',t.dataset.id,g)],g.active?'Təlim yenidən açıldı.':'Təlim bağlandı.'))close()},
+  unmember:async t=>{const g=structuredClone(S().groups[t.dataset.id]);delete g.members[t.dataset.p];if(await apply([put('groups',t.dataset.id,g)],pn(t.dataset.p)+' təlimdən çıxarıldı. Yazılmış haqları qalır.'))groupForm(t.dataset.id)},
+  stmt:t=>copy(stmt(t.dataset.id)),copyRep:()=>copy(repText()),
+  csv:async()=>{const c=v=>{v=String(v);if(/^[=+@\t]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'},n=v=>String(Math.round(v*100)/100).replace('.',',');const L=[['Ad','Dərs','Qoşulmayıb','Bu ay ödəyib','Qalan dərs','Alınmalıdır'],...repRows().map(x=>[c(x.p.name),x.m.ok,x.m.no,n(x.m.pay),c(leftT(x)),x.e.owe?n(x.e.owe):''])];try{await dl.save({filename:'Ders hesabati '+ym+'.csv',data:'﻿'+L.map(r=>r.join(';')).join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Endirmək alınmadı. Hesabatı kopyala düyməsini işlədin.')}},
+  ...CAL,
+  settings:()=>form('settings','','Ayarlar',`<label class="ck"><input type="checkbox" name="absentCharge" ${rule()?'checked':''}><span><b>Qoşulmadığı dərs də qalan dərslərdən çıxılsın</b><br><span class="mute small">Yalnız bundan sonra yazılan dərslərə aiddir. Ayrı bir dərsi həmin yazının içində dəyişə bilərsiniz.</span></span></label>${window.jurnalSite?.tools||''}${demo?'':'<div><button type="button" data-a="demoClose">Nümunə jurnala bax</button></div>'}`),
+  demoClose:()=>{close();ACT.demoOn();go('bugun')}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&!t.disabled)ACT[t.dataset.a]?.(t,e)});
+function go(v,q){tab=v;for(const x of TABS){$('#v-'+x).hidden=x!==v;$('#t-'+x).setAttribute('aria-selected',x===v)}if(!q)location.hash=v;draw();if(!q)scrollTo(0,0)}
+const fromHash=()=>{const v=location.hash.slice(1);go( TABS.includes(v)?v:'bugun',true)};addEventListener('hashchange',()=>{if(location.hash.slice(1)!==tab)fromHash()});
+function draw(){syncDates();$('#demoNote').hidden=!demo;document.querySelectorAll('[data-mon]').forEach(x=>x.innerHTML=`<button data-a="prev" aria-label="Əvvəlki ay">‹</button><span>${mName(ym)}</span><button data-a="next" aria-label="Növbəti ay">›</button>`);
+  if(tab==='bugun'){drawSum();drawDue();drawChips();if(demo||ready||!window.claude)drawReg();else $('#reg').innerHTML='<p class="mute">Jurnal yüklənir.</p>';drawLog()}if(tab==='kalendar')drawCal();if(tab==='sagirdler')drawPeople();if(tab==='telimler')drawGroups();if(tab==='hesabat')drawRep();if(openP&&$('#dlg').open)showPerson(openP)}
+const say=t=>{$('#stateNote').hidden=!t;$('#stateText').textContent=t||''};
+let dayWas=today();setInterval(()=>{if(today()!==dayWas){if($('#day').value===dayWas)$('#day').value=today();if(ym===dayWas.slice(0,7))ym=today().slice(0,7);dayWas=today();draw()}},60000);
+
+async function start(){$('#day').value=today();syncDates();fromHash();const C=window.claude;if(!C?.use){say('Baza bu pəncərədə açılmır. Jurnalı claude.ai hesabınızla açın.');return}
+  C.use('sample').then(x=>{sample=x}).catch(()=>{});C.use('downloads').then(x=>{dl=x;if(tab==='hesabat')draw()}).catch(()=>{});
+  C.use('dictation').then(d=>{if(!d)return;dict=d;const b=$('#mic'),q=$('#heard');b.hidden=false;d.onPartial(({text})=>{q.hidden=!text;q.textContent=text});d.onFinal(({text})=>{const t=$('#txt');t.value=t.value?t.value+text:text.trimStart();keep()});d.onState(({state,reason})=>{const on=state!=='idle';b.dataset.on=on?1:0;b.textContent=state==='starting'?'Açılır':state==='finishing'?'Bitirir':on?'Bitirdim':'Danışmağa başla';if(!on){q.hidden=true;if(reason==='unavailable'&&lang)lang=''}})}).catch(()=>{});
+  const slow=setTimeout(()=>{if(!ready)say('Məlumat hələ gəlmir. İnterneti yoxlayın, jurnal özü yenidən cəhd edir.')},10000);
+  db=await C.use('db').catch(()=>null);if(!db){clearTimeout(slow);say('Baza bu pəncərədə açılmadı. Jurnalı claude.ai hesabınızla açın.');return}
+  for(const c of COLS)db.collection(c).onSnapshot(s=>{real[c]=Object.fromEntries(s.docs.map(d=>[d.id,structuredClone(d.data())]));if(!s.metadata?.fromCache)got.add(c);if(got.size===COLS.length&&!ready){ready=true;clearTimeout(slow);say('')}if(!demo)draw()},()=>{clearTimeout(slow);say('Baza ilə əlaqə kəsildi. Səhifəni yenidən açın.')})}
+start();
+}
+</script>
+</body>
+</html>
