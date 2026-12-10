@@ -81,6 +81,7 @@ input[type=checkbox]{width:22px;min-height:22px;height:22px;accent-color:var(--i
   </nav>
 </div></header>
 <div class="note" id="demoNote" hidden><div class="wrap"><span>Bu nümunədir. Adlar və rəqəmlər uydurmadır, burada etdikləriniz saxlanmır.</span><button class="main" data-a="demoOff">Öz jurnalıma qayıt</button></div></div>
+<div class="note" id="movedNote" hidden><div class="wrap"><span>Jurnal öz ünvanına köçüb. Bura köhnə nüsxədir, yeni yazı qəbul etmir.</span><a href="https://guvvatli.az/tg2247/" target="_blank" rel="noopener" style="color:var(--sun);font-weight:600">guvvatli.az/tg2247</a></div></div>
 <div class="note" id="stateNote" role="status" hidden><div class="wrap"><span id="stateText"></span></div></div>
 
 <main>
@@ -377,7 +378,9 @@ function dueMonthly(m){const out=[];for(const p of people())if(p.active!==false&
   for(const g of groups())if(g.active!==false)for(const[pid,x]of Object.entries(g.members||{})){if(x.plan!=='month'||!num(x.price)||(x.from||'').slice(0,7)>m)continue;const id='m-'+g.id+'-'+pid+'-'+m;if(S().charges[id])continue;const n=Object.keys(S().charges).filter(k=>k.startsWith('m-'+g.id+'-'+pid+'-')).length;if(g.months&&n>=g.months)continue;out.push({id,pid,gid:g.id,amount:num(x.price),label:g.title+', aylıq'})}return out}
 
 /* yazmaq */
-async function apply(ops,msg){if(!ops.length)return true;if(!demo&&(!db||!ready)){toast('Məlumat hələ yüklənməyib. Bir az gözləyib yenidən toxunun.');return false}
+/* claude.ai-dakı nüsxə köçürülüb: baxmaq olar, yazmaq yox */
+const MOVED=!window.jurnalSite&&!window.__st;
+async function apply(ops,msg){if(!ops.length)return true;if(MOVED&&!demo){toast('Jurnal guvvatli.az/tg2247 ünvanına köçüb. Orada yazın.');return false}if(!demo&&(!db||!ready)){toast('Məlumat hələ yüklənməyib. Bir az gözləyib yenidən toxunun.');return false}
   for(const o of[...ops])if(o.col==='payments'&&o.data&&S().people[o.data.pid]?.unk&&!ops.some(x=>x.col==='people'&&x.id===o.data.pid))ops.push(put('people',o.data.pid,{...structuredClone(S().people[o.data.pid]),unk:false}));
   const inv=ops.map(o=>({col:o.col,id:o.id,data:S()[o.col][o.id]?structuredClone(S()[o.col][o.id]):null})).reverse();
   if(demo){for(const o of ops)o.data?demo[o.col][o.id]=o.data:delete demo[o.col][o.id];draw()}
@@ -661,7 +664,7 @@ function draw(){syncDates();$('#demoNote').hidden=!demo;document.querySelectorAl
 const say=t=>{$('#stateNote').hidden=!t;$('#stateText').textContent=t||''};
 let dayWas=today();setInterval(()=>{if(today()!==dayWas){if($('#day').value===dayWas)$('#day').value=today();if(ym===dayWas.slice(0,7))ym=today().slice(0,7);dayWas=today();draw()}},60000);
 
-async function start(){$('#day').value=today();syncDates();fromHash();const C=window.claude;if(!C?.use){say('Baza bu pəncərədə açılmır. Jurnalı claude.ai hesabınızla açın.');return}
+async function start(){$('#movedNote').hidden=!MOVED;$('#day').value=today();syncDates();fromHash();const C=window.claude;if(!C?.use){say('Baza bu pəncərədə açılmır. Jurnalı claude.ai hesabınızla açın.');return}
   C.use('sample').then(x=>{sample=x}).catch(()=>{});C.use('downloads').then(x=>{dl=x;if(tab==='hesabat')draw()}).catch(()=>{});
   C.use('dictation').then(d=>{if(!d)return;dict=d;const b=$('#mic'),q=$('#heard');b.hidden=false;d.onPartial(({text})=>{q.hidden=!text;q.textContent=text});d.onFinal(({text})=>{const t=$('#txt');t.value=t.value?t.value+text:text.trimStart();keep()});d.onState(({state,reason})=>{const on=state!=='idle';b.dataset.on=on?1:0;b.textContent=state==='starting'?'Açılır':state==='finishing'?'Bitirir':on?'Bitirdim':'Danışmağa başla';if(!on){q.hidden=true;if(reason==='unavailable'&&lang)lang=''}})}).catch(()=>{});
   const slow=setTimeout(()=>{if(!ready)say('Məlumat hələ gəlmir. İnterneti yoxlayın, jurnal özü yenidən cəhd edir.')},10000);
