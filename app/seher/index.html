@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Guvvatli Şəhəri | Guvvatli Center</title>
+<meta name="theme-color" content="#0B5A3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="../katex/katex.min.css">
+<script defer src="../katex/katex.min.js"></script>
+<script defer src="../katex/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..900&family=Onest:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0B5A3A;--lime:#C6F26B;--ink:#10161A;--card:#FFFFFF;--muted:#5B6661;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#BFE3F5;font-family:"DM Sans",Onest,system-ui,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none;touch-action:none}
+[hidden]{display:none!important}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.ui{position:fixed;z-index:5}
+#loading{position:fixed;inset:0;z-index:40;background:var(--g);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:800;font-size:20px}
+#loading i{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.25);border-top-color:var(--lime);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#fade{position:fixed;inset:0;background:#0B1512;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
+#fade.on{opacity:1}
+/* üst panel */
+.top{top:calc(10px + var(--st));left:calc(10px + var(--sl));right:calc(10px + var(--sr));display:flex;align-items:center;gap:8px;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{height:44px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:800;font-size:14px}
+.sq{width:44px;padding:0;justify-content:center}
+.sq svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#hudPlace{flex:1;min-width:0;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#hudKeys{color:#B5531B}#hudKeys b{color:var(--ink)}
+.lsel{position:relative}
+.lbtn{gap:6px}.flag{width:22px;height:15px;border-radius:3px;display:block}
+.lmenu{position:absolute;right:0;top:50px;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:6px;min-width:170px;z-index:20}
+.lmenu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:10px;font-weight:700;font-size:14px}
+.lmenu button:hover{background:#F2F4F0}
+/* mini xəritə və hədəf */
+#mini{top:calc(64px + var(--st));left:calc(10px + var(--sl));width:112px;height:112px;border-radius:50%;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#8CC66A}
+#goal{top:calc(64px + var(--st));right:calc(10px + var(--sr));width:min(44vw,190px);background:rgba(255,255,255,.92);border-radius:18px;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:5px}
+#goal:not(.open) .gb::after{content:'⌄';position:absolute;right:9px;top:8px;font-size:14px;opacity:.8}
+.gb{position:relative}
+#goal small{font-size:11px;font-weight:800;color:var(--muted);padding:2px 4px}
+.gb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:12px;padding:7px 9px;background:#F3F4EF;border-left:5px solid var(--bc)}
+.gb span{font-size:12.5px;font-weight:800;line-height:1.15}.gb em{font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+.gb.on{background:var(--bc);color:#fff}.gb.on em{color:rgba(255,255,255,.85)}
+/* joystick və düymələr */
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.6);z-index:6;display:none;pointer-events:none}
+#joy.on{display:block}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+#runBtn{right:calc(16px + var(--sr));bottom:calc(22px + var(--sb));width:72px;height:72px;border-radius:50%;background:rgba(16,22,26,.72);color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#runBtn.on{background:var(--lime);color:var(--g)}
+#actBtn{left:50%;transform:translateX(-50%);bottom:calc(110px + var(--sb));background:var(--lime);color:var(--g);font-weight:900;font-size:16px;padding:16px 22px;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 -4px 0 rgba(0,0,0,.12);max-width:86vw;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.05)}}
+#hint{left:50%;transform:translateX(-50%);bottom:calc(196px + var(--sb));background:rgba(16,22,26,.78);color:#fff;font-size:13px;font-weight:600;padding:10px 14px;border-radius:14px;max-width:86vw;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+#hint.show{opacity:1}
+body:not(.playing) #runBtn,body:not(.playing) #actBtn,body:not(.playing) #mini,body:not(.playing) #goal,body:not(.playing) .top .pl{display:none!important}
+body.lesson #runBtn,body.lesson #actBtn,body.lesson #mini,body.lesson #goal,body.lesson #hint{display:none!important}
+/* menyu */
+#menu{inset:auto 0 0 0;padding:20px 18px calc(22px + var(--sb));background:linear-gradient(180deg,rgba(11,90,58,0),rgba(11,90,58,.9) 30%,#0B5A3A 60%);color:#fff;z-index:12}
+#menu .in{max-width:520px;margin:0 auto}
+#mTitle{font-size:clamp(32px,8vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1;margin:60px 0 8px}
+#mTitle::first-letter{color:var(--lime)}
+#mSub{margin:0 0 16px;font-size:15px;opacity:.9;line-height:1.45}
+.sex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.sex button{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);border-radius:18px;padding:14px;font-weight:800;font-size:17px;color:#fff}
+.sex button.on{background:#fff;color:var(--g);border-color:#fff}
+.bigbtn{display:block;width:100%;background:var(--lime);color:var(--g);border-radius:18px;padding:16px;font-weight:900;font-size:17px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.bigbtn.alt{background:#fff;color:var(--ink);margin-top:8px;box-shadow:inset 0 0 0 2px #E2E5DE}
+/* dərs */
+#lessonUI{left:0;right:0;bottom:0;padding:0 12px calc(12px + var(--sb));z-index:8}
+#lessonUI .in{max-width:760px;margin:0 auto}
+.sub{background:rgba(16,22,26,.86);color:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;backdrop-filter:blur(6px)}
+.sub b{display:block;font-size:12px;color:var(--lime);letter-spacing:.04em;margin-bottom:4px}
+.sub p{margin:0;font-size:15px;line-height:1.45;font-weight:500;max-height:30vh;overflow:auto}
+.lbar{display:grid;grid-template-columns:auto auto 1fr auto;gap:8px}
+.lbar button{background:rgba(255,255,255,.95);border-radius:16px;padding:13px 14px;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.lbar button:disabled{opacity:.5}
+.lbar #lNext{background:#10161A;color:#fff}
+.lbar #lNext.go{background:var(--lime);color:var(--g)}
+#rotNote{font-size:12px;color:#10161A;background:rgba(198,242,107,.95);border-radius:12px;padding:6px 10px;margin-bottom:8px;width:fit-content;font-weight:700}
+#voiceNote{font-size:12px;color:#fff;background:rgba(228,87,61,.9);border-radius:12px;padding:6px 10px;margin-bottom:8px;width:fit-content}
+/* tapşırıq */
+#quiz{inset:0;z-index:15;background:rgba(10,20,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:calc(60px + var(--st)) 10px calc(10px + var(--sb));touch-action:pan-y}
+#quiz .box{width:100%;max-width:560px;max-height:100%;overflow:auto;background:#F4F2EC;border-radius:26px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);-webkit-user-select:text;user-select:text}
+.qbar{height:10px;border-radius:999px;background:#E2E5DE;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.qq{background:#fff;border-radius:20px;padding:16px;font-size:18px;font-weight:600;line-height:1.5}
+.qfig{display:flex;justify-content:center;margin-top:10px}
+.qfig svg{width:150px;height:150px}.qfig .fig.wide{width:240px;height:auto}
+.qfig .emo{font-size:32px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.qfig .bigemo{font-size:80px}
+.qopts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qopts.grid{display:grid;grid-template-columns:1fr 1fr}
+.qo{background:#fff;border:2px solid #E2E5DE;border-radius:16px;padding:14px;font-size:17px;font-weight:700;text-align:left;min-height:54px;box-shadow:0 3px 0 #E2E5DE}
+.qo.right{border-color:#2E9E4A;background:#E5F6E8}.qo.wrong{border-color:#E4573D;background:#FCE3DC}
+.qfb{margin-top:12px;border-radius:18px;padding:14px}
+.qfb.good{background:#E5F6E8}.qfb.bad{background:#FCE3DC}
+.qfb b{font-size:18px}.qfb.good b{color:#1F7A36}.qfb.bad b{color:#B8361F}
+.qfb p{margin:6px 0 0;font-size:15px;line-height:1.45}.qfb .ex{color:#3B4744}
+.qfb .bigbtn{margin-top:12px;background:#10161A;color:#fff;box-shadow:none}
+.qres{text-align:center;padding:10px 4px}
+.qres h3{font-size:26px;margin:12px 0 4px;font-weight:900}.qres p{margin:4px 0;color:var(--muted)}
+.qres .sc{font-weight:800;color:var(--g);margin-bottom:14px}
+.krow{display:inline-flex;gap:8px;color:#C9CFC9}.krow i{display:flex}.krow i.on{color:#E9A23B}.krow .kic{width:44px;height:44px}
+pre.code{background:#10161A;color:#C6F26B;border-radius:12px;padding:10px;font-size:14px}
+@media (min-width:900px){#mini{width:150px;height:150px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading"><i></i><span>Guvvatli</span></div>
+<div id="fade"></div>
+
+<div class="ui top">
+  <a class="pill sq" id="backApp" href="../" aria-label="back"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg></a>
+  <div class="pill pl" id="hudPlace"></div>
+  <div class="pill pl" id="hudKeys"></div>
+  <button class="pill sq pl" id="menuBtn" aria-label="menu"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-4 4-6 7-6s5.8 2 7 6"/></svg></button>
+  <div class="lsel"><button class="pill lbtn" id="lbtn" aria-label="Language"></button><div class="lmenu" id="lmenu" hidden></div></div>
+</div>
+<canvas class="ui" id="mini" width="224" height="224"></canvas>
+<div class="ui" id="goal"></div>
+<div id="joy"><div id="knob"></div></div>
+<button class="ui" id="runBtn"></button>
+<button class="ui" id="actBtn" hidden></button>
+<div class="ui" id="hint"></div>
+
+<div class="ui" id="menu"><div class="in">
+  <h1 id="mTitle"></h1><p id="mSub"></p>
+  <div class="sex"><button id="bBoy"></button><button id="bGirl"></button></div>
+  <button class="bigbtn" id="bStart"></button>
+</div></div>
+
+<div class="ui" id="lessonUI" hidden><div class="in">
+  <div id="rotNote" hidden></div><div id="voiceNote" hidden></div>
+  <div class="sub"><b id="subName"></b><p id="subText"></p></div>
+  <div class="lbar"><button id="lPrev"></button><button id="lAgain"></button><button id="lNext"></button><button id="lClose"></button></div>
+</div></div>
+
+<div class="ui" id="quiz" hidden><div class="box"><div class="qbar"><i id="qBar"></i></div><div id="qBody"></div></div></div>
+
+<script src="../oyun/bank.js"></script>
+<script src="lessons.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>
